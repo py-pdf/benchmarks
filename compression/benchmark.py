@@ -36,6 +36,7 @@ import os
 import platform
 import re
 import shutil
+import signal
 import statistics
 import subprocess
 import sys
@@ -44,6 +45,7 @@ import threading
 import time
 import urllib.request
 from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError
@@ -374,41 +376,95 @@ COMPRESSORS = {
 
 
 def run_worker(name: str, source: Path, target: Path) -> None:
-    """Entry point of the worker process: compress and report the time."""
-    function = COMPRESSORS[name].function
-    assert function is not None
+    """
+    Entry point of the worker process: compress and report time and memory.
+
+    The worker measures the memory itself instead of the benchmark process:
+    on Linux, the peak memory the kernel reports for a child also contains
+    the memory of the process that started it, as the high-water mark is kept
+    across exec. The benchmark process grows to hundreds of MiB during a run,
+    the worker stays small.
+    """
+    compressor = COMPRESSORS[name]
     start = time.perf_counter()
-    function(source, target)
-    print(json.dumps({"seconds": time.perf_counter() - start}))
+    if compressor.command is not None:
+        returncode, max_rss_bytes = run_command(compressor.command(source, target))
+        if returncode != 0:
+            sys.exit(returncode)
+    else:
+        assert compressor.function is not None
+        compressor.function(source, target)
+        max_rss_bytes = get_own_peak_memory()
+    seconds = time.perf_counter() - start
+    print(json.dumps({"seconds": seconds, "max_rss_bytes": max_rss_bytes}))
 
 
-def _max_rss_bytes(rusage) -> int:
-    # ru_maxrss is in KiB on Linux and in bytes on macOS.
-    factor = 1 if sys.platform == "darwin" else 1024
-    return int(rusage.ru_maxrss * factor)
+def get_own_peak_memory() -> int | None:
+    """
+    Return the peak resident memory of this process in bytes.
+
+    VmHWM covers only the program that runs now. ru_maxrss would also contain
+    the memory of the parent process (see run_worker).
+    """
+    status = Path("/proc/self/status")
+    if status.exists():
+        match = re.search(r"^VmHWM:\s+(\d+) kB", status.read_text(), re.MULTILINE)
+        if match:
+            return int(match.group(1)) * 1024
+    try:
+        import resource
+    except ImportError:  # Windows
+        return None
+    return convert_max_rss_to_bytes(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+
+
+def convert_max_rss_to_bytes(max_rss: int) -> int:
+    """ru_maxrss is in KiB on Linux and in bytes on macOS."""
+    return max_rss if sys.platform == "darwin" else max_rss * 1024
+
+
+def run_command(command: list[str]) -> tuple[int, int | None]:
+    """
+    Run an external compressor and return its exit code and peak memory.
+
+    The peak memory is at least that of the worker when it starts the command
+    (about 23 MiB), see run_worker. Ghostscript needs more than that even for
+    a one-page document (about 25 MiB).
+    """
+    process = subprocess.Popen(command)
+    if not hasattr(os, "wait4"):  # Windows
+        return process.wait(), None
+    _, status, rusage = os.wait4(process.pid, 0)
+    process.returncode = os.waitstatus_to_exitcode(status)
+    return process.returncode, convert_max_rss_to_bytes(rusage.ru_maxrss)
+
+
+def kill_process_group(process: subprocess.Popen) -> None:
+    """Kill the worker and the compressor it started, e.g. Ghostscript."""
+    if hasattr(os, "killpg"):
+        with suppress(ProcessLookupError):
+            os.killpg(process.pid, signal.SIGKILL)
+    else:  # Windows
+        process.kill()
 
 
 def run_process(command: list[str], timeout: float) -> tuple[int, str, str, dict]:
-    """Run ``command``, measuring wall time and the peak memory of the child."""
-    measurements: dict = {}
+    """Run ``command`` and measure its wall time."""
     # Files instead of pipes: a child writing many warnings cannot block on a
-    # full pipe, and we can reap it with os.wait4 to get its resource usage.
+    # full pipe.
     with tempfile.TemporaryFile("w+") as stdout, tempfile.TemporaryFile("w+") as stderr:
         start = time.perf_counter()
-        process = subprocess.Popen(command, stdout=stdout, stderr=stderr, text=True)
-        timer = threading.Timer(timeout, process.kill)
+        # A session of its own, so that a timeout kills the whole group
+        process = subprocess.Popen(
+            command, stdout=stdout, stderr=stderr, text=True, start_new_session=True
+        )
+        timer = threading.Timer(timeout, kill_process_group, [process])
         timer.start()
         try:
-            if hasattr(os, "wait4"):
-                _, status, rusage = os.wait4(process.pid, 0)
-                timer.cancel()
-                process.returncode = os.waitstatus_to_exitcode(status)
-                measurements["max_rss_bytes"] = _max_rss_bytes(rusage)
-            else:  # Windows
-                process.wait()
+            process.wait()
         finally:
             timer.cancel()
-        measurements["wall_seconds"] = time.perf_counter() - start
+        measurements = {"wall_seconds": time.perf_counter() - start}
         stdout.seek(0)
         stderr.seek(0)
         return process.returncode, stdout.read(), stderr.read(), measurements
@@ -436,27 +492,24 @@ def run_one(compressor: Compressor, document: Document, timeout: float) -> dict:
     target = OUTPUT_DIRECTORY / compressor.name / f"{document.name}.pdf"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.unlink(missing_ok=True)
-    if compressor.command is not None:
-        command = compressor.command(document.path, target)
-    else:
-        command = [
-            sys.executable,
-            str(Path(__file__).resolve()),
-            "--worker",
-            compressor.name,
-            str(document.path),
-            str(target),
-        ]
+    command = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--worker",
+        compressor.name,
+        str(document.path),
+        str(target),
+    ]
     returncode, stdout, stderr, result = run_process(command, timeout)
     if result["wall_seconds"] >= timeout:
         return {**result, "error": f"timeout after {timeout:.0f} s"}
     if returncode != 0 or not target.exists():
         last_line = (stderr.strip().splitlines() or [f"exit code {returncode}"])[-1]
         return {**result, "error": last_line[:300]}
-    if compressor.command is None:
-        result["seconds"] = json.loads(stdout.strip().splitlines()[-1])["seconds"]
-    else:
-        result["seconds"] = result["wall_seconds"]
+    worker_result = json.loads(stdout.strip().splitlines()[-1])
+    result["seconds"] = worker_result["seconds"]
+    if worker_result["max_rss_bytes"] is not None:
+        result["max_rss_bytes"] = worker_result["max_rss_bytes"]
     result["size"] = target.stat().st_size
     result.update(verify(document.path, target))
     return result
