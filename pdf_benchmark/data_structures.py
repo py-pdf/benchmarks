@@ -1,6 +1,8 @@
 import hashlib
 import importlib.metadata
+import io
 import re
+import zipfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +23,8 @@ class Document:
     # The SHA-256 of the file the ground truth was made for
     sha256: str
     layout: str = ""
+    # The path of the PDF inside the archive, if the URL gives a ZIP archive
+    archive_member: str = ""
 
     def __post_init__(self):
         if not self.path.exists():
@@ -38,7 +42,11 @@ class Document:
             self.url, headers={"User-Agent": "py-pdf-benchmarks"}, timeout=120
         )
         response.raise_for_status()
-        self.path.write_bytes(response.content)
+        data = response.content
+        if self.archive_member:
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                data = archive.read(self.archive_member)
+        self.path.write_bytes(data)
 
     @property
     def data(self) -> bytes:

@@ -296,6 +296,12 @@ if __name__ == "__main__":
             url="https://arxiv.org/pdf/1601.03642v1",
             sha256="c18ea7dc2e8d075f22ca0030e83000adc05cd4f75218c1d774564aa91b5edd94",
         ),
+        Document(
+            name="source2e",
+            url="https://github.com/latex3/latex2e/releases/download/dev-2027-06-01-0/latex-base-dev.zip",
+            sha256="33b4232d04b6bf39408eee342ddde964525461511199bf9e84f27280e6d6454c",
+            archive_member="latex-base-dev/source2e.pdf",
+        ),
     ]
     libraries = {
         "tika": Library(
