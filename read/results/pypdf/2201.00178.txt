@@ -84,13 +84,13 @@ vector calculus results in
 u = −∇2Pez + ∇(∂zP ) + ∇hT×ez, (2)
 where ∇h refers to derivatives only in the horizontal direction. Mode-coupling helioseismology is performed in the
 Fourier domain, and since we wish to image horizontal flows on a small patch of the surface, we describe the flow as a
-function of horizontal wavenumber q and depth zez. Hence the poloidal and toroidal flows are described by Pq (z) and
-Tq (z), respectively. Furthermore, we parametrize the flow along ez using basis functions f(z) (Chebyshev, B-spline,
+function of horizontal wavenumber q and depth zez. Hence the poloidal and toroidal flows are described by Pq(z) and
+Tq(z), respectively. Furthermore, we parametrize the flow along ez using basis functions f(z) (Chebyshev, B-spline,
 etc). This is expressed as
-P ≡Pq (z) =
+P ≡Pq(z) =
 ∑
 j
-fj(z) Pqj, T ≡Tq (z) =
+fj(z) Pqj, T ≡Tq(z) =
 ∑
 j
 fj(z) Tqj. (3)
@@ -100,9 +100,9 @@ exploited to expedite inversions. Note that Pqj = P∗ −qj and Tqj = T∗ −q
  domain.
 To infer flows from wavefields φ scattered by a perturbation of length scale q, cross-correlate them in the manner
 Imaging near-surface flows using mode-coupling analysis 3
-φω∗ k φω k+q , where k is the oscillation mode wavenumber (kx,ky) and ω is the temporal frequency. Relate φω∗ k φω k+q thus
+φω∗ k φω k+q, where k is the oscillation mode wavenumber (kx,ky) and ω is the temporal frequency. Relate φω∗ k φω k+q thus
 to the flow coefficients Pqj and Tqj (see eq A7)
-⟨φω∗ k φω k+q ⟩ = Hω kk′ nn′
+⟨φω∗ k φω k+q⟩ = Hω kk′nn′
 ∑
 j
 Cqj,kPqj + Dqj,kTqj. (4)
@@ -117,14 +117,14 @@ Dqj,k = D−qj,−k (see eq A6). The kernels, as flows, are expressed on the bas
 Even though φω∗ k φω k+q isolates the effect of flow perturbations at individual wavenumbers q, a more compact measurement,
  known in mode-coupling literature as ’B-coefficients’, is much better designed for inversion as it reduces the
 dimension of the problem. A least-squares fit to the cross-correlation φω∗ k φω k+q (see Woodard 2006, 2014, 2016) results
-in the B-coefficients Bk,q , according to
+in the B-coefficients Bk,q, according to
 Bk,q =
 ∑
 ω
-Hω∗ kk′ nn′ φω∗ k φω k+q
+Hω∗ kk′nn′φω∗ k φω k+q
 ∑
 ω
-|Hω kk′ nn′ |2 . (5)
+|Hω kk′nn′|2 . (5)
 Multiplying eq 4 on both sides by Hω∗ kk′nn′ and substituting by eq 5 on the left-hand-side results in a concisely defined
 forward problem (compare with eq 4)
 Bk,q =
@@ -135,12 +135,12 @@ In eq 5, Woodard (2007) and H21 thus far only considered positive-frequency comp
 Here, we sum over both ±ω within a few mode linewidths Γ. Denoting the resonant frequency of a mode using ωnk,
 |ω|∈
 (
-ωnk −ϵΓnk/2,ωnk + ϵΓnk/2
+ωnk−ϵΓnk/2,ωnk + ϵΓnk/2
 )
 or
 |ω|∈
 (
-ωn′ k′ −ϵΓn′ k′ /2,ωn′ k′ + ϵΓn′ k′ /2
+ωn′k′ −ϵΓn′k′/2,ωn′k′ + ϵΓn′k′/2
 )
 . (7)
 Summing over ±ω guarantees that the parity Bk,q = B∗ −k,−q (see Appendix A for derivation) is obeyed, thereby
@@ -168,7 +168,7 @@ kR⊙ and ω/2π to which we have restricted ourselves in this analysis. Beyond 
 of mode frequencies start deviating from the observed dispersion relation for the f-mode.
 such as its amplitude, frequency and linewidth, and consequently in Bk,q in our case. We use the same noise model
 as in H21, which was motivated by the above discussion,
-Gk,q ≡⟨|Bk,q |2⟩, (9)
+Gk,q ≡⟨|Bk,q|2⟩, (9)
 where, unlike H21, we again sum over ±ω. Gk,q is real, with the symmetry relation Gk,q = G−k,−q (see Appendix A
 for explanation).
 2. DATA ANALYSIS
@@ -178,7 +178,7 @@ is Postel projected, with a spatial resolution of approximately 0.48Mm, sperated
 at the (Snodgrass 1984) rotation rate. Here, we select a patch that is 194.4 × 194.4 Mm2 in size, tracked for 24 hours
 and crosses the disk-center in the middle of observation time on the 14 Novemeber 2017 (Carrington rotation number
 2197, Carrington longitude 90◦). This Dopplercube is considered as the physical wavefield φ(x,y; t). The Fourier-space
-wavefield φω k (and subsequently, the cross-correlation φω∗ k φω k+q ) is obtained by computing the 3D spatial and temporal
+wavefield φω k (and subsequently, the cross-correlation φω∗ k φω k+q) is obtained by computing the 3D spatial and temporal
 Fourier transform of the Dopplercube.
 The duration of the observed region is long enough to provide sufficient frequency bins with which to sum over in
 Eq 6, while short enough that supergranules do not substantially evolve (lifetime is purported to be 1.6 days; Rincon
@@ -186,9 +186,9 @@ Eq 6, while short enough that supergranules do not substantially evolve (lifetim
 from center-to-limb systematics (Zhao et al. 2012; Langfellner et al. 2015).
 Maximum signal can be extracted from the weighted summation of the cross correlations (eq 5) when the spectral
 profiles of the two modes [n,k] and [n′,k′] closely align in ω space. This implies that their mode frequencies should be
-sufficiently close (|ωnk −ωn′ k′ |≤δ, the separation parameter). Since Lorentzians decay rapidly, the summation over
+sufficiently close (|ωnk−ωn′k′|≤ δ, the separation parameter). Since Lorentzians decay rapidly, the summation over
 ±ω is significant only over a few linewidths (ϵ, the summation parameter; see eq 7). We have empirically found and
-tabulated δ in Table 1 for the radial order couplings n-n′ ∈ f-f, p1-p1, and p2-p2 (the signal strength depends only
+tabulated δ in Table 1 for the radial order couplings n-n′∈ f-f, p1-p1, and p2-p2 (the signal strength depends only
 weakly on ϵ; we set it to 3 line widths).
 Figure 1 shows that for any two adjacent ridges (adjacent n and n′), mode frequencies ωnk and ωn′k become spaced
 farther apart with increasing wavenumber kR⊙. It is also known that mode linewidth Γ grows with radial orders for
@@ -197,7 +197,7 @@ observation set the total number of modes within a range of kR⊙ (and ω/2π) t
 affecting the quality of the seismic measurements. Owing to these factors, to maximize signal-to-noise (by visually
 inspecting the power-spectrum), the parameters describing the extent of coupling over different ranges of kR⊙ at fixed
 radial order are different. In wavenumber, we restrict our analysis to within 200 ≤kR⊙≤ 2000 and qR⊙≤ 300. Our
-frequency range is confined to span the range over which acoustic modes are observed (2 ≤ω/2π≤ 5 in mHz).
+frequency range is confined to span the range over which acoustic modes are observed (2 ≤ω/2π ≤ 5 in mHz).
 Imaging near-surface flows using mode-coupling analysis 5
 Coupling kR⊙ range # of δ
 modes
@@ -236,11 +236,11 @@ with the aim to minimize the misfit ∑
 k
 ||KU − B||2, with ||||2 denoting the L2 norm. Here, K is the matrix formed
 by the sensitivity kernels: {Cqj,k,Dqj,k}. U is a vector composed of the flow coefficients: {Pqj,Tqj} and B is a vector
-composed of computed B-coefficients: {Bk,q }. The least-squares problem is solved simultaneously for poloidal and
+composed of computed B-coefficients: {Bk,q}. The least-squares problem is solved simultaneously for poloidal and
 toroidal flow. We use B-spline basis functions as our fj(z), comprising 11 knots spaced uniformly in acoustic radius,
 for both poloidal and toroidal coefficients. Hence, for M modes (total number of k for a given q is M) and 11 basis
 functions for each poloidal and toroidal, the dimensions of K, U and B are thus M×22, 22×1, and M×1 respectively.
-Normalizing both sides of eq 10 by the noise covariance Λ (a diagonal matrix with the entries Gk,q ; see eq 9; dimension
+Normalizing both sides of eq 10 by the noise covariance Λ (a diagonal matrix with the entries Gk,q; see eq 9; dimension
 M ×M) and pre-multiplying by K⊺,
 (K⊺Λ−1K)U =(K⊺Λ−1)B, (11)
 U =(K⊺Λ−1K)−1K⊺Λ−1B. (12)
@@ -263,14 +263,14 @@ flow Pq are shown in Figure 3.
 4. LCT
 To improve confidence in the imaged near-surface flows through mode-coupling, we compare them with flows obtained
 from Local Correlation Tracking method (LCT; November & Simon 1988). LCT provides surface-flow maps by
-examining the advection of convective granules (1.2 Mm, qR⊙ ≈ 3500; Hathaway et al. 2015) by underlying largerscale
+examining the advection of convective granules (1.2 Mm, qR⊙≈ 3500; Hathaway et al. 2015) by underlying largerscale
  flow systems. Since granules are used as tracers, which are much smaller in size than supergranules (≈ 35 Mm),
 LCT is an effective method (see Rieutord et al. 2001) to produce surface horizontal flow maps of supergranulation.
 Time series of intensity images from HMI, with the same properties of the Dopplercubes described in section 2
 (tracking rate, date, location, size and duration of observed patch, spatial and temporal sampling rate), are obtained
  and Postel projected. The horizontal flows are deduced by tracking the proper motions of granules between
 consecutive intensity images, which we denote as I1,I2. The LCT method selects a patch in two images each
-(I1 = I1e(x−xij )2 /2 sigma2 ,I2 = I2e(x−xij )2 /2 sigma2 ) that observe the same granule at the grid point xij = (xi,yj).
+(I1 = I1e(x−xij)2/2 sigma2 ,I2 = I2e(x−xij)2/2 sigma2 ) that observe the same granule at the grid point xij = (xi,yj).
 A Gaussian of width sigma allows to isolate a small region surrounding the grid point of interest as the distance
 moved by granules are usually in sub-pixel regime. The convention for the direction of x is the same as described in
 section 1.1. The two patches I1,I2 are then cross correlated for different values of position shifts ∆x,
@@ -285,7 +285,7 @@ In practice, we use the Fourier LCT algorithm (FLCT, Fisher & Welsch 2008) for c
 requires the input sigma, which we set to 4 pix, that captures the extent of localization desired, and depends on the
 Imaging near-surface flows using mode-coupling analysis 7
 Figure 3. Top: Inverted poloidal flow power-spectrum for the three couplings f-f, p1-p1, and p2-p2 as a function of qxR⊙ and
-qy R⊙. Bottom: Corresponding power-spectrum averaged over the azimuthal angle. Shaded region shows ±1σ error around the
+qyR⊙. Bottom: Corresponding power-spectrum averaged over the azimuthal angle. Shaded region shows ±1σ error around the
 mean. Total power appears to increase through the radial orders. Power is in units of m2/s4.
 dominant length scale of the velocity field in the images. The Postel-projected intensity images are fed as input to the
 FLCT code. vx and vy are then computed for consecutive pairs of images and are averaged over the entire day.
@@ -295,7 +295,7 @@ substituting P and T from eq 3 into eq 2 as below uuu(q,z)
  = −∇2Pez + ∇(∂zP ) + ∇hT×ez,
 = −(0, 0, ∂2 xP + ∂2 yP + ∂2 zP ) + (∂x∂zP, ∂y∂zP, ∂2 zP ) + (∂yT, −∂xT, 0). (15)
 Setting ∂2 x + ∂2 y = q2, div is given by,
-∇h ·uuu(q,z) = q2∂zP, (16)
+∇h·uuu(q,z) = q2∂zP, (16)
 and curl is given by,
 [
 ∇×uuu(q,z)
@@ -318,20 +318,20 @@ For LCT, we first apply a Gaussian smoothing to vx and vy to average over small-
 smoothing depends on the length scale qR⊙ to be compared with mode-coupling. div and curl are then simply
 computed by
 div = ∂xvx + ∂yvy, (18)
-curl = ∂xvy −∂yvx. (19)
+curl = ∂xvy−∂yvx. (19)
 We then perform a 2D Fourier transform on eqns 18 and 19, apply the same Gaussian filters as for mode-coupling,
 and transform back to real space.
 Condensing all of the above, the following sequence of operations to compare flows at desired length scales are
 performed for mode-coupling (M-C) and for LCT M-C
  : φ(x,y; t)
 3D FFT
-=====⇒φω k ,Bk,q inversion ======⇒P,T ∇h · ===⇒ ∇× eqns 16, 17 Filter, =====⇒ 2D FFT div,curl
+=====⇒φω k,Bk,q inversion ======⇒P,T ∇h· ===⇒ ∇× eqns 16, 17 Filter, =====⇒ 2D FFT div,curl
 LCT : I1,I2
 FLCT
 ====⇒vx,vy
 smooth,
 ======⇒
-∇h · ∇×
+∇h· ∇×
 eqns 18, 19
 2D FFT,
 ======⇒
@@ -344,7 +344,7 @@ flows
 6. RESULTS
 Table 2 summarizes the results of the comparison between flows obtained from mode-coupling and LCT. Figure 5,
 where we have used all the couplings to perform inversions, shows a 97% correlation between divergence flows from
-the two methods near supergranular scale (qR⊙ ≈ 100). Near-surface flows are imaged most faithfully when all the
+the two methods near supergranular scale (qR⊙≈ 100). Near-surface flows are imaged most faithfully when all the
 couplings are used. Since vortical flows are imaged at a region near the equator, it is possible that the source of
 vorticity is something other than Coriolis force. Nevertheless, there is also a very good agreement (87%) between
 the vortical flows as inferred from the two methods, despite being an order of magnitude weaker than the divergence
@@ -437,12 +437,12 @@ APPENDIX
 A. DERIVATION OF THE FORWARD MODEL
 As described in section 1.1, we seek to describe the flow u as a function of q along ez. To that end, substituting
 eq 3 into eq 2,
-uσ q (z) = ∑
+uσ q(z) = ∑
 j
 {
-q2 fjez + iqf′ j } Pσ jq + iq×ezfjTσ jq . (A1)
+q2 fjez + iqf′ j } Pσ jq + iq×ezfjTσ jq. (A1)
 For flows in the anelastic limit (u ≪ speed of sound), we can denote the flow perturbation operator as δLσ =
-−2iωρuσ ·∇ (see Hanasoge et al. 2017). Substituting Eq. A1 into the operator, we get,
+−2iωρuσ·∇ (see Hanasoge et al. 2017). Substituting Eq. A1 into the operator, we get,
 δLσ q = −2iωρ (iuσ q ·k + uσ q ·ez∂z), (A2)
 = −2iωρ∑
 j
@@ -450,13 +450,13 @@ j
 −k·qf′ jPσ jq −k· (q×ez) fjTσ jq + q2 fjPσ jq ∂z } . (A3)
  Mani et al.
 Express the mode eigenfunction describing oscillations in the Cartesian domain by (see Woodard 2006)
-ξk ≡ξnk(z) = iˆkHnk(z)ez + ˆzVnk(z), (A4)
+ξk≡ξnk(z) = iˆkHnk(z)ez + ˆzVnk(z), (A4)
 where H and V are real-valued functions; n and n′ are dropped for compactness of notation. Then the coupling of
-two modes ξk and ξk′ (k′ = k + q), by the flow perturbation operator δLσ q , denoted by coupling integral Λk k′ (σ), is
+two modes ξk and ξk′ (k′ = k + q), by the flow perturbation operator δLσ q, denoted by coupling integral Λk k′(σ), is
 given by
-Λk k′ (σ) ≡
+Λk k′(σ) ≡
 ∫
-dx (δLσ q ξk) ·ξ∗ k′ =
+dx (δLσ qξk) ·ξ∗ k′ =
 ∫
 dx
 [
@@ -464,40 +464,40 @@ dx
 ∑
 j
 {
-q2 fjPσ jq (ˆk· ˆk ′ H′ kH∗ k′ + V′ kV∗ k′ )
+q2 fjPσ jq (ˆk· ˆk ′ H′ kH∗ k′ + V ′ kV ∗ k′)
 −
 [
-k·qf′ jPσ jq + k· (q×ez) fjTσ jq ] (ˆk· ˆk ′ HkH∗ k′ + VkV∗ k′ ) }] (A5)
+k·qf′ jPσ jq + k· (q×ez) fjTσ jq ] (ˆk· ˆk ′ HkH∗ k′ + VkV ∗ k′) }] (A5)
 We desire to linearly relate the coupling integral in the above equation to the flows P and T , through poloidal and
 toroidal sensitivity kernels, Cqj,k and Dqj,k respectively. Hence, they are given by
 Cqj,k =
 ∫
 dzρ
 [
-q2 fj (ˆk· ˆk ′ H′ kH∗ k′ + V′ kV∗ k′ )
-−k·qf′ j (ˆk· ˆk ′ HkH∗ k′ + VkV∗ k′ ) ] ,
+q2 fj (ˆk· ˆk ′ H′ kH∗ k′ + V ′ kV ∗ k′)
+−k·qf′ j (ˆk· ˆk ′ HkH∗ k′ + VkV ∗ k′) ] ,
 Dqj,k = k· (q×ez)
 ∫
-dzρfj (ˆk· ˆk ′ HkH∗ k′ + VkV∗ k′ ). (A6)
+dzρfj (ˆk· ˆk ′ HkH∗ k′ + VkV ∗ k′). (A6)
 Note the symmetry Cqj,k = C−qj,−k and Dqj,k = D−qj,−k. This coupling integral contributes to the cross-spectral
 measurement between modes k and k + q From eq 8 of Woodard (2014), we write the first-order effect of flow on
 wavefield cross-correlation as
-⟨φω∗ k φω+σ k+q ⟩ = Hω kk′ σΛk k′ (σ), (A7)
+⟨φω∗ k φω+σ k+q⟩ = Hω kk′σΛk k′(σ), (A7)
 where the function H is given by
-Hω kk′ σ = −2iω(Nk|Rω k|2 Rω+σ k′ + Nk′ |Rω+σ k′ |2 Rω∗ k ). (A8)
+Hω kk′σ = −2iω(Nk|Rω k|2 Rω+σ k′ + Nk′|Rω+σ k′ |2 Rω∗ k ). (A8)
 We absorb the factor −2iω into the definition of H. Substitute eq A6 in right-hand-side of eq A7 to obtain eq 4.
 The mode spectral profile R is a Lorentzian, given by
-Rω k = 1 ω2 nk −ω2 −iωγnk/2, (A9)
+Rω k = 1 ω2 nk−ω2 −iωγnk/2, (A9)
 where ωnk is the resonant frequency of the mode, and γnk is the mode linewidth. Eq A9 can be derived by introducing
 mode damping −iωγρ as an operator in the differential equation that governs undamped, driven oscillations (see eq
 5 of Hanasoge et al. 2017), and then deriving the effects of first-order perturbations to the wavefield cross-correlation.
-Also, the parity Hω kk′ σ = H−ω∗ kk′ −σ and Rω k = R−ω∗ k are established. Mode normalization N is given by
+Also, the parity Hω kk′σ = H−ω∗ kk′−σ and Rω k = R−ω∗ k are established. Mode normalization N is given by
 Nk = 1 Q
 Q∑
 k
 ∑
 ω
-|φω k |2
+|φω k|2
 ∑
 ω
 Rω k , (A10)
@@ -508,22 +508,22 @@ on the right-hand-side implies average over all [kx,ky] (Q terms in all) such th
 This forces N to be isotropic, i.e., to only depend on k, and not k. The sum over ω is within five linewidths of ωnk.
 Note that Eq. A8 through A10 are modified from H21 to ensure parity and that flow maps are real.
 The three equations A8 through A10, along with the symmetry relation for kernels, and summation over ±ω, serve
-to establish the parity Bσ k,q = B∗−σ −k,−q . This allows for obtaining Pσ q = P∗−σ −q , and subsequently, purely real flow in
+to establish the parity Bσ k,q = B∗−σ −k,−q. This allows for obtaining Pσ q = P∗−σ −q , and subsequently, purely real flow in
 the real domain. Setting σ = 0 gives us the linear, invertible equation eq 6. Substituting eqns A8 through A10 into
-the noise model obtained in H21 and summing over ±ω establishes the symmetry Gσ k,q = G−σ −k,−q .
+the noise model obtained in H21 and summing over ±ω establishes the symmetry Gσ k,q = G−σ −k,−q.
 Imaging near-surface flows using mode-coupling analysis 13
 B. SOLA INVERSIONS
 Subtractive Optimally Localized Averages (SOLA, Pijpers & Thompson 1994) aims to obtain a set of weight factors
 for the mode q and depth zo, which we will call αk,zo. A linear weighted sum of the measurements Bk,q in the fashion∑
 k
-αk,zoBk,q allows for an average value of the flow Pq (z) to be estimated at the depth zo. To obtain the coefficients
-αk,zo, it is assumed that a set of sensitivity kernels Kk,q (z) for the mode q can be summed up coherently to give an
+αk,zoBk,q allows for an average value of the flow Pq(z) to be estimated at the depth zo. To obtain the coefficients
+αk,zo, it is assumed that a set of sensitivity kernels Kk,q(z) for the mode q can be summed up coherently to give an
 ’averaging kernel’ that is localized at the depth zo. Conventionally, a Gaussian centered at zo and a width ∆ is chosen
 which the averaging kernel should resemble after performing inversion.
 B.1. Kernels in the integral form
 Since the kernels in eq A6 are manifest as coefficients on a basis fj(z), we first derive kernels that can be expressed
 as a function of depth z (see Figure 8). It is convenient to derive in matrix form. Thus, with the following definitions:
-P ≡ Pq (z), p ≡ Pqj, F ≡ fj(z), B ≡ Bk,q C ≡ Cqj,k and K ≡ Kk,q (z), we write (assume only poloidal flow for
+P ≡ Pq(z), p ≡ Pqj, F ≡ fj(z), B ≡ Bk,q C ≡ Cqj,k and K ≡ Kk,q(z), we write (assume only poloidal flow for
 simplicity, the same derivations hold true for toroidal flow as well)
 P = Fp (B11)
 The size of P is thus the same as the length of the radial grid z.
@@ -536,13 +536,13 @@ B = Cp
 = KP (B13)
 where
 K = (FTF )−1FTC,
-i.e., Kk,q (z) =
+i.e., Kk,q(z) =
 ∑
 j,j′
 [∫
-dzfj(z)fj′ (z)
+dzfj(z)fj′(z)
 ]−1
-fj′ (z)Cqj′,k (B14)
+fj′(z)Cqj′,k (B14)
 B.2. Obtaining the coefficients α
 Now, demand that the averaging kernel should resemble a unimodulus target Gaussian centered at zo
 T (z,zo) = 1√ 2π∆2 exp (z−zo 2∆2 ) . (B15)
@@ -551,18 +551,18 @@ minimize X =
 ∫
 dz
 [
-T (z,zo) − Θq (z,zo)
+T (z,zo) − Θq(z,zo)
 ]2
 , (B16)
 where we introduce the averaging kernel for mode q thus
-Θq (z,zo) =
+Θq(z,zo) =
 ∑
 k
-αk,zoKk,q (z). (B17)
+αk,zoKk,q(z). (B17)
 As an aside, we note that averaging kernels can similarly be constructed for RLS (see section 3.1) using eqns 13
 and B14.
  Mani et al.
-Figure 8. Left: Kernel Kk,q (z) (eq B14) shown vs depth z for the three radial order couplings f-f, p1-p1, and p2-p2. qR⊙ =
+Figure 8. Left: Kernel Kk,q(z) (eq B14) shown vs depth z for the three radial order couplings f-f, p1-p1, and p2-p2. qR⊙ =
 [−112,−45] and kR⊙ = [−853,−157] is chosen for all the radial order couplings for comparison. Right: Averaging kernel
 (eq B17) using SOLA, for qR⊙ = [−112,−45] at depth z0 = −0.48 Mm, and the corresponding target Gaussian (eq B15).
 Integral of the averaging kernel over z is 0.89.
@@ -575,7 +575,7 @@ A + µI
 v, (B18)
 where the square matrix A =
 ∫
-dzKk,q (z)Kk′ ,q (z) and v = ∫ dzKk,q (z)T (z,zo). Here, k′ is just a dummy index for
+dzKk,q(z)Kk′,q(z) and v = ∫ dzKk,q(z)T (z,zo). Here, k′ is just a dummy index for
 denoting elements in the matrix A, (k′⁄= k+q). In the last line of eq B18, we introduce regularization using an Identity
 matrix I, with the regularization parameter µ - purpose being the same as that described in section 3.1. Obtaining
 α thus becomes a highly expensive computationally for very large number of modes (see section 3). Substitute α
@@ -584,14 +584,14 @@ k
 on both sides
 ∑
 k
-αk,zo Bσ k,q = ∑
+αk,zoBσ k,q = ∑
 k
 αk,zo
 ∫
-dzKk,q (z)Pσ q (z),
+dzKk,q(z)Pσ q (z),
 =
 ∫
-dz Θq (z,zo)Pσ q (z),
+dz Θq(z,zo)Pσ q (z),
 ≈⟨Pσ q (zo)⟩ (B19)
 Inversions can similarly be performed for multiple depths by choosing suitable widths for the target Gaussians. Divergence
  flow can then be obtained from eq 16. Results are shown in Figures 9 and 10.
@@ -616,7 +616,7 @@ Physics, 74, 1073, doi: 10.1103/RevModPhys.74.1073
 —. 2021, Living Reviews in Solar Physics, 18, 2,
 doi: 10.1007/s41116-020-00028-3
 Imaging near-surface flows using mode-coupling analysis 15
-Figure 9. Left: Poloidal flow power-spectrum for f-f as a function of qxR⊙ and qy R⊙. Right: Corresponding power-spectrum
+Figure 9. Left: Poloidal flow power-spectrum for f-f as a function of qxR⊙ and qyR⊙. Right: Corresponding power-spectrum
 averaged over the azimuthal angle. Shaded region shows ±1 −σ error around the mean. Power is in units of m2/s4.
 Figure 10. Real-space divergence flows (in units of 10−5s−1) for mode-coupling inversion through SOLA using f-f coupling,
 and LCT, bandpass filtered around qR⊙ = 100. We cut edges out from the flow maps and compare a circular region of diameter

@@ -233,7 +233,7 @@ This chapter introduces linear image filters in Section 2.1, then standard layer
 CNNs are explained in Section 2.2. The layer block pattern is described in Section 2.3,
 transition layers in Section 2.4 and nine ways to analyze CNNs are described in Section 2.5.
 2.1. Linear Image Filters
-A linear image filter (also called a filter bank or a kernel) is an element F ∈ Rkw ×kh×d,
+A linear image filter (also called a filter bank or a kernel) is an element F ∈ Rkw×kh×d,
 where kw represents the filter’s width, kh the filter’s height and d the number of input
 channels. The filter F is convolved with the image I ∈ Rw×h×d to produce a new image I′.
 The output image I′ has only one channel. Each pixel I′(x,y) of the output image gets
@@ -243,7 +243,7 @@ I′(x,y) =
 ⌊ kw 2 ⌋∑
 ix=1−⌈ kw 2 ⌉
 ⌊ kh 2 ⌋∑
-iy =1−⌈ kh 2 ⌉
+iy=1−⌈ kh 2 ⌉
 d∑
 ic=1
 I(x + ix,y + iy,ic) ·F (ix,iy,ic)
@@ -281,7 +281,7 @@ output image, k2 multiplications and k2 additions of the products have to be cal
 One important detail is how boundaries are treated. There are four common ways of
 boundary treatment:
 • don’t compute: The image I′ will be smaller than the original image. I′ ∈
-R(w−kw +1)×(h−kh+1)×d3 , to be exact.
+R(w−kw+1)×(h−kh+1)×d3, to be exact.
 • zero padding: The image I is padded by zeros where the filter would access elements
 which do not exist. This will result in edges being detected at the border if the border
 pixels are not black, but doesn’t need any computation.
@@ -325,16 +325,16 @@ Traditional CNNs have three important building tools:
 Convolutional layers take several feature maps as input and produce n feature maps1 as
 output, where n is the number of filters in the convolution layer. The filter weights of
 the linear convolutions are the parameters which are adapted to the training data. The
-number n of filters as well as the filter’s size kw ×kh are hyperparameters of convolutional
+number n of filters as well as the filter’s size kw×kh are hyperparameters of convolutional
 layers. Sometimes, it is denoted as n@kw×kh. Although the filter depth is usually omitted
-in the notation, the filters are of dimension kw ×kh ×d(i−1), where d(i−1) is the number of
+in the notation, the filters are of dimension kw×kh×d(i−1), where d(i−1) is the number of
 feature maps of the input layer (i− 1).
 Another hyperparameter of convolution layers is the stride s ∈ N≥1 and the padding.
 Padding (usually zero-padding [SCL12, SEZ+13, HZRS15a]) is used to make sure that the
 size of the feature maps doesn’t change.
 The hyperparameters of convolutional layers are
 • the number of filters n∈ N≥1,
-• kw,kh ∈ N≥1 of the filter size kw ×kh ×d(i−1),
+• kw,kh∈ N≥1 of the filter size kw×kh×d(i−1),
 • the activation function of the layer (see Table B.3) and
 • the stride s∈ N≥1
 Typical choices are n ∈{ 32, 64, 128 }, kw = kh = k ∈{ 1, 3, 5, 11 } such as in [KSH12,
@@ -350,16 +350,16 @@ This is easier to see when the filtering operation is denoted formally:
 o(i)(x) = b +
 k∑
 j=1
-wij · xj with i∈{ 1,...,w}×{ 1,...,h}×{ 1,...,d} [2.1]
+wij· xj with i∈{ 1,...,w}×{ 1,...,h}×{ 1,...,d} [2.1]
 o(x,y,z)(I) = b +
 ⌊ kw 2 ⌋∑
 ix=1−⌈ kw 2 ⌉
 ⌊ kh 2 ⌋∑
-iy =1−⌈ kh 2 ⌉
+iy=1−⌈ kh 2 ⌉
 d∑
 ic=1
 Fz(ix,iy,ic) ·I(x + ix,y + iy,ic) [2.2]
-with a bias b∈ R, x∈{ 1,...,w}, y∈{ 1,...,h} and z∈{ 1,...,d}
+with a bias b∈ R, x∈{ 1,...,w}, y ∈{ 1,...,h} and z ∈{ 1,...,d}
 One can see that most weights of the equivalent MLP are zero and many weights are
 equivalent. Hence the advantage of CNNs compared to MLPs is the reduction of parameters.
 The effect of fewer parameters is that less training data is necessary to get suitable
@@ -391,10 +391,10 @@ Figure 2.2.: Application of a single convolutional layer with n filters of size 
 s = 1 to input data of size width×height with three channels.
 
 2.2. CNN Layer Types
-A convolutional layer with n filters of size kw ×kh and SAME padding after d(i−1) feature
+A convolutional layer with n filters of size kw×kh and SAME padding after d(i−1) feature
 maps of size sx×sy has n·d(i−1) · (kw·kh) parameters if no bias is used. In contrast, a fully
 connected layer which produces the same output size and does not use a bias would have
-n·d(i−1) · (sx ×sy)2 parameters. This means a convolutional layer has drastically fewer
+n·d(i−1) · (sx×sy)2 parameters. This means a convolutional layer has drastically fewer
 parameters. One the one hand, this means it can learn less complex decision boundaries. On
 the other hand, it means fewer parameters have to be learned and hence the optimization
 procedure needs fewer examples and the optimization objective is simpler.
@@ -434,7 +434,7 @@ Stochastic pooling * [ZF13]
 Table 2.1.: Pooling types for a set A of activations a∈ R.
 (*) For stochastic pooling, each of the p×p activation values ai in the pooling region gets
 picked with probability pi = ai∑
-aj ∈A aj . This assumes the activations ai are non-negative.
+aj∈A aj . This assumes the activations ai are non-negative.
 Pooling is applied for three reasons: To get local translational invariance, to get invariance
 against minor local changes and, most important, for data reduction to 1 s2 th of the data by
 using strides of s> 1.
@@ -480,7 +480,7 @@ A Dropout layer can be implemented as follows: For an input in of any shape s, a
 the same shape D∈{ 0, 1 }s is sampled, where each element di is sampled independently
 from a Bernoulli distribution. The results are element-wise multiplied to calculate the
 output out of the Dropout layer:
-out = D⊙in with di ∼B(1,p)
+out = D⊙in with di∼B(1,p)
 where ⊙ is the Hadamard product
 (A⊙B)i,j := (A)i,j(B)i,j
 Hence every value of the input gets set to zero with a dropout probability of p. Typically,
@@ -621,7 +621,7 @@ k-d
 Figure 2.6.: Dense block with L = 2 layers and a growth factor of k.
 Dense block have five hyperparameters:
 • The activation function being used. The authors use ReLU.
-• The size kw ×kh of filters. The authors use kw = kh = 3.
+• The size kw×kh of filters. The authors use kw = kh = 3.
 • The number of layers L, where L = 2 is a simple convolutional layer.
 • The number k of filters added per layer (called growth rate in the paper)
 It might be necessary use 1 × 1 convolutions to reduce the number of L·k feature maps.
@@ -1019,7 +1019,7 @@ the correlation between candidates output value V with the networks residual err
 S =
 ∑
 o∈O
-⏐⏐⏐⏐⏐⏐ ∑ p∈T ( Vp − ¯V ) (Ep,o − ¯Eo) ⏐⏐⏐⏐⏐⏐
+⏐⏐⏐⏐⏐⏐ ∑ p∈T ( Vp− ¯V ) (Ep,o− ¯Eo) ⏐⏐⏐⏐⏐⏐
 where O is the set of output nodes, T is the training set, Vp is the candidate neurons
 activation for a training pattern p. Ep,o is the residual output error at node o for
 pattern p. ¯V and ¯Eo are averaged values over all elements of T. This step is finished
@@ -1214,7 +1214,7 @@ n∑
 i=1
 n∑
 j=1
-Cij ·|i−j| [4.1]
+Cij·|i−j| [4.1]
 which punishes errors linearly with the distance to the diagonal. This method is called CMO
 in the following.
 As pointed out by Tobias Ribizel (personal communication), this optimization problem
@@ -1316,7 +1316,7 @@ Early stopping [Pre98] with the validation accuracy as a stopping criterion and 
 patience of 10 epochs. Kernel weights are initialized according to the uniform initialization
 scheme of He [HZRS15b] (see Appendix B.3).
 The architecture of the baseline model uses a pattern of
-Conv-Block(n) = (Convolution−Batch Normalization−Activation)n −Pooling
+Conv-Block(n) = (Convolution−Batch Normalization−Activation)n−Pooling
 The activation function is the Exponential Linear Unit (ELU) (see Table B.3), except for
 the last layer where softmax is used. Before the last two convolutional layer, a dropout
 layer with dropout probability 0.5 is applied. The architecture is given in detail in Table 5.1.
@@ -1335,19 +1335,19 @@ Input 0 0 3@32× 32
 3 Convolution 32@ 3 × 3 × 32 /1 9248 18841600 32 @ 32 × 32
 4 BN + ELU 64 163904 32 @ 32 × 32
 Max pooling 2 × 2 /2 0 40960 32@16× 16
-5 Convolution 64@ 3 × 3 × 32 /1 18496 9420800 64@16× 16
-6 BN + ELU 128 82048 64@16× 16
+5 Convolution 64@ 3 × 3 × 32 /1 18496 9420800 64@16 × 16
+6 BN + ELU 128 82048 64@16 × 16
 7 Convolution 64@ 3 × 3 × 64 /1 36928 18 857 984 64@16× 16
-8 BN + ELU 128 82048 64@16× 16
+8 BN + ELU 128 82048 64@16 × 16
 Max pooling 2 × 2 /2 20480 64@ 8× 8
-9 Convolution 64@ 3 × 3 × 64 /1 36928 4714496 64@ 8× 8
-10 BN + ELU 128 20608 64@ 8× 8
+9 Convolution 64@ 3 × 3 × 64 /1 36928 4714496 64@ 8 × 8
+10 BN + ELU 128 20608 64@ 8 × 8
 Max pooling 2 × 2 /2 5120 64@ 4× 4
 11 Convolution (v) 512@ 4 × 4 × 64 /1 524 800 1048064 512@ 1× 1
-12 BN + ELU 1024 3584 512@ 1× 1
+12 BN + ELU 1024 3584 512@ 1 × 1
 Dropout 0.5 0 0 512@ 1× 1
-13 Convolution 512@ 1 × 1 × 512 /1 262656 523776 512@ 1× 1
-14 BN + ELU 1024 3584 512@ 1× 1
+13 Convolution 512@ 1 × 1 × 512 /1 262656 523776 512@ 1 × 1
+14 BN + ELU 1024 3584 512@ 1 × 1
 Dropout 0.5 0 0 512@ 1× 1
 15 Convolution k @ 1 × 1 × 512 /1 k· (512 + 1) 1024 ·k k @ 1× 1
 Global avg Pooling 1 × 1 0 k k @ 1× 1
@@ -1632,7 +1632,7 @@ whereas clusters are separated by +.
 Cluster Spectral clustering Errors CMO Errors
 A A, A, A 0 A, A, A , Å 1
 B B, B 0 B, B 0
-C C, c, ⊂ and C , ξ, E and C 4 C, c, ⊂, C and C 1
+C C, c, ⊂ and C, ξ, E and C 4 C, c, ⊂, C and C 1
 D D, D, D, ⊿ 1 D, D, D 0
 E E and E, ε 2 E and E, ε, ϵ, ∈ 4
 F F and F, F 1 F and F, F 1
@@ -2117,19 +2117,19 @@ Input 0 0 3@32× 32
 3 Convolution 69@ 3 × 3 × 32 /1 42918 37684096 69 @ 32 × 32
 4 BN + ELU 138 353418 69 @ 32 × 32
 Max pooling 2 × 2 /2 0 40960 32@16× 16
-5 Convolution 64@ 3 × 3 × 32 /1 39808 20332544 64@16× 16
-6 BN + ELU 128 82048 64@16× 16
+5 Convolution 64@ 3 × 3 × 32 /1 39808 20332544 64@16 × 16
+6 BN + ELU 128 82048 64@16 × 16
 7 Convolution 64@ 3 × 3 × 64 /1 36928 18 857 984 64@16× 16
-8 BN + ELU 128 82048 64@16× 16
+8 BN + ELU 128 82048 64@16 × 16
 Max pooling 2 × 2 /2 20480 64@ 8× 8
-9 Convolution 64@ 3 × 3 × 64 /1 36928 4714496 64@ 8× 8
-10 BN + ELU 128 20608 64@ 8× 8
+9 Convolution 64@ 3 × 3 × 64 /1 36928 4714496 64@ 8 × 8
+10 BN + ELU 128 20608 64@ 8 × 8
 Max pooling 2 × 2 /2 5120 64@ 4× 4
 11 Convolution (v) 512@ 4 × 4 × 64 /1 524 288 1048064 512@ 1× 1
-12 BN + ELU 1024 3584 512@ 1× 1
+12 BN + ELU 1024 3584 512@ 1 × 1
 Dropout 0.5 0 0 512@ 1× 1
-13 Convolution 512@ 1 × 1 × 512 /1 262144 523776 512@ 1× 1
-14 BN + ELU 1024 3584 512@ 1× 1
+13 Convolution 512@ 1 × 1 × 512 /1 262144 523776 512@ 1 × 1
+14 BN + ELU 1024 3584 512@ 1 × 1
 Dropout 0.5 0 0 512@ 1× 1
 15 Convolution k @ 1 × 1 × 512 /1 512 ·k 512 ·k k @ 1× 1
 Global avg Pooling 1 × 1 0 k k @ 1× 1
@@ -2385,7 +2385,7 @@ j ← randomInteger(1,...,n) \{i}
 p← randomUniform(0, 1)
 C′← swap(C,i,j)
 s← accuracy(C′)
-if p< exp(s−bestScore T ) then
+if p< exp( s−bestScore T ) then
 C ←C′
 if s> bestScore then
 bestScore ←s
@@ -2463,14 +2463,14 @@ Name Augmentation Factor Used by
 Horizontal flip 2 [KSH12, WYS+15]
 Vertical flip 2 [DWD15]1
 Rotation ∼ 40 (δ = 20) [DSRB14]
-Scaling ∼ 14 (δ∈ [0.7, 1.4]) [DSRB14]
+Scaling ∼ 14 (δ ∈ [0.7, 1.4]) [DSRB14]
 Crops 322 = 1024 [KSH12, WYS+15]
 Shearing [Gra15]
 GANs [BCW+17]
-Brightness ∼ 20 (δ∈ [0.5, 1.5]) [How13]
+Brightness ∼ 20 (δ ∈ [0.5, 1.5]) [How13]
 Hue 51 (δ = 0.1) [MRM15, DSRB14]
 Saturation ∼ 20 (δ = 0.5) [DSRB14]
-Contrast ∼ 20 (δ∈ [0.5, 1.5]) [How13]
+Contrast ∼ 20 (δ ∈ [0.5, 1.5]) [How13]
 Channel shift [KSH12]
 Table B.1.: Overview of data augmentation techniques. The augmentation factor is calculated for
 typical situations. For example, the augmentation factor for random crops is calculated
@@ -2533,14 +2533,14 @@ However, regularization terms weighted with a constant λ∈ (0, +∞) are somet
 B.5. Optimization Techniques
 Most relevant optimization techniques for CNNs are based on SGD, which updates the
 weights according to the rule
-wji ←wji + ∆wji with ∆wji = −η∂Ex ∂wji
-where η∈ (0, 1), typically 0.01 (e.g., [MSM16]), is called the learning rate.
+wji←wji + ∆wji with ∆wji = −η∂Ex ∂wji
+where η ∈ (0, 1), typically 0.01 (e.g., [MSM16]), is called the learning rate.
 A slight variation of SGD is mini-batch gradient descent with the mini-batch B (typically
 mini-batch sizes are |B|∈{ 32, 64, 128, 256, 512 }, e.g. [ZF14]). Larger mini-batch sizes
 lead to sharp minima and thus poor generalization [KMN+16]. Smaller mini-batch sizes
 lead to longer training times due to computational overhead and to more training steps due
 to gradient noise.
-wji ←wji + ∆wji with ∆wji = −η∂EB ∂wji
+wji←wji + ∆wji with ∆wji = −η∂EB ∂wji
 Nine variations which adjust the learning rate during training are:
 • Momentum:
 w(t+1) ji ←w(t) ji + ∆w(t+1) ji with ∆w(t+1) ji = −η∂EB ∂wji + α∆w(t) ji
@@ -2553,8 +2553,8 @@ a,c are constants.
 • Performance Scheduling [SHY+13]: Measure the error on the cross validation set and
 decrease the learning rate when the algorithms improvement is below a threshold.
 • Exponential Decay Learning Rate [SHY+13]: η(t) = η(0) · 10− t k where t∈ N0 is the
-training step, η(0) is the initial learning rate, k∈ N≥1 is the number of training steps
-until the learning rate is decreased by 1 10 th.
+training step, η(0) is the initial learning rate, k ∈ N≥1 is the number of training steps
+until the learning rate is decreased by 1 10th.
 • Newbob Scheduling [new00]: Start with Performance Scheduling, then use Exponential
 Decay Scheduling.
 • Adam and AdaMax [KB14]
@@ -2623,16 +2623,16 @@ ELU
 
 
 x if x> 0
-α(ex − 1) if x≤ 0 (−∞, +∞)
+α(ex− 1) if x≤ 0 (−∞, +∞)
 
 
 
 1 if x> 0
 αex otherwise [CUH15]
 Softmax‡ o(x)j = exj ∑K
-k=1 exk [0, 1]K o(x)j ·
+k=1 exk [0, 1]K o(x)j·
 ∑K
-k=1 exk −exj ∑K
+k=1 exk−exj ∑K
 k=1 exk [KSH12, Tho14a]
 Maxout‡ o(x) = maxx∈x x (−∞, +∞)
 
@@ -2665,7 +2665,7 @@ y
 ϕ2(x) = tanh(x)
 ϕ3(x) = max(0,x)
 ϕ4(x) = log(ex + 1)
-ϕ5(x) = max(x,ex − 1)
+ϕ5(x) = max(x,ex− 1)
 Figure B.1.: Activation functions plotted in [−2, +2]. tanh and ELU are able to produce negative
 numbers. The image of ELU, ReLU and Softplus is not bound on the positive side,
 whereas tanh and the logistic function are always below 1.
@@ -2688,7 +2688,7 @@ C.1. Parameter Numbers
 • A fully connected layer with n nodes, k inputs has n· (k + 1) parameters. The +1 is
 due to the bias.
 • A convolutional layer i with ki filters of size n×m being applied to ki−1 feature maps
-has ki ·ki−1(n·m + 1) parameters. The +1 is due to the bias.
+has ki·ki−1(n·m + 1) parameters. The +1 is due to the bias.
 • A fully connected layer with n nodes after k feature maps of size m1 ×m2 has
 n· (k·m1 ·m2 + 1) parameters.
 • A dense block with a depth of L, a growth rate of n and 3 × 3 filters has L + n· 32 +
@@ -2984,7 +2984,7 @@ h← desired image height
 for Image and associated label (x,y) in DS do
 i← randint(0,L.width−w)
 j ← randint(0,L.height−h)
-cL ← crop(y, (i,j), (i + w,j + h))
+cL← crop(y, (i,j), (i + w,j + h))
 if at least 50% of s are of one class then
 cI ← crop(x, (i,j), (i + w,j + h))
 D.append((cI,cL))
@@ -3572,7 +3572,7 @@ Available: http://dx.doi.org/10.1007/978-3-642-37431-9_44
 [WYS+15] R. Wu, S. Yan et al., “Deep image: Scaling up image recognition,” arXiv
 preprint arXiv:1501.02876, vol. 7, no. 8, Jul. 2015. [Online]. Available:
 https://arxiv.org/abs/1501.02876v4
-[WZZ+13] L. Wan, M. Zeileretal., “Regularization of neural networks using dropconnect,”
+[WZZ+13] L. Wan, M. Zeiler etal., “Regularization of neural networks using dropconnect,”
 in International Conference on Machine Learning (ICML), no. 30, 2013,
 pp. 1058–1066. [Online]. Available: http://www.matthewzeiler.com/pubs/
 icml2013/icml2013.pdf

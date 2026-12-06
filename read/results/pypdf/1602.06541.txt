@@ -168,7 +168,7 @@ However, this can only support the explanation of
 particular problems or showcase special situation. For
 meaningful information about the overall accuracy, there
 are a couple of metrics how accuracy can be defined.
-For this section, let k∈ N be the number of classes,
+For this section, let k ∈ N be the number of classes,
 nij ∈ N0 with i,j ∈ 1,...,k be the number of pixels
 which belong to class i and were labeled as class j.
 (nij) is called a confusion matrix. Let ti = ∑k j=1 nij
@@ -204,12 +204,12 @@ problem P1 are used in [LSD14]:
 1
 k · ∑k i=1 nii ti−nii+∑k j=1 nji ∈ [0, 1]
 • frequency weighted intersection over union:
-(∑k i=1 ti) −1 ∑k i=1 ti · nii ti−nii+∑k j=1 nji ∈ [0, 1]
+(∑k i=1 ti) −1 ∑k i=1 ti· nii ti−nii+∑k j=1 nji ∈ [0, 1]
 Another problem might be pixels which cannot be
 assigned to one of the known classes. For this reason,
 [SWRC06] makes use of a void class. This class gets
 completely ignored for all quality measures. Hence the
-total number of pixels is assumed to be width·height−
+total number of pixels is assumed to be width · height −
 number of void pixels.
 One way to deal with problem P1 and problem P2
 is giving the confusion matrix as done in [SWRC06].
@@ -384,7 +384,7 @@ This segmentation pipeline is visualized in Figure 2.
 This approach was taken by [BKTT15] and a majority
  of the VOC2007 participants [EVGW+a]. As this
 approach has to apply the patch classifier 512 · 512 =
-262 144 times for images of size 512 px×512 px, there
+262 144 times for images of size 512 px ×512 px, there
 are techniques for speeding it up such as applying a
 stride and interpolating the results.
 Neural networks are able to apply the sliding window
@@ -653,7 +653,7 @@ D. SVMs
 SVMs are well-studied binary classifiers which can
 be described by five central ideas. For those ideas, the
 training data is represented as (xi,yi) where xi is the
-feature vector and yi ∈{−1, 1 } the binary label for
+feature vector and yi∈{−1, 1 } the binary label for
 training example i∈{ 1,...,m}.
 1) If data is linearly separable, it can be separated
 by a hyperplane. There is one hyperplane which
@@ -663,7 +663,7 @@ minimize
 w,b
 1
 2‖w‖2
-s.t. ∀m i=1yi · (⟨w, xi⟩ + b)| {z }
+s.t. ∀m i=1yi· (⟨w, xi⟩ + b)| {z }
 sgn applied to this gives the classification
 ≥ 1
 2) Even if the underlying process which generates the
@@ -682,9 +682,9 @@ w
 m∑
 i=1
 ξi
-s.t. ∀m i=1yi · (⟨w, xi⟩ + b) ≥ 1 −ξi
+s.t. ∀m i=1yi· (⟨w, xi⟩ + b) ≥ 1 −ξi
 Note that 0 ≤ ξi ≤ 1 means that the data point
-is within the margin, whereas ξi ≥ 1 means it is
+is within the margin, whereas ξi≥ 1 means it is
 misclassified. An SVM with C > 0 is also called
 a soft-margin SVM.
 3) The primal problem is to find the normal vector
@@ -709,13 +709,13 @@ maximize
 αi
 m∑
 i=1
-αi − 1 2
+αi− 1 2
 m∑
 i=1
 m∑
 j=1
 αiαjyiyj⟨xi, xj⟩
-s.t. ∀m i=10 ≤αi ≤C
+s.t. ∀m i=10 ≤αi≤C
 s.t.
 m∑
 i=1
@@ -750,7 +750,7 @@ binary classifiers to multi-class classification is
 the one-vs-all and the one-vs-one strategy. In the
 one-vs-all strategy n classifiers have to be trained
 which can distinguish one of the n classes against
-all other classes. In the one-vs-one strategy n2 −n 2
+all other classes. In the one-vs-one strategy n2−n 2
 classifiers are trained; one classifier for each pair
 of classes.
 A detailed description of SVMs can be found

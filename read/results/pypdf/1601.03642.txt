@@ -351,7 +351,7 @@ Recurrent neural networks — LSTM networks, to be exact
 (GRU) to build a network which can be trained to generate
 music. Instead of taking notes directly or MIDI files, Nayebi
 and Vitelli took raw audio waveforms as input. Those audio
-waveforms are feature vectors given for time steps 0, 1, . . . , t −
+waveforms are feature vectors given for time steps 0, 1, . . . , t−
 1, t. The network is given those feature vectors X1, . . . , Xt
 and has to predict the following feature vector Xt+1. This
 means it continues the music. As the input is continuous, the
