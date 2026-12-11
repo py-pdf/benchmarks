@@ -1,0 +1,23 @@
+plain: no further entries
+comb: /Ff Comb, /MaxLen 4
+multiline: /Ff Multiline
+centered: /Q 1, centered
+right: /Q 2, right-aligned
+font_color: /DA with a red font
+border_style: /BS with /W 3 and /S /B, /MK /BC red
+empty_border_style: empty /BS, /MK /BC red
+border_color: /MK /BC red, no /BS
+background_color: /MK /BG gray
+list_box: list box, /Ff MultiSelect, a and c selected
+list_box_with_one_selection: list box, b selected
+combo_box: combo box, b selected
+form_da: no /DA, the form has /Helv 7 Tf 0.5 g
+da_without_tf: /DA without Tf: 0 0 1 rg
+old_appearance: old compressed /AP with /OC
+empty_text: no /V and no /DA
+empty_list_box: list box without /V and /DA
+empty_list_box_without_options: list box without /Opt, /V and /DA
+
+rotated_page_90: /MK /R 90 on a page with /Rotate 90
+
+rotated_page_270: /MK /R 270 on a page with /Rotate 270

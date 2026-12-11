@@ -1,0 +1,162 @@
+NASA/TP-          1999-209012
+ Flush Airdata Sensing (FADS) System
+ CalnbratnonProceduresand Results
+ for Blunt Forebodies
+ Brent  R. Cobleigh,    Stephen   A. Whitmore,    and   Edward    A. Haering,    Jr.
+ Do,den   Flight   Research   Center
+ Edwards,    California
+ Jer O, Borrer
+ Johnson   Space    Center
+ Houston,    Texas
+ V. Eric Roback
+ Langley.  Research    Center
+ Hampton,     Virginia
+  November           1999
+
+                                       The NASA         STI Program         Office...      in Profile
+Since its founding,      NASA has been dedicated                                 CONFERENCE           PUBLICATION.
+to the advancement       of aeronautics and space                                Collected   papers from scientific      and
+science. The NASA Scientific           and Technical                             technical   conferences,    symposia,     seminars,
+Information     (STI) Program      Office plays a key                            or other meetings     sponsored     or cosponsored
+part in helping    NASA maintain        this                                     by NASA.
+important    role.
+                                                                                 SPECIAL      PUBLICATION.           Scientific,
+                                                                                 technical,   or historical   information    from
+The NASA STI Program Office is operated                by
+                                                                                 NASA programs,        projects,   and mission,
+Langley    Research     Center, the lead center for
+                                                                                 often concerned      with subjects    having
+NASA's     scientific  and technical     information.
+                                                                                 substantial   public interest.
+The NASA STI Program            Office provides      access
+to the NASA STI Database,           the largest collection
+                                                                                 TECHNICAL         TRANSLATION.            English-
+of aeronautical     and space science STI in the
+                                                                                 language    translations   of foreign    scientific
+world. The Program         Office is also NASA's
+                                                                                 and technical     material pertinent    to
+institutional   mechanism      for disseminating      the
+                                                                                 NASA's     mission.
+results of its research     and development       activities.
+These results are published        by NASA in the
+                                                                            Specialized    services   that complement       the STI
+NASA STI Report Series, which includes               the
+                                                                            Program    Office's diverse offerings       include
+following    report types:
+                                                                            creating   custom thesauri,     building customized
+                                                                            databases,   organizing     and publishing     research
+     TECHNICAL          PUBLICATION.          Reports    of
+                                                                            results..,   even providing      videos.
+     completed     research    or a major significant
+     phase of research      that present the results of                     For more information        about the NASA STI
+     NASA programs         and include extensive       data
+                                                                            Program    Office, see the following:
+     or theoretical    analysis.   Includes compilations
+     of significant    scientific  and technical     data                   •    Access the NASA STI Program              Home Page
+     and information       deemed    to be of continuing
+                                                                                 at http ://www.sti.nasa.gov
+     reference    value. NASA's      counterpart     of
+     peer-reviewed      formal professional      papers but
+                                                                            •    E-mail your question        via the Internet   to
+      has less stringent    limitations   on manuscript
+                                                                                 help@sti.nasa.gov
+      length and extent of graphic        presentations.
+                                                                            •    Fax your question       to the NASA Access Help
+     TECHNICAL          MEMORANDUM.               Scientific                     Desk at (301) 621-0134
+      and technical    findings that are preliminary        or
+      of specialized    interest,  e.g., quick release                      •    Telephone     the NASA Access         Help Desk at
+      reports, working     papers,   and bibliographies                          (301) 621-0390
+      that contain minimal       annotation.   Does not
+      contain extensive     analysis.                                          Write to:
+                                                                               NASA Access Help Desk
+      CONTRACTOR           REPORT.       Scientific  and                       NASA Center for AeroSpace             Information
+      technical   findings by NASA-sponsored                                   7121 Standard       Drive
+      contractors    and grantees.                                             Hanover,     MD 21076-1320
+
+NASA/TP-            1999-209012
+ FlushAirdataSensing(FADS)System
+ Calibration Proceduresand Results
+ for Blunt Forebodies
+Brent   R. Cobleigh,      Stephen    A. Whitmore,      and Edward       A. Haering,     Jr.
+Dryden     Flight   Research     Center
+Edwards,      California
+Jerry.  Borrer
+Johnson     Space    Center
+Houston,     Texas
+V. Eric   Roback
+Langley.    Research     Center
+Hampton,      Virginia
+National     Aeronautics     and
+Space    Administration
+Dryden     Flight   Research     Center
+Edwards,     California     93523-0273
+November            1999
+
+                                         ACKNOWLEDGMENT
+Cover photo courtesy of NASA Langley Research             Center, L97-1039,    "X-33 Metal Model Testing in Low
+Turbulence    Pressure Tunnel."
+                                                       NOTICE
+  Use of trade names or names of manufacturers         in this document   does not constitute   an official endorsement
+  of such   products    or manufacturers,      either  expressed    or implied,   by the National      Aeronautics     and
+  Space Administration.
+                                              Available   from the following:
+                                                                     National Technical     Information   Service  (NTIS)
+   NASA Center      for AeroSpace    Information   (CASI)                                         5285 Port Royal Road
+   7121 Standard    Drive
+                                                                                           Springfield,  VA 22161-2171
+   Hanover,   MD 21076-1320                                                                               (703) 487-4650
+   (301) 621-0390
+
+               FLUSH             AIRDATA                   SENSING                 (FADS)            SYSTEM                CALIBRATION
+                 PROCEDURES                           AND          RESULTS                 FOR          BLUNT              FOREBODIES*
+                                  Brent    R. Cobleigh,       t Stephen      A. Whitmore,        ¢ and Edward         A. Haering,       Jr. §
+                                                           NASA       Dryden      Flight   Research       Center
+                                                                         Edwards,      California
+                                                                              Jerry   Borrer '11
+                                                                  NASA      Johnson       Space    Center
+                                                                            Houston,      Texas
+                                                                            V. Eric    Roback     #
+                                                               NASA       Langley      Research       Center
+                                                                         Hampton,        Virginia
+                                   Abstract                                                locations     on the flight      vehicle    are required       and the wind-
+                                                                                           tunnel    calibration       model     should     have     pressure     ports    in
+      Blunt-forebody          pressure     data    are   used    to study      the         similar    locations.     The    procedure       for calibrating       a FADS
+ behavior      of the    NASA        Dryden      Flight    Research       Center           system     is outlined.
+ flush     airdata      sensing      (FADS)        pressure        model       and
+ solution     algorithm.      The     model     relates     surface     pressure                                        Nomenclature
+ measurements           to   the   airdata     state.    Spliced      from     the
+ potential     flow    solution     for   uniform      flow    over    a sphere            a, b, c             angle-of-sideslip        solution     parameters
+ and the modified         Newtonian         impact     theory,    the model       is       A, B                angle-of-attack        solution     parameters
+ shown     to apply     to a wide     range    of blunt-forebody          shapes
+ and   Mach      numbers.       Calibrations       of a sphere,        spherical           A', B',    C'       angle-of-sideslip        solution     parameters
+cones,     a Rankine      half-body,       and the F-14,       F/A- 18, X-33,              Cp                  pressure     coefficient,      (p - poo)/qo_
+ X-34,     and    X-38     configurations         are    shown.      The    three
+calibration        parameters        are    well-behaved          from     Mach            Cp_                 impact     pressure     coefficient,      (p - poo)/q,.
+0.25    to Mach      5.0,   an angle-of-attack          range    extending       to       d                    diameter
+ greater      than      30°,    and      an     angle-of-sideslip           range
+extending        to   greater    than     15°. Contrary          to  the    sharp         ESP                 electronic      scanning      pressure
+calibration        changes       found      on    traditional       pitot-static          f                   ellipsoid     fineness     ratio,   major     axis
+systems       at transonic      speeds,     the   FADS       calibrations      are                                                                minor     axis
+smooth,        monotonic         functions       of   Mach       number       and         FADS                 flush  airdata    sensing
+effective      angles      of   attack     and    sideslip.      Because       the        FPM                 FADS       pressure     model
+FADS       calibration      is sensitive      to pressure       port   location,
+detailed       measurements            of   the    actual      pressure       port        HARV                High     Alpha     Research      Vehicle
+                                                                                          LMVS                Lockheed        Martin     Vought     Systems
+    *Patent pending.
+                                                                                          M                   Mach      number
+    *Aerospace Engineer, Senior member, AIAA.
+    :_Aerospace Engineer, Senior member, AIAA.
+                                                                                          n                   number      of ports
+    §Aerospace Engineer.
+   1Senior Systems Engineer.                                                              NTS                 National      Technical      Systems
+    #Aerospace Technologist,       Senior member, AIAA.
+                                                                                          P                   pressure
+    Copyright © 1999 by the American             Institute  of Aeronautics     and
+Astronautics,    Inc. No copyright is asserted in the United States under                  Poo                free-stream       static   pressure,     lbf/ft 2
+Title 17, U.S. Code. The U.S. Government           has a royalty-free license to
+                                                                                                              total   pressure,     Ibf/ft 2
+exercise     all  rights    under    the    copyright     claimed     herein    for        Pt
+Governmental      purposes. All other rights are reserved by the copyright
+owner.
+                                                                                      1
+                                                        American     Institute of Aeronautics    and Astronautics

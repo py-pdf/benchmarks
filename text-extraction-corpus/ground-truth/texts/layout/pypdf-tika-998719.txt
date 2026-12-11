@@ -1,0 +1,327 @@
+262                                                                     IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 18, NO. 3, MARCH 1999
+        Gradient-Based Iterative Image Reconstruction
+     Scheme for Time-Resolved Optical Tomography
+                          Andreas H. Hielscher,* Alexander D. Klose, and Kenneth M. Hanson
+  Abstract- Currently available tomographic image reconstruc-           and has been applied in a variety of pilot studies concerned
+tion schemes for optical tomography (OT) are mostly based on            with monitoring of blood oxygenation [ 1 1 ]-[ 181, hemorrhage
+the limiting assumptions of small perturbations and a priori            detection [8], [ 19]-[21], functional imaging of brain activities
+knowledge of the optical properties of a reference medium.
+Furthermore, these algorithms usually require the inversion of          [22]-[26], Alzheimer diagnosis [ 121, [27], [28], early diagnosis
+large, full, ill-conditioned Jacobian matrixes. In this work a          of rheumatic disease in joints [29]-[31], and breast cancer
+gradient-based iterative image reconstruction (GIIR) method is          detection [7], [32]-[37]. However, a major challenge remains
+presented that promises to overcome current limitations. The            the development of algorithms that efficiently transform these
+code consists of three major parts: 1) A finite-difference, time-       measurements into accurate cross-section images of various
+resolved, diffusion forward model is used to predict detector
+readings based on the spatial distribution of optical properties;       body parts.
+2) An objective function that describes the difference between             Currently available reconstruction algorithms for OT have
+predicted and measured data; 3) An updating method that uses            several limitations that need to be overcome before they can
+the gradient of the objective function in a line minimization           be routinely applied in a clinical setting. In contrast to X rays,
+scheme to provide subsequent guesses of the spatial distribution of     near-infrared photons used in OT do not cross the medium on
+the optical properties for the forward model. The reconstruction
+of these properties is completed, once a minimum of this objective      a straight line from the source to the detector. The photons
+function is found. After a presentation of the mathematical             are strongly scattered throughout the tissue. Hence, standard
+background, two- and three-dimensional reconstruction of simple         backprojection methods have only limited success [38]-[41].
+heterogeneous media as well as the clinically relevant example of          A majority of available reconstruction algorithms are based
+ventricular bleeding in the brain are discussed. Numerical studies      on perturbation methods [42]-[59]. These algorithms have
+suggest that intraventricular hemorrhages can be detected using
+the GIIR technique, even in the presence of a heterogeneous             limited practical application because of their inherent assump-
+background.                                                             tion that the variations in the optical properties within the
+                                                                        medium are small, or that the properties of a reference medium
+  Index Terms- Infrared imaging, optical tomography, time-
+resolved imaging, tomographic reconstruction, turbid media.             similar to the unknown medium are available. Furthermore,
+                                                                        they are computationally very expensive since they require
+                                                                        the inversion of large full ill-conditioned Jacobian matrixes.
+                        I. INTRODUCTION                                    In this paper we report on a new approach, which we refer
+I N recent years researchers have invested considerable ef-             to as gradient-based iterative image reconstruction (GIIR),
+   forts toward tomographic imaging systems that use near-              that overcomes problems encountered with the perturbation
+infrared (NIR) light [ l]-[5]. In this novel medical imaging            method. First we will review the basic features of perturbation
+technique, commonly referred to as optical tomography (OT),             schemes to contrast them to the GIIR technique. This review
+one attempts to reconstruct the spatial distribution of optical         will be followed by a detailed account of the particular
+properties (absorption and transport scattering coefficients, pa        structure and mathematical background of a time-resolved
+and &) within the body from measurements of transmitted                 image reconstruction algorithm. To illustrate the performance
+near-infrared light intensities. The source is typically a laser        of that code we will present results for two-dimensional
+whose light is delivered through optical fibers to several              (2-D) and three-dimensional (3-D) reconstruction of simple
+locations around or inside the organ under investigation. The           heterogeneous media as well as simulated reconstructions of
+technology for making such light-transmission measurements              a slice through an infant’s brain.
+on human subjects is nowadays readily available [6]-[lo]
+                                                                                                II. BACKGROUND
+  Manuscript received July 21, 1998; revised February 16, 1999. This work
+was supported in part by a fellowship from the Los Alamos National Labo- A. Perturbation iMethods with Full Matrix Inversion
+ratory and by the Dean’s Office of the College of Medicine, State University
+of New York Health Science Center. The Associate Editor responsible for    As pointed out in a recent review by At-ridge and Hebden
+coordinating the review of this paper and recommending its publication was [60] the majority of the current research in OT is based
+R. Barbour. Asterisk indicates corresponding author.
+  *A. H. Hielscher and A. D. Klose are with the State University of New on a perturbation approach involving the inversion of large
+York, Downstate Medical Center, Brooklyn Department of Pathology, Box   Jacobian matrixes. (Arridge and Schweiger [42]-[45], Barbour
+25, 450 Clarkson Avenue, Brooklyn, NY 11203 USA.                        et aZ. [46]-[49], Paulsen and Jiang [50]-[54], Schottland et
+  K. M. Hanson is with the Los Alamos National Laboratory, DX-3: Hydro-
+dynamic Applications, MS P940, Los Alamos, NM 87545 USA.                aZ. [55], O’Leary et aZ. [56], Paithankar et a2. [57], and
+  Publisher Item Identifier S 0278-0062(99)04008-2.                     Klibanov and Lucas [58], [59]). All these methods have
+                                                      027%0062/99$10.00 @ 1999 IEEE
+
+ HIELSCHER et cd.: GRADIENT-BASED ITERATIVE IMAGE RECONSTRUCTION SCHEME                                                          263
+  in common the assumption that the unknown distribution
+  of optical properties, < = [pa(r), pt (7=)] is a small pertur-
+ bation to an estimated distribution &. From the assumed
+  distribution of optical properties, it is possible to predict
+ measurements values Mp given a forward model or theory
+ F, Mp = F[&.]. The forward model is typically a diffusion
+  equation derived as an approximation to the equation of
+ radiative transfer. Experimental measurement values M are
+  commonly considered to be taken on the boundary 8fi of the
+  system under investigation. A variety of parameters have been                       comparison of predicted and measured dat
+  considered for M, e.g., fluence rates, either obtained by time-                      Taylor expansion around estimate <
+  or frequency-dependent measurements, maximum of fluence                            I=, ;;F;;;;;;;;;):... 1
+  in time-resolved measurements, phase shifts of photon density
+  waves, etc.
+    Assuming that the estimated spatial distribution <e is close
+  to the actual distribution [, one can perform a Taylor expansion                        by calculating AC = [A/.L~, A/L\]
+  as follows:                                                                    II I
+  where F’ and F” are the first- and second-order derivatives of
+  the forward model with respect to the optical properties <. The
+  derivatives F’ and F” can be represented as matrixes and are
+  commonly referred to as the Jacobian or the weightfunction
+  (F’ + J) and the Hessian (F” + If) of the problem. If             Fig. 1. Basic flow chart for reconstruction algorithms based on perturbation
+  we define the difference between experimentally obtained and      methods that employ full Jacobian matrix inversion.
+  predicted measurement values as AM = M - Mp and the
+  difference between actual and estimated distribution of optical   Jacobian matrix more diagonally dominant [5 11. For more
+  properties as A< = I - &, (1) becomes                             details on the perturbation techniques and other reconstruction
+             LWW = &]Q + &%[&]LC + * * * .                          methods currently applied in OT, see the review by Arridge
+                                                               69
+                                                                    and Hebden [60].
+    By neglecting second-order terms on the right-hand side, (2)
+  becomes linear. The reconstruction problem is then reduced to     B. GIIR Schemes
+  solving a set of linear equations for A<
+                                                                       GIIR schemes [61]-[63] differ fundamentally from the
+                        A< = J-l[<&M.                          (3)  perturbation approach employed by the majority of researchers
+                                                                    in the field of optical tomography. This statement is true
+  Knowing A[ and the reference medium & allows to calculate         even though many common features exist. As in all other
+  the distribution C = Ac + &, which is the desired image.          methods, the goal of the GIIR scheme is to reconstruct the
+  This approach may be generalized to iterative reconstruction      distribution of the optical properties inside a medium from a
+  schemes, which successively update & so that 1 = <e + A<l+        given set M of measurements on the circumference, 80 of
+  L& + “.. In Fig. 1 these successive updates are described         the medium. Analogous to the perturbation approach depicted
+  as outer iteration.                                               in Fig. 1, we can divide the GIIR scheme in three different
+    The major computational effort of this approach lies in the     major components (see Fig. 2).
+  inversion of the large full ill-conditioned Jacobian matrix. Usu-        Forward ModeZ: As in the perturbation approach, this
+  ally this inversion is not attempted directly, but is considered         model is a theory or algorithm that predicts a set of
+  as an optimization problem in which the functional                       measured signals Mp based on the position of the light
+                   IlJbM - AMll = wo                                       source and the spatial distribution of optical properties
+                                                               (4)
+  is minimized. Commonly applied techniques are conjugated                 Analysis Scheme: Here, an objective function 4 is de-
+  gradient descent (CGD), singular value decomposition (SVG),              fined, which describes the difference between the mea-
+  projection onto convex sets (POCS), algebraic or simultaneous            sured, M and predicted data, Mp. A simple example is
+, algebraic reconstruction techniques (ART or SART) [48], or               the least square error norm $([) h (M - Mp(<))2.
+  the recently developed elliptic system method (ESM) [58]. In             Since the problem is highly ill posed, a penalty or
+  Fig. 1, this step is called inner iteration,                             regularization term R is usually added to the objective
+    Since the problem of solving (3) is ill posed, regularization          function. Note that by defining the objective function in
+  techniques are often employed, which put additional con-                 this way, E linearization of the problem is performed.
+  straints on the solution vector Q. Regularization of these               Updating Scheme: Once the objective function is de-
+  problems is obtained by making the highly ill-conditioned                fined, the task becomes to minimize 4. This is accom-
+
+264                                                                                      IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 18, NO. 3, MARCH 1999
+                                                                                          work on similar reconstruction schemes as presented in this
+                                                                                          paper.
+                  I       FORWARD MODEL, F
+                   (depends on estimated system parameter:                                   In summary, the major difference between the perturbation
+                  I       absorption coefficient FJr),                                    approaches described in Section II-A and the proposed GIIR
+                      transport scattering coefficient f&(r))
+                  I            Diffusion Theorv                                           scheme is that the inverse problem is to be solved as an
+                                                                                          optimization problem, rather than a perturbation problem.
+                                                                                          While in both methods Jacobian matrixes are calculated, they
+                                                                                          are used in different ways in the reconstruction process. In
+                  I          Measured Data, M               w Exper. 1                    the perturbation approach, the Jacobian matrix needs to be
+                                                                                          inverted to obtain one update A< of the optical properties in
+                         ANALYSIS SCHEME                                                  the medium. This inversion, in itself, is an extremely time-
+                  comparison of predicted and measured data                               consuming iterative process, which sometimes also is referred
+                        => define objective function q(c)                                 to as optimization. In the GIIR scheme, the Jacobian is part
+                               -                    R                                     of the gradient calculation of the objective function. Once this
+                                                                                          gradient is found, a line minimization of the objective function
+                                                                                          along the direction of the gradient is performed to find the
+                                                                                          update for the optical properties. This line minimization does
+                                                                                          not require the computationally expensive inversion of the
+                       calculate gradient                                                 Jacobian matrix.
+                      2k _ a@ ak4                                                            In the remainder of this paper we will discuss in detail the
+                        36 -2&*
+                       adjoint differentiation                                            mathematical background and actual implementation of the
+                                                                                          time-resolved image reconstruction scheme, which is based
+                                               V                                          on a finite-difference forward model of the diffusion equation.
+                            1 D Line minimization of o(c)
+                       along direction of conjugated gradient                             To illustrate the performance of that code, we will show
+                                                                                          simulated reconstruction examples of well-defined objects in
+                                                                                          a homogeneous background and a more clinically relevant
+Fig. 2.   Flow diagram of GIIR scheme used in this work.                                  reconstruction of brain tissue.
+                                                                                                                            III. THEORY
+         plished in two substeps.
+              First, the gradient of the objective function c@( <) /c![                   A. Forward A4odel
+              is calculated by means of so-called adjoint differen-
+                                                                                              As a forward model that describes the photon propagation
+              tiation. Note that this gradient is not identical to the
+                                                                                          in the turbid medium and predicts the measurements at the
+              weight function or Jacobian used in the perturbation
+                                                                                          detector position rd we use the 2- or 3-D time-dependent dif-
+              approach. The effective calculation of this gradient
+                                                                                          fusion equation with zero-boundary condition. For notational
+              poses a major challenge in itself and is described in
+                                                                                          simplicity we will first develop all concepts in two dimensions.
+              detail later.
+                                                                                          The extensions to three dimensions is straightforward and
+              Second, given the gradient an iterative line min-
+                                                                                          will be outlined whenever appropriate. The time-dependent
+              imization in the direction of the gradient is per-
+                                                                                          diffusion equation is given as
+              formed. This step is labeled inner iteration in Fig. 2
+              and consists of several forward calculations in which
+              the optical parameters [ are varied. Once the min-                                   g=~(D~)+~(Dg)-cpau+s. (5)
+              imum along the line is found, a new gradient is
+              calculated at this minimum (outer iteration) and                            Here, U = U( X, y, i) is the fluence rate [Wcmm2] and S =
+              another line minimization is performed, now along                           S(X, y, i) is the source strength at position (x, y) and time L
+              a different direction in the C space. These steps are                       The position-dependent absorption and diffusion coefficients
+              repeated until a distribution [ is found for which                          are denoted by pa = P~(x, y) and D = D(x, g), respectively.
+              $(<) is smallest.                                                           The speed of light in the medium is represented by c. The
+                                                                                          diffusion coefficient is defined as D = c - [3~~ + 3( 1 - g)ps] -’
+    The inner iteration in the perturbation approach (Fig. 1) con-
+                                                                                          where g is the scattering anisotropy value equal to the average
+ sists in solving (4) which contains the large full ill-conditioned
+                                                                                          value of the cosine of the angle through which photons are
+Jacobian matrix and is usually very time consuming. During
+                                                                                          scattered. The coefficient & = (1 - g)ps is called the reduced
+the inner iteration of the perturbation approach the parameters
+                                                                                          or transport scattering coefficient.
+ < are fixed, unlike in the line-minimization scheme (Fig. 2).
+                                                                                              Equation (5) is solved by replacing the temporal and spa-
+While the outcome of the inner iteration in Fig. 1 is one update
+                                                                                          tial derivatives by their finite-difference approximations as
+ < + A<, the inner iteration in Fig. 2 provides several updates
+                                                                                          follows:
+ < + A<1 + A& + .a. before a new gradient needs to be
+ calculated. The superiority of this method was most recently                                                                 ai7       un - un-l
+                                                                                                                              -Z                                            (61
+ acknowledged by Arridge and Schweiger [64], who currently                                                                    at              At
+
+HIELSCHER et aZ.: GRADIENT-BASED ITERATIVE IMAGE RECONSTRUCTION SCHEME                                                         265
+                                                                  column-ordering in the second half step [(9b)], and letting
+                                                                  n take on fractional values, we can compactly represent
+                                                                  (9a) and (9b) as
+                                                                                   Aun+llz = Bun + sn+l/d                   (loa)
+where
+                                                                  or
+                                                                                Un+r/z = A-lBUn + A-lSn+l.?                 (lob)
+                                                                     The structures of the matrixes A and B remain the same
+                                                                  in both half-time steps, but the absolute values of the matrix
+                                                                  elements differ. The advantage of the AD1 method is that by
+The distances between spatial and temporal mesh points are
+                                                                  correct ordering the matrix, A can always be made tridiagonal,
+given by Ax, Ay, and At, respectively. The approximations
+                                                                  e.g., for the first half step
+are obtained by simply differencing the partial derivatives as it
+stands and centering everything appropriately. The interpolated
+value of D halfway between the grid points is gotten by linear          Aii = 1 + wa$ + (Di+l,2,j + Di4& (lla)
+interpolation Di+lpj = (Di,j + Di+i,j)/2.
+   By substituting the finite-difference approximations (7) and
+(8) in the diffusion equation (5), we obtain a difference
+equation that needs to be solved forward in time. The finite-        The matrix A needs to be inverted to compute Un+‘i2 from
+difference approximations to the spatial derivatives (7) can       Un (lob). Since A is always tridiagonal, the inversion can
+be evaluated at time index n + 1 or n when we are solving         easily be done in O(N) computations [66]. Furthermore, the
+the difference equation for ZF+‘. Methods that evaluate the       AD1 method is unconditionally stable for any value of At and
+spatial derivatives at the past time instance (n) are called      is acccurate to O[(&)2]+O[(Ax)2] [65]. From now on we do
+explicit, while methods that evaluate the spatial derivatives at  not distinguish between the two half-time steps for notational
+the present time instance (n + 1) are called implicit. Explicit    simplicity. For further information on explicit, implicit, and
+methods lead to simple and fast solution of the finite-difference AD1 methods see [63], [65], [67], and [68].
+equation, however, they are only conditionally stable. Implicit      The generalization of the AD1 method to three dimensions
+methods prove to be unconditionally stable, but lead to more       is straightforward. Equations (9a) and (9b) have to be replaced
+complex solution schemes.                                         by three equations containing, respectively, only Un and
+   To combine the simplicity of explicit methods with the          Un+i/s Un+l/s and Un+z/s and Un+z/s and ,rJn+i. These
+stability of fully implicit methods, we use in this work          three equations are identical, except for a cyclic shifting of
+a technique known as alternating-directions implicit (ADI)        the implicit term among the x, y, and z derivatives. The major
+method [65]. In this method, the computation of Un+’ from          difference between the 2- and 3-D AD1 method is that, in three
+                                                                   dimensions, the unconditional stability is lost and is replaced
+Un is broken up into two time steps. In the first half-time step, the spatial derivative in only one direction is by the stability condition At < [1.5 a Ax/Di,j]. Furthermore,
+evaluated at the present time instance (implicit) and the other    the accuracy drops to O[(At)] + O[(AX)~] [65].
+spatial derivatives are evaluated at the previous time instance
+(explicit). In the next half-time step, the implicit and explicit B. Analysis Scheme
+directions are switched, etc. The difference equations for the
+                                                                     The forward model is used to calculate detector responses at
+two half-time steps are given as
+                                                                   a set of detector position M. Let Y denote the measurements
+                                                                   of the diffuse intensity U for all s l M. We assume, for sim-
+                                                                   plicity, that the measurements are corrupted by uncorrelated
+                                                                   Gaussian noise. However, note that the method we propose is
+                                                                   not limited to this choice and could just as well have chosen a
+                                                                   more complex model such as Poisson noise. In this work the
+                                                                   objective function is defined as
+   We call the vector U row ordered if the elements
+of   the  vector U are ordered         such   that   we    first   The first sum over s indicates a summation over all source-
+enumerate the x values before increasing the y value               detector pairs, while the second sum over n represents the
+ ([&,yl, vx2,?Jl, * - *, Km,yl, Kzl,y2,77z2,y2, * - -119 a-d cA_mlrl summation over all time steps. The parameter g( s, n) is
+ordered if we first enumerate the y values before increasing       the time and spatially varying noise variance. The function
+the x values @&+,i, Q+y2, -     * - , Uz,yn, 77x2,y1, Ux2,y2, * - *I) R(c) describes any additional penalty or regularization term,
+If we perform row ordering in the first half step [(9a)],          which generally depends on the spatial distribution of optical
+
+266                                                               IEEE TRANSACTIONS ON MEDICAL IMAGING, VOL. 18, NO. 3, MARCH 1999
+properties C = [cam (r) , D(T)] . An example would be a            with
+Markov random field regularizer [69], defined as                               d@       a@
+                                                                              -=-               for N = max(n G T) .        WW
+                                                                              dU;      87;
+                                                                     Here, &J~/U: denotes the change in q5 when only UF is
+The parameter x is a weighting factor for the regularization       varied, keeping all other variables constant, while dqb/dUF
+term, often also referred to as hyperparameter [70]. The           denotes the total change in 4 when UF is varied, as well as
+regularization term compares < at position r with C at all         all variables that depend on Ug . Partially differentiating (12)
+neighboring positions m. Large variations between neighbor-       with respect to Ug, we obtain
+ing C are more or less penalized, depending on the choice
+of p and the scaling parameter 0~. In this work we used                                                   p=de!&              (17)
+A = 1, p = 1.1 and 06 = 1. This regularization term imposes a                                             otherwise.
+certain smoothness on the solution. A more detailed discussion
+on Markov random fields, as well as the interpretaion of (12)        The term dUp’1’2/dUF can again be calculated from the
+                                                                  forward finite difference (6b) and we obtain
+and (13) in a Bayesian framework, can be found elsewhere
+[63], [69]. The goal of the reconstruction algorithm is now to          &J;+1/2                                1   cl=P
+minimize this objective function with respect to the system               dU;     = Am1 BIp with Ip =              !l#P       (181
+                                                                                                        ’ {    0
+parameters D(r) and C,X~ (r) .
+                                                                  where Ip is a column vector that is zero everywhere except at
+C. Gradient Calculation                                           the spatial point p, where it is unity.
+                                                                     To further enhance the efficient calculation of the gradi-
+   The effective solution to optimization problems involving
+                                                                  ent (14) we make use if the following matrix-multiplication
+many variables (here the spatial distribution of optical proper-
+                                                                  properties. Consider the multiplication (AJi . Ad2 - V) where
+ties) relies on knowing the gradient of the objective function
+                                                                  AJr and &!2 are N x N matrixes and V is a vector of
+with respect to the variables dq5/d<. In this work, we employ
+                                                                  length N. This multiplication can be done in two ways.
+the method of adjoint differentiation [71]-[73], sometimes also
+                                                                  Either a matrix-matrix multiplication is performed before a
+called reverse differentiation [74]. To outline this method we
+                                                                  matrix-vector multiplication (AJi - Adz) . V or two matrix-
+assume, for simplicity, that no regularization term is used, i.e.,
+                                                                  vector multiplications are performed first, AJr . (A42 . V).
+R(c) = 0. Furthermore, we choose the following notation:
+                                                                  The first approach, (Ml + Adz) a V, requires N3 + N2 scalar
+p, q, r, d E 0 are grid points; d6’ E f2 c Cl are detector
+                                                                  multiplications, while the second approach requires 2N2 scalar
+positions on the boundary afl; and iU denote measurements
+                                                                  multiplications. Therefore, the second approach is (N/2 + 1)
+on the boundary afl. The derivative of the objective function
+                                                                  times faster than the first approach.
+(8) with respect to the optical properties 1 is given by
+                                                                     How this method can be applied in our gradient calculation
+                                                                  can be seen by inserting (16a) into (14)
+                                                           (14)
+Here, we simply applied the chain rule and the first term in
+the sum is the outer derivative, while the second term is the
+inner derivative of (12). The second term is easily obtained
+by differentiating (lOa) at time [n] with respect to the optical
+parameters, which yields                                          pulling the last term into the bracket
+(Here we consider (lOa) at times [n - 1/2] and [n] rather than
+[n] and [n + 1/2]). Equation (15b) can be easily calculated by    and reordering the sums yields
+means of the known intensity U and the matrixes A and 6
+of the forward model.
+   More involved is the calculation of the derivative of the
+objective function Q with respect to the intensities Un, which
+is the first term in (14). We obtain this term recursively by
+applying the chain rule and stepping backward (reverse) in                     +x y&g?.                                     09@
+                                                                                                            r J
+time from n + 1/2 to n                                                            nET C  pE!2  rE0    p
+                                                                     The double sum in the first bracket of (19~) is just a mul-
+                                                                  tiplication of two matrixes ([dUF+l/dUr] and [dUF; d<r]),
+                                                                  with a vector (d$/dUF+l). The order of the summation can

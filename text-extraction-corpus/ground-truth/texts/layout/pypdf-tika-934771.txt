@@ -1,0 +1,69 @@
+In cooperation with the Montana Department of Transportation
+Evaluation of Pier-Scour Equations for Coarse-Bed Streams
+Scientific Investigations Report 2004-5111
+U.S. Department of the Interior
+U.S. Geological Survey
+
+COVER PHOTOGRAPH: Clark Fork at Petty Creek Road bridge near Alberton, Montana. Photograph by Katherine J. Chase,
+U.S. Geological Survey, taken on May 31, 2002.
+
+Evaluation of Pier-Scour Equations for
+Coarse-Bed Streams
+By Katherine J. Chase and Stephen R. Holnbeck
+In cooperation with the
+Montana Department of Transportation
+Scientific Investigations Report 2004-5111
+U.S. Department of the Interior
+U.S. Geological Survey
+
+U.S. Department of the Interior
+Gale A. Norton, Secretary
+U.S. Geological Survey
+Charles G. Groat, Director
+U.S. Geological Survey, Reston, Virginia: 2004
+For sale by U.S. Geological Survey, Information Services
+Box 25286, Denver Federal Center
+Denver, CO 80225
+For more information about the USGS and its products:
+Telephone: 1-888-ASK-USGS
+World Wide Web: http://www.usgs.gov/
+Any use of trade, product, or firm names in this publication is for descriptive purposes only and does not imply
+endorsement by the U.S. Government.
+Although this report is in the public domain, permission must be secured from the individual copyright owners to
+reproduce any copyrighted materials contained within this report.
+
+                                                                                                                                                                                                                                                                          iii
+Contents
+Abstract. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+           Purpose and scope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Description of pier-scour data used to evaluate equations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+           Methods of data collection. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+           Comparison of data sets used to develop and evaluate equations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Description of pier-scour equations for coarse-bed streams. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+           Simplified Chinese equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+           Froehlich equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+           Froehlich design equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+           HEC-18/Jones equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+           HEC-18/Mueller equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Evaluation of pier-scour equations for coarse-bed streams . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+           Simplified Chinese equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+           Froehlich equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+           Froehlich design equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+           HEC-18/Jones equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+           HEC-18/Mueller equation. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Summary statistics for calculated and measured pier scour . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Summary and conclusions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+References cited . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+ILLUSTRATIONS
+Figure            1. Map showing States from which pier-scour data were compiled . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3
+                  2. Graphs showing comparison of calculated to measured pier scour for five equations . . . . . . . . .12
+                  3. Graph showing distribution of residual depth of pier scour. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .14
+TABLES
+  Table           1. Hydrologic and hydraulic data for selected pier-scour sites . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .4
+                  2. Summary of pier-scour measurements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5
+                  3. K1, K2, and K3 correction factors for the HEC-18/Jones equation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .9
+                  4. Summary of scour measurement data used to develop the HEC-18/Mueller equation. . . . . . . . . 11
+                  5. Comparison of calculated pier scour to measured pier scour from five equations. . . . . . . . . . . . . 15
+                  6. Summary statistics for calculated pier scour for five pier-scour equations and measured pier
+                          scour . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17

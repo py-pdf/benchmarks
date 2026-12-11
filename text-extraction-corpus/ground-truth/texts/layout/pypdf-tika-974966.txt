@@ -1,0 +1,236 @@
+                  Integration of Field Devices in a PROFIBUS Environment
+                                                H. Kleines, R. Madlener, K. Zwoll
+                                  Forschungszentrum Jülich GmbH, D-52425 Jülich, Germany
+Abstract                                                                     application areas, the three versions FMS (Fieldbus
+                                                                             Message Specification, DIN 19245 part II), DP (Decentral
+  Forschungszentrum Jülich (FZJ) introduced PROFIBUS                         Periphery, DIN 19245, part III) and PA (Process
+to slow control systems in the context of physics                            Automation, DIN 19245 part IV) have been defined around
+experiments      by    developing      a    first   generation     of        a common core, the Fieldbus Data Link (FDL, DIN 19245
+PROFIBUS controllers. These controllers are based on a                       part I).
+microcontroller and just implement layers 1 and 2.
+Because of their limited performance and functionality,                                     FMS Application   DP Application    PA Application
+FZJ developed a new family of PROFIBUS controllers, in
+co-operation with an industrial company. The new                                           Profiles              Profiles          Profiles
+                                                                                           Fieldbus Message
+PROFIBUS interfaces are based on the modern family of                           Layer 7    Specification (FMS)          DP Extensions (DPE)
+Siemens VLSI protocol chips. The whole range of protocol                                   Lower Layer Interface (LLI) Decentral Periphery (DP)
+options without PA has been implemented. For simple,
+cost efficient adaptation of sensors and actuators a single
+chip solution has been chosen.                                                  Layers                         empty
+                                                                                 3 - 6
+  The paper will discuss the benefits of the diverse
+PROFIBUS options with respect to possible applications
+also in the field of experiment control. Central design                         Layer 2                 Fieldbus Data Link (FDL)
+decisions regarding hardware and software architecture
+will be discussed and a report of the experiences as well as                    Layer 1           RS-485 or Fibre Optic         IEC 1158-2
+first performance measurements will give an impression of                                       FMS               DP                PA
+the overall effort and possible problems.                                    Fig. 1: The PROFIBUS protocol family[1]
+1 Introduction                                                                 PROFIBUS FMS is a universal communication
+                                                                             protocol, primarily directed at the cell level for the
+  PROFIBUS, being a national German (DIN 19245 part I                        communication between intelligent automation devices
+- IV) and an international European (EN 50170 Volume 2)                      (e.g. PLCs). The FMS application layer is based on an
+standard, has become the most widely accepted fieldbus                       object oriented client server model derived from the ISO
+technology in Europe with more than 1000000 installed                        MMS standard, which already incorporates automation
+nodes [1]. A major reason for its success is the scalability                 functions [2]. Until now, the FMS protocol is rarely used
+in technology and functionality based on a common core.                      due to its complexity and reduced performance compared
+It is functionally scaleable by supporting dedicated,                        to DP or FDL. But in larger process control applications it
+optimised protocol versions (DP, FDL, FMS, PA) and                           offers consistent semantics also down to the field level,
+technologically scaleable by supporting designs based on a                   thus simplifying design and configuration.
+variety of protocol chips with different functionality down                    PROFIBUS DP has been designed for the optimised
+to pure software designs based on the integrated UARTs of                    connection of simple, low cost I/O in a time critical
+microcontrollers.                                                            environment. Typically, one master accesses the fixed I/O
+  Forschungszentrum Jülich (FZJ) takes the role of a user                    space of slaves in a cyclic way. So a DP system can be
+as well as a developer of PROFIBUS components.                               viewed as a distributed PLC. Most of the installed
+Developments have been undertaken always together with                       PROFIBUS equipment in industry follows the DP
+industrial     companies.        Therefore       each     described          protocol, because it specifically fulfils the need for
+implementation can be used in industrial applications as                     interfacing simple front end equipment [3].
+well as in FZJ for experiment automation and control.                          The newest version PROFIBUS PA has incorporated
+  Because      of    the   complexity      of    the   PROFIBUS              results from the Interoperable Systems Project (ISP) and is
+architecture, the selection of the appropriate PROFIBUS                      specifically designed for process control applications in a
+option for a given application scenario is a main issue.                     explosion-hazardous environment [4].
+Also the variety of implementation options demands a                           FDL specifies a token bus protocol between masters
+careful analysis of the requirements.                                        with optional slaves. The direct access to FDL (without
+                                                                             FMS or DP) often has been used in the early PROFIBUS
+2 The PROFIBUS protocol family and its implemen-                             applications but now it is being replaced continuously by
+   tation options                                                            DP.
+  According to Fig. 1 PROFIBUS is defined as a collapsed                       Three transmission technologies are supported:
+architecture supporting layers 1,2 and 7 of the ISO                          ·   RS 485 with baudrates up to 12 MBit/s,
+reference model. For the optimised support of dedicated
+
+·   intrinsically safe physical layer according to IEC 1158-      base of a new family of PROFIBUS controllers developed
+    2 (H1 bus with 31.25 kBit/s)                                  by FZJ.
+·   Fibre optic transmission                                        The variety of hardware options is complemented by the
+  Several dedicated profiles have been defined in the             availability of several portable protocol stacks for the
+context of FMS, DP and PA. A profile specifies the                individual ASICs and microcontrollers. Additionally, there
+communication behaviour of dedicated device classes (e.g.         is a variety of support tools (network analyser, configura-
+PLCs, linear encoders, sensors, multiturn actuators), thus        tor, etc.) available.
+reducing the implementation effort and simplifying the
+exchange of devices from different vendors.                       3 Requirements for a new family of PROFIBUS con-
+  PROFIBUS is defined as an asynchronous protocol.                trollers
+Thus it was possible to implement a first generation of             Forschungszentrum Jülich (FZJ) has implemented a
+PROFIBUS interfaces based on microcontrollers in                  family of first generation PROFIBUS controllers based on
+parallel with the development of the DIN standard. These          a microcontroller (NEC V25+) in order to introduce
+implementations are purely done in software using the             PROFIBUS       in  slow    control   systems   for   physics
+integrated UARTs without having to rely on any dedicated          experiments and industrial applications [7]. Because of
+protocol chip. Today, there is a wide range of ASICs              their limited functionality (just layer 1 and 2) and
+available (e.g. from IAM, Motorola, Siemens, DELTA t,             performance these interfaces are considered to be out of
+Smar), allowing dedicated designs where high performance          date. A modern design should make use of protocol chips
+or offloading of the CPU are required. Complete slave             and implement also the upper layers.
+designs purely in hardware are possible.
+                                                                    In order to avoid a major investment in a new family of
+  Because of performance, functionality and long term             interfaces, the core technology was implemented in co-
+support the following Siemens devices - supporting                operation with the industrial company Babcock Prozeb -
+baudrates up to 12 Mbit/s - seem to be most interesting.
+                                                                  automation GmbH (BPA).
+                                                                    BPA manufactures a process control system as well as a
+                                                                  scaleable family of multiturn actuators (BabcockMatic I,
+                                                                  typically used for the adjustment of valves, based on a 4-
+                                                                  20mA interface in combination with digital I/Os) and is
+                                                                  experiencing a strong market pressure to provide
+                                                                  PROFIBUS interfaces for their actuators as well as for
+                                                                  their process control system.
+                                                                    So the basic design decisions for the PROFIBUS contro-
+                                                                  ller of the actuator had also to take the following require-
+                                                                  ments of BPA's process control system into account:
+                                                                  ·   support of FMS and of DP,
+                                                                  ·   PROFIBUS master functionality,
+Fig. 2: Typical application field of the selected PROFIBUS
+        VLSI controllers [5]                                      ·   PROFIBUS slave functionality for low cost designs.
+                                                                  ·   high performance,
+·   ASPC2: protocol chip implementing the complete                ·   the CPU of intelligent controllers should be compa-
+    MAC      layer  of   PROFIBUS.       It  supports    the          tible to Motorola 68K CPUs, because they are used in
+    implementation of FMS master, FMS slave and DP                    the automation layer of the process control system.
+    master. Because of the missing baudrate detection the
+    DP slave functionality is not supported.                      ·   redundancy [6]
+·   SPM2: single chip solution for simple DP slaves                 Besides redundancy all defined options are required by
+    without CPU. It implements the complete DP slave              PROFIBUS applications inside FZJ, including slow
+    functionality and contains a parallel interface (64 bit       control of experiments as well as remote monitoring and
+    I/O) for directly accessing peripheral components.            control of embedded CPU systems and power supplies like
+·   SPC4:     protocol   chip   implementing     the   slave      CAMAC, FASTBUS and VMEbus. In the context of slow
+    functionality of PROFIBUS layer 2 and parts of DP. It         control systems the new family of PROFIBUS controllers
+    supports the implementation of FMS slaves and DP              connects our specific equipment to the open world of
+    slaves. It can directly be interfaced with SIM1, a VLSI       industrial modular board systems (e.g. SMP), PLCs,
+    chip for the intrinsically safe physical layer according      sensors and actuators [7].
+    to IEC 1158-2, thus supporting PROFIBUS PA.
+                                                                  4 Design of the new family of PROFIBUS devices
+  Fig.2 illustrates a typical application scenario incorpora-
+ting all three ASICs in industrial control applications.
+                                                                  4.1 FMS/DP-master interface
+  Together these ASICs support all possible protocol
+options of PROFIBUS. So they have been selected as the              The requirements listed in the previous sections demand
+
+the implementation of a DP/FMS master based on a                 I/Os for interfacing the actuator (Fig. 4). PROFIBUS part
+powerful microcontroller and protocol chip for the MAC           and peripheral devices could be integrated on one board.
+layer. Here the Siemens ASPC2 was selected because of            Of course, there was no software development effort on the
+performance and support. The existence of a portable             PROFIBUS interface, at the cost of a little bit higher
+PROFIBUS protocol stack and the 68K-compatibility lead           software complexity in the master. So this approach is
+to the microcontroller MC68340.                                  considerably cheaper than the FMS/DP master.
+  In order to use the PROFIBUS controller in variety of
+applications and configurations and due to space
+limitations, it was designed as a modular system of two
+directly connected boards. One board contains the base
+controller with CPU logic and PROFIBUS part, the other
+one is a peripheral board containing components like
+ADCs, DACs and binary I/Os, which do the interfacing to
+the actuator. An additional peripheral board for PCI bus
+has been developed on the base of the AMCC S5933 PCI
+Controller and a Dual Port RAM (8K*16) for the transfer
+of messages between host and controller.                         Fig. 4: Block diagram of the simple DP slave [8]
+                                                                   In order to have some intelligence in the front end (e.g.
+                                                                 for statistics or calibration), also an intelligent DP slave
+                                                                 based on the SPC4 was implemented. By using a similar
+                                                                 design as for the ASPC2 based board, basically by
+                                                                 replacing the ASPC2 with the SPC4, a maximum synergy
+                                                                 regarding hard- and software development could be
+                                                                 achieved.
+                                                                 5 Performance measurements
+Fig. 3: Block diagram of the PROFIBUS
+ controller (core and peripheral board)                            In [9] extensive measurements of FDL and FMS have
+                                                                 been presented based on the standard user method and
+  As usual, the base controller is implemented as an             hardware monitoring. The measurements concentrated on
+intelligent subsystem according to Fig. 3, with a central        the overall performance characteristics exhibited to the
+address/data/control    bus     connecting     the    CPU        user application and Fig. 5 summarises the results together
+MC68340FE16, 256 KBytes FlashEPROM, 256 KBytes of                with new measurements of DP.
+static RAM and the ASPC2. For the simultaneous support             At the individual layers the minimum response times for
+of FMS and DP the FlashEPROM has to be increased to              the following acknowledged services have been measured:
+512 KBytes. The control logic contains reset logic, a watch
+dog timer and the redundancy support [6]. The CPU is a           ·   DP: data_exchange service (based on FDL service
+microcontroller   containing    all   required   peripheral          SRD)
+components like interrupt controller, timers and UARTs           ·   FMS: read service (based on FDL service SDA)
+and has a programmable clock rate which has been tested          ·   FDL: SDA service (Send Data withAcknowledgement)
+up to 16 MHz, the value used here. A dedicated medium              Fig. 5 shows that the use of protocol chips leads to a
+attachment unit supports a redundant cabling system.             major decrease of response time (Factor of 5 between old
+  The portable protocol software was acquired from the           and new design at FDL layer). This is mainly due to the
+German company Softing and adapted to the new hard-              fact, that the responses of at DP and FDL are generated
+ware. The application software, which maps PROFIBUS              completely in hardware. So we measured that the "reaction
+services to interactions with the actuator, was implemented      time" of the chips (e.g. Time between incoming and
+as a task under control of the board level operating system      outgoing token, incoming SDA request and outgoing SDA
+kernel SOS (Softing Operating System). SOS was                   acknowledgement, etc.) is basically identical with the
+delivered by Softing as an execution environment for the         setting of the timer min_tsdr (minimum station delay
+modules of the protocol stack, thus offering a standardised      responder). Minimal settings of min_tsdr are 11 bit times
+interface for accessing the services of FMS, FM7, DP and         for the SPM2 and 17 bit times for the ASPC2, thus
+SOS.                                                             depending on the baudrate (e.g. 22ms and 34 ms at 500
+                                                                 kBit/s). Because the reaction times of stations, especially
+4.2 Implementation of the DP slave interfaces
+                                                                 the token transfer time are a crucial issue for each token
+  In order to achieve a cost-efficient design, a DP slave        passing protocol, the main advantage of the use of the
+version for the actuator interface without CPU was               chips is the dramatic increase of overall bandwidth on the
+developed. It is based on the SPM2 with some glue logic          bus. This gets especially evident when considering, that the
+for accessing the "ident number" and the PROFIBUS                reaction   time    of   a   pure   microcontroller    based
+address of the station as well as the analogue and digital       implementation is in the order of 0,5 ms with a maximum
+
+baudrate of 500 kBit/s (instead of 12 MBit/s). The effect of     options for dedicated application areas. So, a careful
+the baudrate on response time is determined by the               analysis of the communication requirements of an
+physical transmission time on the medium. So it can be           application is a key issue for the implementation of a an
+computed directly and is neglectable for small message           application based on PROFIBUS. This leads to an
+sizes.  Because    of  the   inherently  low    degree   of      appropriate selection of options as well as available
+parallelisation, this holds also for the throughput between      hardware and software components, thus optimising costs,
+two stations, as shown in [9].                                   maintenance effort, performance and integration effort.
+                                                                 The developments of FZJ represent optimised designs for
+                                                                 all protocol options of PROFIBUS, apart from PA. For
+                                                                 interfacing simple slave devices the SPM2 solution should
+                                                                 be the preferable solution. Otherwise, additional firmware
+                                                                 has to be integrated in the devices, leading to more
+                                                                 complex systems.
+                                                                   Measurements showed, that the increase of the overall
+                                                                 bandwidth in a PROFIBUS system is a main advantage of
+                                                                 modern PROFIBUS ASICs. In addition to this, extremely
+                                                                 short response times can be achieved when accessing
+                                                                 SPM2-based DP slaves in a cyclic mode. Because of the
+                                                                 hardware support for DP, it can be assumed that also SPC3
+Fig 5. Minimum Response Time t in various PROFIBUS               and SPC4 provide similar response times. But this
+        configurations measured at 500 kBit/s                    assumption must be proven by future research.
+  So the overall response times are basically determined by      References
+software delays. This gets especially evident when looking
+                                                                 [1] http://www.profibus.com
+at FMS. Here we measured, that the response time is
+almost proportional to the CPU clock.                            [2] S.W. Zhang: "Fieldbus technology overview and its
+                                                                      impact on industrial automation", FieldComms USA,
+                                                                      Boston, June 1997
+                                                                 [3] M. Deppe : "Anforderungen an ein modernes
+                                                                      Feldbussystem - Was bietet PROFIBUS DP", iNet 95,
+                                                                      Karlsruhe, Juni 1995
+                                                                 [4] A. Schimanski: "Profibus PA Field Instrumentation",
+                                                                      FieldComms UK, November 1996
+                                                                 [5] "PROFIBUS Technische Druckschrift", PROFIBUS
+                                                                      Nutzerorganisation e.V, Oktober 1995
+                                                                 [6] H. Kleines, R. Madlener, J. Holzer, K. Zwoll:
+                                                                      "Implementation of a redundant PROFIBUS-Interface
+Fig. 7: Poll Cycle duration measured at 6 MBit/s                      for an industrial Actuator", FieldComms Europe,
+                                                                      October 1996
+  DP exhibits its strength when one master accesses              [7] K. Zwoll, H.-J. Eisenbach, J.L. Sarkadi: "Open
+several SPM2 based slaves in a cyclic mode. In this mode,             Fieldbus Communication (PROFIBUS) in Physics
+the data exchange does not occur on explicit request of the           Experiments", Real Time Data '94, Dubna, Russia,
+application, but asynchronously to/from a dual ported                 June 1994
+memory, leading to a major speed up. Fig. 7 shows cycle
+                                                                  [8] D. Becker: "Entwicklung einer Anschaltung an ein
+duration (including read and write operation at each slave)
+                                                                      Feldbussystem auf der Basis von PROFIBUS-DP",
+measured for 1,2,...,6 slaves at 6 MBit/s and extrapolated
+                                                                      Diplomarbeit FH Aachen, 1996
+to 16 slaves.
+                                                                 [9] H. Kleines, R. Madlener, J. Holzer, K. Zwoll: "A
+                                                                      universal Family of PROFIBUS Interfaces for Process
+6 Conclusions
+                                                                      Control Applications", Fieldcomms USA, Boston,
+  The PROFIBUS architecture provides a variety of                     June 1997

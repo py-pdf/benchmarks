@@ -1,0 +1,182 @@
+INTERNATIONAL TELECOMMUNICATION UNION
+ITU-T X.25
+TELECOMMUNICATION
+STANDARDIZATION SECTOR
+OF ITU
+(10/96)
+SERIES X: DATA NETWORKS AND OPEN SYSTEM
+COMMUNICATION
+Public data networks – Interfaces
+Interface between Data Terminal
+Equipment (DTE) and Data Circuit-terminating
+Equipment (DCE) for terminals operating in the
+packet mode and connected to public data
+networks by dedicated circuit
+ITU-T Recommendation X.25
+(Previously “CCITT Recommendation”)
+
+ITU-T X-SERIES RECOMMENDATIONS
+DATA NETWORKS AND OPEN SYSTEM COMMUNICATION
+For further details, please refer to ITU-T List of Recommendations.
+PUBLIC DATA NETWORKS X.1-X.199
+Services and facilities X.1-X.19
+Interfaces X.20-X.49
+Transmission, signalling and switching X.50-X.89
+Network aspects X.90-X.149
+Maintenance X.150-X.179
+Administrative arrangements X.180-X.199
+OPEN SYSTEM INTERCONNECTION X.200-X.299
+Model and notation X.200-X.209
+Service definitions X.210-X.219
+Connection-mode protocol specifications X.220-X.229
+Connectionless-mode protocol specification X.230-X.239
+PICS proformas X.240-X.259
+Protocol Identification X.260-X.269
+Security Protocols X.270-X.279
+Layer Managed Objects X.280-X.289
+Conformance testing X.290-X.299
+INTERWORKING BETWEEN NETWORKS X.300-X.399
+General X.300-X.349
+Satellite data transmission systems X.350-X.399
+MESSAGE HANDLING SYSTEMS X.400-X.499
+DIRECTORY X.500-X.599
+OSI NETWORKING AND SYSTEM ASPECTS X.600-X.699
+Networking X.600-X.629
+Efficiency X.630-X.649
+Naming, Addressing and Registration X.650-X.679
+Abstract Syntax Notation One (ASN.1) X.680-X.699
+OSI MANAGEMENT X.700-X.799
+Systems Management framework and architecture X.700-X.709
+Management Communication Service and Protocol X.710-X.719
+Structure of Management Information X.720-X.729
+Management functions X.730-X.799
+SECURITY X.800-X.849
+OSI APPLICATIONS X.850-X.899
+Commitment, Concurrency and Recovery X.850-X.859
+Transaction processing X.860-X.879
+Remote operations X.880-X.899
+OPEN DISTRIBUTED PROCESSING X.900-X.999
+
+Recommendation X.25 (10/96) i
+FOREWORD
+The ITU-T (Telecommunication Standardization Sector) is a permanent organ of the International Telecommunication
+Union (ITU). The ITU-T is responsible for studying technical, operating and tariff questions and issuing Recommen-
+dations on them with a view to standardizing telecommunications on a worldwide basis.
+The World Telecommunication Standardization Conference (WTSC), which meets every four years, establishes the
+topics for study by the ITU-T Study Groups which, in their turn, produce Recommendations on these topics.
+The approval of Recommendations by the Members of the ITU-T is covered by the procedure laid down in WTSC
+Resolution No. 1 (Helsinki, March 1-12, 1993).
+ITU-T Recommendation X.25 was revised by ITU-T Study Group 7 (1993-1996) and was approved under the WTSC
+Resolution No. 1 procedure on the 5th of October 1996.
+___________________
+NOTE
+In this Recommendation, the expression “Administration” is used for conciseness to indicate both a telecommunication
+administration and a recognized operating agency.
+a ITU 1997
+All rights reserved. No part of this publication may be reproduced or utilized in any form or by any means, electronic or
+mechanical, including photocopying and microfilm, without permission in writing from the ITU.
+
+CONTENTS
+Page
+1 DTE/DCE interface characteristics (physical layer)....................................................................................... 2
+1.1 X.21 interface.................................................................................................................................... 2
+1.2 X.21 bis interface .............................................................................................................................. 3
+1.3 V-Series interface.............................................................................................................................. 4
+1.4 X.31 interface.................................................................................................................................... 4
+2 Link access procedures across the DTE/DCE interface ................................................................................. 4
+2.1 Scope and field of applications ......................................................................................................... 4
+2.2 Framing aspects................................................................................................................................. 5
+2.3 LAPB elements of procedures .......................................................................................................... 9
+2.4 Description of the LAPB procedure.................................................................................................. 23
+2.5 MultiLink Procedure (MLP) (Subscription-time selectable option) ................................................. 35
+3 Description of the packet layer DTE/DCE interface ...................................................................................... 45
+3.1 Logical channels ............................................................................................................................... 45
+3.2 Basic structure of packets.................................................................................................................. 45
+3.3 Procedure for restart.......................................................................................................................... 45
+3.4 Error handling ................................................................................................................................... 47
+4 Procedures for virtual circuit services ............................................................................................................ 47
+4.1 Procedures for virtual call service..................................................................................................... 47
+4.2 Procedures for permanent virtual circuit service............................................................................... 49
+4.3 Procedures for data and interrupt transfer ......................................................................................... 49
+4.4 Procedures for flow control............................................................................................................... 52
+4.5 Effects of clear, reset and restart procedures on the transfer of packets ........................................... 56
+4.6 Effects of the physical layer and the data link layer on the packet layer .......................................... 57
+5 Packet formats ............................................................................................................................................... 58
+5.1 General .............................................................................................................................................. 58
+5.2 Call set-up and clearing packets........................................................................................................ 60
+5.3 Data and interrupt packets................................................................................................................. 74
+5.4 Flow control and reset packets .......................................................................................................... 74
+5.5 Restart packets .................................................................................................................................. 82
+5.6 Diagnostic packet .............................................................................................................................. 84
+5.7 Packets required for optional user facilities ...................................................................................... 86
+6 Procedures for optional user facilities (packet layer) ..................................................................................... 86
+6.1 TOA/NPI address subscription ......................................................................................................... 86
+6.2 Extended and super extended packet sequence numbering facilities ................................................ 86
+6.3 D-bit modification............................................................................................................................. 88
+6.4 Packet retransmission........................................................................................................................ 88
+6.5 Incoming calls barred........................................................................................................................ 88
+6.6 Outgoing calls barred ........................................................................................................................ 89
+6.7 One-way logical channel outgoing.................................................................................................... 89
+6.8 One-way logical channel incoming................................................................................................... 89
+6.9 Non-standard default packet sizes..................................................................................................... 89
+6.10 Non-standard default window sizes .................................................................................................. 89
+6.11 Default throughput classes assignment ............................................................................................. 90
+6.12 Flow control parameter negotiation .................................................................................................. 90
+6.13 Throughput class negotiation facilities ............................................................................................. 91
+6.14 Closed user group related facilities ................................................................................................... 92
+6.15 Bilateral closed user group related facilities ..................................................................................... 95
+ii Recommendation X.25 (10/96)
+
+Recommendation X.25 (10/96) iii
+Page
+6.16 Fast select.......................................................................................................................................... 98
+6.17 Fast select acceptance ....................................................................................................................... 98
+6.18 Reverse charging............................................................................................................................... 98
+6.19 Reverse charging acceptance ............................................................................................................ 98
+6.20 Local charging prevention................................................................................................................. 98
+6.21 Network User Identification (NUI) related facilities ........................................................................ 99
+6.22 Charging information ........................................................................................................................ 100
+6.23 ROA related facilities........................................................................................................................ 100
+6.24 Hunt group ........................................................................................................................................ 100
+6.25 Call redirection and call deflection related facilities......................................................................... 101
+6.26 Called line address modified notification.......................................................................................... 104
+6.27 Transit delay selection and indication ............................................................................................... 104
+6.28 Alternative addressing related facilities ............................................................................................ 105
+7 Formats for facility fields ............................................................................................................................... 107
+7.1 General .............................................................................................................................................. 107
+7.2 Coding of the facility code fields ...................................................................................................... 109
+7.3 Coding of the facility parameter fields.............................................................................................. 109
+Annex A – Range of logical channels used for virtual calls and permanent virtual circuits ..................................... 119
+Annex B – Packet layer DTE/DCE interface state diagrams ................................................................................... 121
+B.1 Symbol definition of the state diagrams............................................................................................ 121
+B.2 Order definition of the state diagrams............................................................................................... 121
+Annex C – Actions taken by the DCE on receipt of packets in a given state of the packet layer DTE/DCE
+interface as perceived by the DCE.................................................................................................................. 124
+Annex D – Packet layer DCE time-outs and DTE time-limits................................................................................. 134
+D.1 DCE time-outs................................................................................................................................... 134
+D.2 DTE time-limits................................................................................................................................. 134
+Annex E – Coding of X.25 network generated diagnostic fields in clear, reset and restart indication, and
+diagnostic packets........................................................................................................................................... 137
+Annex F – Subscription-time optional user facilities that may be associated with a network user identifier in
+conjunction with the NUI override facility..................................................................................................... 139
+Annex G – ITU-T specified DTE facilities to support the OSI Network service and other purposes ..................... 140
+G.1 Introduction....................................................................................................................................... 140
+G.2 Coding of the facility code fields ...................................................................................................... 140
+G.3 Coding of the facility parameter field ............................................................................................... 140
+Appendix I – Examples of data link layer transmitted bit patterns by the DCE and the DTE ..................... 145
+Appendix II – An explanation of how the values for N1 in 2.4.9.5 are derived ...................................................... 146
+II.1 DTE N1 ............................................................................................................................................. 146
+II.2 DCE N1............................................................................................................................................. 146
+II.3 General DCE N1 calculations ........................................................................................................... 147
+Appendix III – Examples of multilink resetting procedures.................................................................................... 149
+III.1 Introduction....................................................................................................................................... 149
+III.2 MLP reset initiated by either the DCE or the DTE ........................................................................... 149
+III.3 MLP reset initiated by both the DCE and the DTE simultaneously.................................................. 150
+Appendix IV – Information on addresses in call set-up and clearing packets ......................................................... 150
+IV.1 Main address and complementary address........................................................................................ 150
+IV.2 Addresses in call request packet ....................................................................................................... 151
+IV.3 Addresses in incoming call packets .................................................................................................. 151
+IV.4 Addresses in call accepted packets.................................................................................................... 152
+IV.5 Addresses in call connected packets ................................................................................................. 152
+IV.6 Addresses in clear request packets .................................................................................................... 153
+IV.7 Addresses in clear indication packets................................................................................................ 153

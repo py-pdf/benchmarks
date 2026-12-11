@@ -1,0 +1,192 @@
+U.S. DEPARTMENT OF COMMERCE
+NATIONAL OCEANIC AND ATMOSPHERIC ADMINISTRATION
+NATIONAL WEATHER SERVICE
+NATIONAL METEOROLOGICAL CENTER
+OFFICE NOTE 222
+A Noteon Tuning the Gradient Wind Relation
+Currently:.Used in the LFM
+Edward A. O'Lenic
+Development Division
+AUGUST 1980
+This is an unreviewed manuscript, primarily
+intended for informal exchange of information
+among NMC staff members..
+
+Introduction
+An effort to choose a wind relation to calculate winds from heights
+for use in the Optimum Interpolation system (O/I) in regions of sparse
+wind observations, has prompted the evaluation of various wind relations
+during the past year. The simplest wind relation to incorporate curvature
+effects is the gradient wind equation, a modified version of which is
+now used in the analysis portion of the LFM (Brown, 1971).
+Background
+The gradient wind relation under investigation may be derived from
+the invariant form of the equations of motion in component form, in
+pressure coordinates,
+au. a ; 0 - -.- u '
+fa V to
++u2, yv)2 (c-if)v +. '.p
+atp + ax($ + 2...
+a a -'- V2 P ()=
+at + .SP~(p + u +~ 2)1 + (0C+f)u + a
+2 2
+-HP~~~~~~~~~~-
+Dv ~ ~
+~ ~ ~ ~ ~ ~~~rs
+=' 0
+at + 7-7+ ¥+ + (~'+flu + D
+P ~2 p
+where 0 = gZ
+g = 9.8 ms - 2
+Z = height of pressure surface
+u = eastward component of wind
+v = northward component of wind
+= relative vorticity of wind
+= av -- :au
+Dx ayy
+f = coriolis parameter
+= dp/dt
+Assuming W -terms are negligible and letting / W =X fvg, and
+$/DY= -fug, where ug and vg are the geostrophic wind components,
+_2 + v z2.
+andK = 2 ,we get
+au + fVg + (aK - v) - fv = 0
+DXIt~~ 0 ax ~~~~~(2)
+vx- fug + (UK + uO) + fu = 0
+9 y.
+
+Du , v
+Assuming that the horizontal accelerations At, a t,may be absorbed into
+a constant factor, kl, applied to the non-linear term, and further, that
+vorticity and kinetic energy may be approximated by their geostrophic
+counterparts, we get
+~'= Ug- 1 Z( + g g)
+(3)
+klk 2 aKg
+V*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.
+= Vg + f (X Vg.g)
+where u*, v* = gradient wind components,
+Sin L - Sin 20
+k2 = Sin 30 - Sin 20, 0 < k2 < 1 for 20° < L < 30 ° *
+k2 is a latitude weighting parameter which has been inserted in equations
+(3) to facilitate a gradual transition from gradient winds northward of
+300N, where k2 = 1, to guess winds south of 20°N, where k2 = 0. The
+parameter kl, is the subject of the efforts described in the next
+sections. In vector form, equations (3) become
++klk
+k+ k xVKg - v ) (4)
+0:~~~~~~ :
+Procedure
+*
+Seven synoptic cases were chosen from which to compute gradient
+winds (Appendix A). For each case, 10 sets of winds, each using a
+different value of kl, were calculated and verified against observations
+using the SUMAC verification code. Verification statistics were compiled
+for the 110 station NAllO area and the 96 station EUR96 area (Figure 1).
+Results
+Graphs of RMS vector wind deviation and bias (gradient versus observed)
+versus k1 (Appendix B) show that, while the RMS generally reached a
+minimum for 0.10 < k1 < 0.25, the gradient winds exhibited a negative
+bias which decreases monotonically with increasing k1. Further, this
+bias has its largest magnitude an most rapil rate of decrease at 250 mb,
+where it varies from about -1 ms to -3 ms for 0.05 < k1 < 0.33. This
+behavior of the bias indicates that the non-linear term, Xk x VK- gg,
+was negative below 100 mb for all values of k1 for all 7 cases in the
+test. Thus, the effects of cyclonic curvature apparently dominated the
+* NOTE: Hough height analyses were used.
+
+K
+Ar"' . .
+N / I
+.1 7
+ar-NN..,r4 9$d N -
+NA'
+U ' \(t.j.<
+4% - -A
+*4%*A4 - - '. .
+- 4
+* * / /
+<4? )4rv, 0<'/ 9
+/
+44 A
+1 K- 7
+2 A '/
+- -2'
+A'
+) ". "'
+-"''I -,
+A. k
+'M* 'fl"' 0 * * Ix
+t5' 'Ž4' # ['I
+'6" 4%
+6..4 C <A
+N 444 /' * 4"'" ' 40 VII
+t440 S ' 4
+* 4
+0$' * * '
+,44jN 44' - 444
+! ,'.j,.:.~.,',4, .. . . A.' . ...
+~~~~~~~~.. :.;. :. ·'t;0 .ssd -/,,,,@,,,
+,;, <' ,,9
+4,, ,,. , ~.: ,: .,>J
+....
+::,,~ ..,- ,~ ":.- .. ~'S~'' :' t' ....f
+..... ~.- .....
+: · f, . 0 t
+. .- . : ; . ' : f X 0 t: D
+D~ ~ ~ ~ ~ ~ ~~~. '.*
+.... ... , . , ,
+..': \.'t0 ,0
+ti00 : ;0 .- ,0S;f;
+:0f :f 0 : fffEd
+Filg u re 1 .S UM AC ve rif ic at i on ar~e as N AllO a nd EURPs9 6.
+N
+. 0 . .
+
+results of this test. Ideally one would want to choose cases in which
+cyclonic and anticyclonic curvature were distributed in equal amounts
+among troughs and ridges, respectively. Equation 4 implies that, for
+such cases in the northern hemisphere, the gradient wind exceeds the
+geostrophic wind in ridges to the north of the jet, and lags the geo-
+strophic wind in troughs to the south of the jet (Figure 2). Graphs of
+gradient wind RMS error and bias were also plotted (Appendix B) for the
+96 station EUR96 area (Figure 1). The upper air height gradients in
+this area during May were weak in contrast to those over NAl110. The RMS
+vector wind deviation and the bias of the gradient winds were considerably
+lower over EUR96, and the rapid decrease in bias with increasing k, observed
+over NA110, is only weakly present.
+In view of the tendency for the RMS vector wind deviation (gradient
+vs observed) to reach a minimum for 0.10 < k1 < 0.25, along with the large
+increase in negative bias for increasing values of k1, the value k1 = 0.15
+at all mandatory levels from 850 to 100 mb was chosen as the optimum
+value of k1. As a test, winds were computed from a 12Z 21 October
+1979 Optimum Interpolation (O/I) height analysis. To verify that this
+change in k1 improves the details of the wind fields, winds computed
+using the old values, k1 = 0.2, 0.2, 0.3, 0.3 at 850, 500, 250, 100
+mb, respectively, are shown in Figures 3 and 4, while winds computed
+using k1 = 0.15 at each level are displayed in Figures 5 and 6. Observa-
+tions are shown in Figure 7 and 8.
+Comparing the gradient winds (Figures 3-6) with observations
+(Figures 7, 8) reveals that the gradient winds reproduce the overall
+details of the observed wind field quite well. Further comparison how-
+ever, reveals that winds computed using k1 = 0.30 (at 250 mb) were consis-
+tently weaker than those observed in troughs by from 20 to 110 percent,
+and stronger than observations in ridges by up to 40 percent. These
+characteristics are most marked in the trough-ridge-trough pattern extend-
+ing from 45N, 145W into the western United States (Figure 3), in the
+broad trough over north central Europe (Figure 4). Notable differences
+between gradient winds and observations in the opposite sense occur in
+the ridge over the eastern U. S. (Figure 3), in the short-wave ridge
+near Iceland (Figure 4), where gradient winds are slightly weaker than
+observed, and in the trough over Tripoli (Figure 4), where gradient
+winds are stronger than observed. Gradient winds calculated using k1
+= 0.15
+(Figures 5, 6) improve upon those calculated using k = 0.30 most
+notably in the trough-ridge-trough pattern west of 100W, in the trough
+north of Cuba (Figure 5), and in the trough along 30W, southeast of
+Greenland (Figure 6). Changing k1 from 0.30 to 0.15 also reduces the
+winds in the ridges, but only 5 to 10 percent in most cases, and then
+only in sharp ridges. Large scale features, such as the broad trough
+over north central Europe (Figures 4, 6) remain unchanged by this change
+in k1.

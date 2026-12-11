@@ -1,0 +1,304 @@
+           TextAttack: A Framework for Adversarial Attacks, Data
+                    Augmentation, and Adversarial Training in NLP
+      John X. Morris1, Eli Lifland1, Jin Yong Yoo1, Jake Grigsby1, Di Jin2, Yanjun Qi1
+                       1 Department of Computer Science, University of Virginia
+                   2 Computer Science and Artificial Intelligence Laboratory, MIT
+                                        {jm8wx, yq2h}@virginia.edu
+                      Abstract                               Original
+                                                             Perfect performance by the actor → Positive (99%)
+    While there has been substantial research us-
+                                                             Adversarial
+    ing adversarial attacks to analyze NLP mod-              Spotless performance by the actor → Negative (100%)
+    els, each attack is implemented in its own
+    code repository. It remains challenging to de-          Figure 1: Adversarial example generated using Jin et al.
+                                                            (2019)’s TextFooler for a BERT-based sentiment classifier.
+    velop NLP attacks and utilize them to improve           Swapping out ”perfect” with synonym ”spotless” completely
+    model performance.      This paper introduces           changes the model’s prediction, even though the underlying
+    TextAttack, a Python framework for adver-               meaning of the text has not changed.
+    sarial attacks, data augmentation, and adversar-
+    ial training in NLP. TextAttack builds at-
+    tacks from four components: a goal function,            implementing previous work as a baseline is often
+    a set of constraints, a transformation, and a           time-consuming and error-prone due to a lack of
+    search method. TextAttack’s modular de-                 source code, and precisely replicating results is
+    sign enables researchers to easily construct at-        complicated by small details left out of the publica-
+    tacks from combinations of novel and exist-             tion. These barriers make benchmark comparisons
+    ing components. TextAttack provides im-                 hard to trust and severely hinder the development
+    plementations of 16 adversarial attacks from            of this field.
+    the literature and supports a variety of models
+    and datasets, including BERT and other trans-              To encourage the development of the adversar-
+    formers, and all GLUE tasks. TextAttack                 ial robustness field, we introduce TextAttack,
+    also includes data augmentation and adver-              a Python framework for adversarial attacks, data
+    sarial training modules for using components            augmentation, and adversarial training in NLP.
+    of adversarial attacks to improve model ac-
+                                                               To unify adversarial attack methods into one
+    curacy and robustness. TextAttack is de-
+    mocratizing NLP: anyone can try data aug-               system, we decompose NLP attacks into four com-
+    mentation and adversarial training on any               ponents: a goal function, a set of constraints, a
+    model or dataset, with just a few lines of              transformation, and a search method. The attack at-
+    code.    Code and tutorials are available at            tempts to perturb an input text such that the model
+    https://github.com/QData/TextAttack.                    output fulfills the goal function (i.e., indicating
+                                                            whether the attack is successful) and the perturba-
+1    Introduction                                           tion adheres to the set of constraints (e.g., gram-
+   Over the last few years, there has been growing          mar constraint, semantic similarity constraint). A
+interest in investigating the adversarial robustness        search method is used to find a sequence of trans-
+of NLP models, including new methods for gener-             formations that produce a successful adversarial
+ating adversarial examples and better approaches            example.
+to defending against these adversaries (Alzantot               This modular design enables us to easily
+et al., 2018; Jin et al., 2019; Kuleshov et al., 2018;      assemble attacks from the literature while re-
+Li et al., 2019; Gao et al., 2018; Wang et al., 2019;       using components that are shared across attacks.
+Ebrahimi et al., 2017; Zang et al., 2020; Pruthi            TextAttack provides clean, readable implemen-
+et al., 2019). It is difficult to compare these attacks     tations of 16 adversarial attacks from the literature.
+directly and fairly, since they are often evaluated         For the first time, these attacks can be benchmarked,
+on different data samples and victim models. Re-            compared, and analyzed in a standardized setting.
+arXiv:2005.05909v4
+[cs.CL]
+5
+Oct
+2020
+
+                                                                    Four Components
+                                            Create new attacks         of NLP Attack
+                           Creating        as a combination of         Goal Function            Evaluate new
+                         New Attacks       novel and pre-existing      Constraints              attacks against
+                                               components              Transformation        standardized models
+                                                                       Search Method                                  TextAttack's 82+
+   Developing                                                                                                         Pretrained Models
+     Attacks                                                       Attack Recipes               Evaluate attacks
+                                                                                             from literature against
+                        Benchmarking       Use attack recipes        Reimplementation of      standardized models
+                            Attacks            instead of            attacks from literature
+                                             reimplementing          Covers 16 papers
+                                                                       TextAttack Training Pipeline
+                             Data                       Augmenter            Generate
+                                                                                                  New Data         Train    User Model
+                         Augmentation                     Module            new samples            Samples
+     Utilizing
+     Attacks
+                          Adversarial                     Attack       Generate adversarial     Adversarial       Train     User Model
+                            Training                      Module             examples            Examples
+                                                                                     Repeat in training loop
+                                               Figure 2: Main features of TextAttack.
+TextAttack’s design also allows researchers to                            • Benchmarking and comparing NLP attacks
+easily construct new attacks from combinations                               from previous works on standardized models &
+of novel and existing components. In just a few                              datasets.
+lines of code, the same search method, transfor-                          • Fast development of NLP attack methods by re-
+mation and constraints used in Jin et al. (2019)’s                           using abundant available modules.
+TextFooler can be modified to attack a transla-                           • Performing ablation studies on individual compo-
+tion model with the goal of changing every word                              nents of proposed attacks and data augmentation
+in the output.                                                               methods.
+    TextAttack is directly integrated with Hug-                           • Training a model (CNN, LSTM, BERT,
+gingFace’s transformers and nlp libraries. This                              RoBERTa, etc.) on an augmented dataset.
+allows users to test attacks on models and datasets.                      • Adversarial training with attacks from the litera-
+TextAttack provides dozens of pre-trained                                    ture to improve a model’s robustness.
+models (LSTM, CNN, and various transformer-
+based models) on a variety of popular datasets.                           2     The TextAttack Framework
+Currently TextAttack supports a multitude of                                 TextAttack aims to implement attacks which,
+tasks including summarization, machine transla-                           given an NLP model, find a perturbation of an in-
+tion, and all nine tasks from the GLUE benchmark.                         put sequence that satisfies the attack’s goal and
+TextAttack also allows users to provide their                             adheres to certain linguistic constraints. In this
+own models and datasets.                                                  way, attacking an NLP model can be framed as a
+    Ultimately, the goal of studying adversarial at-                      combinatorial search problem. The attacker must
+tacks is to improve model performance and robust-                         search within all potential transformations to find
+ness. To that end, TextAttack provides easy-                              a sequence of transformations that generate a suc-
+to-use tools for data augmentation and adversarial                        cessful adversarial example.
+training. TextAttack’s Augmenter class uses                                  Each attack can be constructed from four com-
+a transformation and a set of constraints to produce                      ponents:
+new samples for data augmentation. Attack recipes
+                                                                             1. A task-specific goal function that determines
+are re-used in a training loop that allows models to
+                                                                                 whether the attack is successful in terms of
+train on adversarial examples. These tools make it
+                                                                                 the model outputs.
+easier to train accurate and robust models.
+                                                                                 Examples: untargeted classification, targeted
+    Uses for TextAttack include1:                                                classification, non-overlapping output, mini-
+    1 All can be done in < 5 lines of code. See A.1.                             mum BLEU score.
+                                                                                                                                             2
+
+  2. A set of constraints that determine if a per-
+     turbation is valid with respect to the original
+     input.
+     Examples: maximum word embedding dis-
+     tance, part-of-speech consistency, grammar
+     checker, minimum sentence encoding cosine
+     similarity.
+  3. A transformation that, given an input, gener-
+     ates a set of potential perturbations.
+     Examples: word embedding word swap, the-
+     saurus word swap, homoglyph character sub-
+     stitution.
+  4. A search method that successively queries
+                                                          Figure 3: Screenshot of TextAttack’s web interface run-
+     the model and selects promising perturbations        ning the TextBugger black-box attack (Li et al., 2019).
+     from a set of transformations.
+     Examples: greedy with word importance rank-          for a comparison between papers’ reported at-
+     ing, beam search, genetic algorithm.                 tack results and the results achieved by running
+                                                          TextAttack.
+   See A.2 for a full explanation of each goal func-
+tion, constraint, transformation, and search method       3.2 Creating New Attacks by Combining
+that’s built-in to TextAttack.                                  Novel and Existing Components
+3   Developing NLP Attacks with                             As is clear from Table 1, many components are
+    TextAttack                                            shared between NLP attacks. New attacks often re-
+   TextAttack is available as a Python package            use components from past work, adding one or two
+installed from PyPI, or via direct download from          novel pieces. TextAttack allows researchers to
+GitHub. TextAttack is also available for use              focus on the generation of new components rather
+through our demo web app, displayed in Figure 3.          than replicating past results. For example, Jin et al.
+                                                          (2019) introduced TextFooler as a method for
+   Python users can test attacks by creating and
+                                                          attacking classification and entailment models. If
+manipulating Attack objects. The command-line
+                                                          a researcher wished to experiment with applying
+API offers textattack attack, which allows
+                                                          TextFooler’s search method, transformations,
+users to specify attacks from their four components
+                                                          and constraints to attack translation models, all they
+or from a single attack recipe and test them on
+                                                          need is to implement a translation goal function in
+different models and datasets.
+                                                          TextAttack. They would then be able to plug
+   TextAttack supports several different output           in this goal function to create a novel attack that
+formats for attack results:                               could be used to analyze translation models.
+• Printing results to stdout.                             3.3 Evaluating Attacks on TextAttack’s
+• Printing to a text file or CSV.                               Pre-Trained Models
+• Printing attack results to an HTML table.
+                                                            As of the date of this submission, TextAttack
+• Writing a table of attack results to a visualization
+                                                          provides users with 82 pre-trained models, includ-
+  server, like Visdom or Weights & Biases.
+                                                          ing word-level LSTM, word-level CNN, BERT, and
+3.1   Benchmarking Existing Attacks with                  other transformer based models pre-trained on var-
+      Attack Recipes                                      ious datasets provided by HuggingFace nlp. Since
+   TextAttack’s modular design allows us to               TextAttack is integrated with the nlp library, it
+implement many different attacks from past work           can automatically load the test or validation data
+in a shared framework, often by adding only one           set for the corresponding pre-trained model. While
+or two new components. Table 1 categorizes 16             the literature has mainly focused on classification
+attacks based on their goal functions, constraints,       and entailment, TextAttack’s pretrained mod-
+transformations and search methods.                       els enable research on the robustness of models
+   All of these attacks are implemented as ”at-           across all GLUE tasks.
+tack recipes” in TextAttack and can be bench-
+marked with just a single command. See A.3
+                                                                                                              3
+
+   Attack Recipe              Goal              Constraints                  Transformation               Search Method
+                              Function
+   bae                        Untargeted        USE sentence encoding        BERT Masked Token            Greedy-WIR
+   (Garg and                  Classification    cosine similarity            Prediction
+   Ramakrishnan, 2020)
+   bert-attack                Untargeted        USE sentence encoding        BERT Masked Token            Greedy-WIR
+   (Li et al., 2020)          Classification    cosine similarity,           Prediction (with
+                                                Maximum number of            subword expansion)
+                                                words perturbed
+   deepwordbug                {Untargeted,      Levenshtein edit             {Character Insertion,        Greedy-WIR
+   (Gao et al., 2018)         Targeted}         distance                     Character Deletion,
+                              Classification                                 Neighboring Character
+                                                                             Swap, Character
+                                                                             Substitution}*
+   alzantot,                  Untargeted        Percentage of words          Counter-fitted word          Genetic
+   fast-alzantot              {Classification,  perturbed, Language          embedding swap               Algorithm
+   (Alzantot et al., 2018;    Entailment}       Model perplexity, Word
+   Jia et al., 2019)                            embedding distance
+   iga                        Untargeted        Percentage of words          Counter-fitted word          Genetic
+   (Wang et al., 2019)        {Classification,  perturbed, Word              embedding swap               Algorithm
+                              Entailment}       embedding distance
+   input-reduction            Input                                          Word deletion                Greedy-WIR
+   (Feng et al., 2018)        Reduction
+   kuleshov                   Untargeted        Thought vector encoding      Counter-fitted word          Greedy word
+   (Kuleshov et al., 2018)    Classification    cosine similarity,           embedding swap               swap
+                                                Language model
+                                                similarity probability
+   hotflip (word swap)        Untargeted        Word Embedding Cosine        Gradient-Based Word          Beam search
+   (Ebrahimi et al., 2017)    Classification    Similarity,                  Swap
+                                                Part-of-speech match,
+                                                Number of words
+                                                perturbed
+   morpheus                   Minimum                                        Inflection Word Swap         Greedy search
+   (Tan et al., 2020)         BLEU Score
+   pruthi                     Untargeted        Minimum word length,         {Neighboring Character       Greedy search
+   (Pruthi et al., 2019)      Classification    Maximum number of            Swap, Character
+                                                words perturbed              Deletion, Character
+                                                                             Insertion,
+                                                                             Keyboard-Based
+                                                                             Character Swap}*
+   pso                        Untargeted                                     HowNet Word Swap             Particle Swarm
+   (Zang et al., 2020)        Classification                                                              Optimization
+   pwws                       Untargeted                                     WordNet-based                Greedy-WIR
+   (Ren et al., 2019)         Classification                                 synonym swap                 (saliency)
+   seq2sick                   Non-                                           Counter-fitted word          Greedy-WIR
+   (black-box)                overlapping                                    embedding swap
+   (Cheng et al., 2018)       output
+   textbugger                 Untargeted        USE sentence encoding        {Character Insertion,        Greedy-WIR
+   (black-box)                Classification    cosine similarity            Character Deletion,
+   (Li et al., 2019)                                                         Neighboring Character
+                                                                             Swap, Character
+                                                                             Substitution}*
+   textfooler                 Untargeted        Word Embedding               Counter-fitted word          Greedy-WIR
+   (Jin et al., 2019)         {Classification,  Distance, Part-of-speech     embedding swap
+                              Entailment}       match, USE sentence
+                                                encoding cosine
+                                                similarity
+Table 1: TextAttack attack recipes categorized within our framework: search method, transformation, goal function,
+constraints. All attack recipes include an additional constraint which disallows the replacement of stopwords. Greedy search
+with Word Importance Ranking is abbreviated as Greedy-WIR.                                                               4
+* indicates a combination of multiple transformations
+
+ 4   Utilizing TextAttack to Improve
+     NLP Models                                                  Augmenting WordCNN Model
+                                                             80
+ 4.1   Evaluating Robustness of Custom Models
+   TextAttack is model-agnostic - meaning it                 75
+ can run attacks on models implemented in any deep
+ learning framework. Model objects must be able              70
+ to take a string (or list of strings) and return an
+ output that can be processed by the goal function.
+                                                             65
+ For example, machine translation models take a list
+ of strings as input and produce a list of strings as
+                                                             60
+ output. Classification and entailment models return                                Augmentation Method
+ an array of scores. As long as the user’s model                                    Baseline
+ meets this specification, the model is fit to use with      55                     EDA
+                                                                                    Embedding
+ TextAttack.
+                                                                  102                103                104
+ 4.2   Model Training
+                                                                        # Training Samples
+   TextAttack users can train standard LSTM,             Figure 4: Performance of the built-in WordCNN model on the
+ CNN, and transformer based models, or a user-           rotten tomatoes dataset with increasing training set size.
+ customized model on any dataset from the nlp li-        Data augmentation recipes like EasyDataAugmenter
+                                                         (EDA, (Wei and Zou, 2019)) and Embedding are most help-
+ brary using the textattack train command.               ful when working with very few samples. Shaded regions
+ Just like pre-trained models, user-trained models       represent 95% confidence intervals over N = 5 runs.
+ are compatible with commands like textattack
+ attack and textattack eval.                             sets of adversarial examples. After training for a
+ 4.3   Data Augmentation                                 number of epochs on the clean training set, the at-
+   While searching for adversarial examples,             tack generates an adversarial version of each input.
+ TextAttack’s transformations generate pertur-           This perturbed version of the dataset is substituted
+ bations of the input text, and apply constraints to     for the original, and is periodically regenerated ac-
+ verify their validity. These tools can be reused to     cording to the model’s current weaknesses. The
+ dramatically expand the training dataset by intro-      resulting model can be significantly more robust
+ ducing perturbed versions of existing samples. The      against the attack used during training. Table 2
+ textattack augment command gives users                  shows the accuracy of a standard LSTM classifier
+ access to a number of pre-packaged recipes for          with and without adversarial training against differ-
+ augmenting their dataset. This is a stand-alone         ent attack recipes implemented in TextAttack.
+ feature that can be used with any model or train-       5 TextAttack Under the Hood
+ ing framework. When using TextAttack’s mod-
+ els and training pipeline, textattack train                TextAttack is optimized under-the-hood to
+--augment automatically expands the dataset be-          make implementing and running adversarial attacks
+ fore training begins. Users can specify the fraction    simple and fast.
+ of each input that should be modified and how              AttackedText. A common problem with im-
+ many additional versions of each example to create.     plementations of NLP attacks is that the original
+ This makes it easy to use existing augmentation         text is discarded after tokenization; thus, the trans-
+ recipes on different models and datasets, and is a      formation is performed on the tokenized version
+ great way to benchmark new techniques.                  of the text. This causes issues with capitalization
+   Figure 4 shows empirical results we obtained us-      and word segmentation. Sometimes attacks swap a
+ ing TextAttack’s augmentation. Augmentation             piece of a word for a complete word (for example,
+ with TextAttack immediately improves the per-           transforming ‘‘aren’t" into ‘‘aren’too").
+ formance of a WordCNN model on small datasets.             To solve this problem, TextAttack stores
+ 4.4   Adversarial Training                              each input as a AttackedText object which
+                                                         contains the original text and helper meth-
+   With textattack train --attack, at-                   ods for transforming the text while retaining
+ tack recipes can be used to create new training         tokenization.     Instead of strings or tensors,
+                                                                                                             5
+Eval
+Accuracy
+(%)

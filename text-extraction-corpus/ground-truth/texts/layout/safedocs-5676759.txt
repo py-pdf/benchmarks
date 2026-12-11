@@ -1,0 +1,137 @@
+                                    Insights into the
+         International Association of Oil & Gas Producers
+                 Well Control Incident Lesson Sharing
+                                         Database
+Document Number          SATECM050
+Revision                 Issue Date       Prepared by        Reviewed by            Approved by
+                                          Mark Gillard,
+Final Revision           08/07/2021       Muhammad           Eric Wesselingh        Bryan Atchison
+                                          Abbas Bhatti
+Safe Influx Ltd.
+Bryan Atchison, Managing Director, bryan.atchison@safeinflux.com
++44 (0) 7912 242421
+© 2021 This document contains proprietary information and shall not be reproduced or
+transferred to other documents or disclosed to others or used for any purpose other than for
+which it is furnished without the prior written permission of Safe Influx Ltd.
+     Insights into the IOGP Well Control Incident Lesson Sharing Database                     1
+
+                                                 Table of Contents
+1.     Purpose ............................................................................................................................ 3
+2.     Techniques ....................................................................................................................... 3
+3.     Failure Points and Automation ......................................................................................... 4
+4.     Data Analysis ................................................................................................................... 6
+5.     Insights ........................................................................................................................... 10
+6.     Conclusions .................................................................................................................... 11
+Figure 1 - Overlap of Failure Mechanisms in Well Control ..................................................... 5
+Figure 2 - Equipment Categorisation ...................................................................................... 6
+Figure 3 - Well Control Incidents vs. Activity .......................................................................... 7
+Figure 4 - Well Control Incidents vs. Well Control Equipment Used ....................................... 8
+Figure 5 - Well Control Incidents – Failure Points .................................................................. 9
+Figure 6 - Key Failure Point vs. Brent Crude Oil Price ($/bbl.) ............................................. 10
+Figure 7 - Key Failure Point vs. Worldwide Rig Count .......................................................... 10
+Figure 8 - Key Failure Points ................................................................................................ 11
+Figure 9 - The effect of Automation on Influx Size ................................................................ 13
+Table 1 - Categorisation of Analysis Attributes ....................................................................... 4
+Table 2 - IOGP Well Control Incidents .................................................................................... 6
+Insights into the IOGP Well Control Incident Lesson Sharing Database                                                                       2
+
+1. Purpose
+The purpose of this report is to present the findings of an independent analysis of the
+International Association of Oil & Gas Producers (IOGP) Well Control Incident Lesson Sharing
+database1 with a view to using data to underpin an assumption that a significant number of
+Well Control incidents could be prevented using automated technology.
+Analysis of this data supports both the Prevention and Intervention focusses of IOGP’s own
+Global Industry Response Group (GIRG).                      Safe Influx are analysing this data as an
+independent innovation provider to the upstream well construction sector who have limited
+access to Operator data.
+2. Techniques
+Analysis of the data was undertaken understanding that the data presented to an open forum
+is necessarily anonymised and generalised to protect confidentiality and liability issues. It is
+also understood that the data only reports on screened well control incidents where publication
+can realise value through lessons learned.
+In this context, the categorisation and interpretation of data is subject to the detail of
+information available. All data interpretation is done with the view to learn what happened
+rather than to attribute blame or provide a personal viewpoint.
+Each published case study was therefore categorised in Table 1 below.
+ Category              Choice                  Reason for Category
+ Blowout Preventer     Yes/No                  Safe Influx equipment is designed to control secondary barrier
+ installed?                                    operation. Where a BOP is not installed, a different mechanism
+                                               for control will be considered.
+ Activity      when    Abandonment             This attribute is noted to try to understand what was happening
+ influx noted          Cementing               when the influx occurred such that proper focus can be made on
+                       Completion              development of modules
+                       Drilling
+                       Intervention
+                       (BOP) Testing
+                       Tripping
+                       Other
+ Blowout Preventer     Diverter                This attribute is noted to detail the BOP type in use at the time of
+ Type                  (Likely)      Subsea    the incident. Where evidence is unequivocal then the attribute is
+                       Stack                   defined. Where any ambiguity is seen in the data a ‘likely’ or
+                       (Likely)      surface   ‘unknown’ tag is applied to the attribute
+                       stack
+                       Rig less
+                       Unknown
+ MPD Operations?       Yes/No                  The attribute is included to ensure that overbalanced drilling
+                                               techniques are separated from MPD techniques.
+ Factors    affecting  Human Failure           In any Well Control Incident there are always several factors
+ incident              Technology Failure      involved and it is a combination of these that lead to escalation.
+                       Organisational          This category identifies which of three possible factors are present
+                       Failure                 and then identifies the Key Failure Point
+1 International Association of Oil & Gas Producers (IOGP) Well Control Incident Lesson Sharing database,
+https://safetyzone.iogp.org/WCILessonsShared/WCILS/main.asp
+Insights into the IOGP Well Control Incident Lesson Sharing Database                                                3
+
+ Would Automated       Yes/No                  Where a human or organisational failure is identified as the key
+ Well Control have                             contributor to the incident, it is assumed that automatic well control
+ prevented       the                           would have either.
+ incident?                                         •    Detected an influx sooner.
+                                                   •    Executed a close command without intervention.
+                                               And therefore, prevented the incident (or an escalation of the
+                                               incident)
+                                               Where technological failure is identified as the key contributor to
+                                               the incident, a judgment is made as to whether automatic well
+                                               control equipment would have been effective (or not)
+                                       Table 1 - Categorisation of Analysis Attributes
+After the initial analysis was performed, an additional attribute was identified based on
+interpretation and experiences. It is understood that this attribute may be subject to additional
+opinion and scrutiny.
+Key Failure Point – this is a data interpretation that identifies the likely reason why incident
+escalation occurred. The Key Failure Point is not necessarily the reason why the incident
+initially occurred.
+Additional analysis was performed using historical rig count data (Baker Hughes Rig Count)2
+and historical (Brent Crude) oil price data3
+3. Failure Points and Automation
+While automation can never completely replace human intervention, arguably automation can
+enhance or takeover from any failure produced by organisational flaws or human factors. For
+the purposes of this analysis, the following definitions4 are applied.
+Technology Failure
+Where a well control event has been caused by or escalated by a failure of a piece (or pieces)
+of equipment directly related to secondary well control. Examples would be a valve or
+lubricator failure, RCD failure (MPD related) or BOP failure.
+Organisational Failure
+Where a well control event has been caused by failure to adhere to a process or processes
+directly related to well control. Examples would be not following a pre-agreed procedure,
+drilling beyond a pre-arranged pressure ramp.
+Human Failure
+Where a well control event has been caused or escalated by a human reaction such as a lack
+of communication, a slow reaction, or a cascade of responsibilities.
+2 https://rigcount.bakerhughes.com
+3 www.tradingeconomics.com
+4 These definitions broadly follow the definitions set out in SINTEF Report Automation and Autonomous Systems: Human
+centred design Version 2020-12-15.
+Insights into the IOGP Well Control Incident Lesson Sharing Database                                              4
+
+It is understood that categorising failure points in this manner may (to some extent) overgen-
+eralise these failures. It is also recognised that there will be a variable overlap of the failure
+points (either in dependency or characterisation) as depicted in Figure 1. Given the under-
+standable absence of granularity in the data analysed in this report, this categorisation ap-
+proach is considered appropriate.
+                                    Technology         Organisational
+                                      Failure               Failure
+                                               Human
+                                               Failure
+                           Figure 1 - Overlap of Failure Mechanisms in Well Control
+The overlap of these criteria does however emphasise that automation can influence a
+considerable part of any solution by reducing the impact of human and organisational failure.
+Insights into the IOGP Well Control Incident Lesson Sharing Database                                        5

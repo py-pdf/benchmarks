@@ -1,0 +1,194 @@
+                      DRAFT! © April 1, 2009 Cambridge University Press. Feedback welcome.        19
+            2 The term vocabulary and postings
+                      lists
+                      Recall the major steps in inverted index construction:
+                      1. Collect the documents to be indexed.
+                      2. Tokenize the text.
+                      3. Do linguistic preprocessing of tokens.
+                      4. Index the documents that each term occurs in.
+                      In this chapter we first briefly mention how the basic unit of a document can
+                      be defined and how the character sequence that it comprises is determined
+                      (Section 2.1). We then examine in detail some of the substantive linguis-
+                      tic issues of tokenization and linguistic preprocessing, which determine the
+                      vocabulary of terms which a system uses (Section 2.2). Tokenization is the
+                      process of chopping character streams into tokens, while linguistic prepro-
+                      cessing then deals with building equivalence classes of tokens which are the
+                      set of terms that are indexed. Indexing itself is covered in Chapters 1 and 4.
+                      Then we return to the implementation of postings lists. In Section 2.3, we
+                      examine an extended postings list data structure that supports faster query-
+                      ing, while Section 2.4 covers building postings data structures suitable for
+                      handling phrase and proximity queries, of the sort that commonly appear in
+                      both extended Boolean models and on the web.
+               2.1    Document delineation and character sequence decoding
+              2.1.1   Obtaining the character sequence in a document
+                      Digital documents that are the input to an indexing process are typically
+                      bytes in a file or on a web server. The first step of processing is to convert this
+                      byte sequence into a linear sequence of characters. For the case of plain En-
+                      glish text in ASCII encoding, this is trivial. But often things get much more
+Online edition (c) 2009 Cambridge UP
+
+20                                                                  2 The term vocabulary and postings lists
+                        complex. The sequence of characters may be encoded by one of various sin-
+                        gle byte or multibyte encoding schemes, such as Unicode UTF-8, or various
+                        national or vendor-specific standards. We need to determine the correct en-
+                        coding. This can be regarded as a machine learning classification problem,
+                        as discussed in Chapter 13,1 but is often handled by heuristic methods, user
+                        selection, or by using provided document metadata. Once the encoding is
+                        determined, we decode the byte sequence to a character sequence. We might
+                        save the choice of encoding because it gives some evidence about what lan-
+                        guage the document is written in.
+                           The characters may have to be decoded out of some binary representation
+                        like Microsoft Word DOC files and/or a compressed format such as zip files.
+                        Again, we must determine the document format, and then an appropriate
+                        decoder has to be used. Even for plain text documents, additional decoding
+                        may need to be done. In XML documents (Section 10.1, page 197), charac-
+                        ter entities, such as &amp;, need to be decoded to give the correct character,
+                        namely & for &amp;. Finally, the textual part of the document may need to
+                        be extracted out of other material that will not be processed. This might be
+                        the desired handling for XML files, if the markup is going to be ignored; we
+                        would almost certainly want to do this with postscript or PDF files. We will
+                        not deal further with these issues in this book, and will assume henceforth
+                        that our documents are a list of characters. Commercial products usually
+                        need to support a broad range of document types and encodings, since users
+                        want things to just work with their data as is. Often, they just think of docu-
+                        ments as text inside applications and are not even aware of how it is encoded
+                        on disk. This problem is usually solved by licensing a software library that
+                        handles decoding document formats and character encodings.
+                           The idea that text is a linear sequence of characters is also called into ques-
+                        tion by some writing systems, such as Arabic, where text takes on some
+                        two dimensional and mixed order characteristics, as shown in Figures 2.1
+                        and 2.2. But, despite some complicated writing system conventions, there
+                        is an underlying sequence of sounds being represented and hence an essen-
+                        tially linear structure remains, and this is what is represented in the digital
+                        representation of Arabic, as shown in Figure 2.1.
+               2.1.2    Choosing a document unit
+      DOCUMENT UNIT     The next phase is to determine what the document unit for indexing is. Thus
+                        far we have assumed that documents are fixed units for the purposes of in-
+                        dexing. For example, we take each file in a folder as a document. But there
+                        1. A classifier is a function that takes objects of some sort and assigns them to one of a number
+                        of distinct classes (see Chapter 13). Usually classification is done by machine learning methods
+                        such as probabilistic models, but it can also be done by hand-written rules.
+  Online edition (c)                     2009 Cambridge UP
+
+                        2.1 Document delineation and character sequence decoding                            21
+                                                    آَِب   ⇐      ٌ  ب   ا ت   ِ ك
+                                                                 un b ā t i k
+                                                    /kitābun/ ‘a book’
+                        ◮ Figure 2.1 An example of a vocalized Modern Standard Arabic word. The writing
+                        is from right to left and letters undergo complex mutations as they are combined. The
+                        representation of short vowels (here, /i/ and /u/) and the final /n/ (nunation) de-
+                        parts from strict linearity by being represented as diacritics above and below letters.
+                        Nevertheless, the represented text is still clearly a linear ordering of characters repre-
+                        senting sounds. Full vocalization, as here, normally appears only in the Koran and
+                        children’s books. Day-to-day text is unvocalized (short vowels are not represented
+                        but the letter for ā would still appear) or partially vocalized, with short vowels in-
+                        serted in places where the writer perceives ambiguities. These choices add further
+                        complexities to indexing.
+                          .        ل ا       ا  #"!" !  132       1962               ا   ا        ا
+                                                    ←   →     ←   →                   ←   START
+                          ‘Algeria achieved its independence in 1962 after 132 years of French occupation.’
+                        ◮ Figure 2.2 The conceptual linear order of characters is not necessarily the order
+                        that you see on the page. In languages that are written right-to-left, such as Hebrew
+                        and Arabic, it is quite common to also have left-to-right text interspersed, such as
+                        numbers and dollar amounts. With modern Unicode representation concepts, the
+                        order of characters in files matches the conceptual order, and the reversal of displayed
+                        characters is handled by the rendering system, but this may not be true for documents
+                        in older encodings.
+                        are many cases in which you might want to do something different. A tra-
+                        ditional Unix (mbox-format) email file stores a sequence of email messages
+                        (an email folder) in one file, but you might wish to regard each email mes-
+                        sage as a separate document. Many email messages now contain attached
+                        documents, and you might then want to regard the email message and each
+                        contained attachment as separate documents. If an email message has an
+                        attached zip file, you might want to decode the zip file and regard each file
+                        it contains as a separate document. Going in the opposite direction, various
+                        pieces of web software (such as latex2html) take things that you might regard
+                        as a single document (e.g., a Powerpoint file or a LATEX document) and split
+                        them into separate HTML pages for each slide or subsection, stored as sep-
+                        arate files. In these cases, you might want to combine multiple files into a
+                        single document.
+           INDEXING        More generally, for very long documents, the issue of indexing granularity
+       GRANULARITY      arises. For a collection of books, it would usually be a bad idea to index an
+Online edition (c)                       2009 Cambridge UP
+ٌ
+
+22                                                               2 The term vocabulary and postings lists
+                       entire book as a document. A search for Chinese toys might bring up a book
+                       that mentions China in the first chapter and toys in the last chapter, but this
+                       does not make it relevant to the query. Instead, we may well wish to index
+                       each chapter or paragraph as a mini-document. Matches are then more likely
+                       to be relevant, and since the documents are smaller it will be much easier for
+                       the user to find the relevant passages in the document. But why stop there?
+                       We could treat individual sentences as mini-documents. It becomes clear
+                       that there is a precision/recall tradeoff here. If the units get too small, we
+                       are likely to miss important passages because terms were distributed over
+                       several mini-documents, while if units are too large we tend to get spurious
+                       matches and the relevant information is hard for the user to find.
+                          The problems with large document units can be alleviated by use of ex-
+                       plicit or implicit proximity search (Sections 2.4.2 and 7.2.2), and the trade-
+                       offs in resulting system performance that we are hinting at are discussed
+                       in Chapter 8. The issue of index granularity, and in particular a need to
+                       simultaneously index documents at multiple levels of granularity, appears
+                       prominently in XML retrieval, and is taken up again in Chapter 10. An IR
+                       system should be designed to offer choices of granularity. For this choice to
+                       be made well, the person who is deploying the system must have a good
+                       understanding of the document collection, the users, and their likely infor-
+                       mation needs and usage patterns. For now, we will henceforth assume that
+                       a suitable size document unit has been chosen, together with an appropriate
+                       way of dividing or aggregating files, if needed.
+                2.2    Determining the vocabulary of terms
+               2.2.1   Tokenization
+                       Given a character sequence and a defined document unit, tokenization is the
+                       task of chopping it up into pieces, called tokens, perhaps at the same time
+                       throwing away certain characters, such as punctuation. Here is an example
+                       of tokenization:
+                          Input: Friends, Romans, Countrymen, lend me your ears;
+                          Output: Friends Romans Countrymen lend me your ears
+                       These tokens are often loosely referred to as terms or words, but it is some-
+              TOKEN    times important to make a type/token distinction. A token is an instance
+                       of a sequence of characters in some particular document that are grouped
+                TYPE   together as a useful semantic unit for processing. A type is the class of all
+               TERM    tokens containing the same character sequence. A term is a (perhaps nor-
+                       malized) type that is included in the IR system’s dictionary. The set of index
+                       terms could be entirely distinct from the tokens, for instance, they could be
+  Online edition (c)                   2009 Cambridge UP
+
+                          2.2 Determining the vocabulary of terms                                                    23
+                          semantic identifiers in a taxonomy, but in practice in modern IR systems they
+                          are strongly related to the tokens in the document. However, rather than be-
+                          ing exactly the tokens that appear in the document, they are usually derived
+                          from them by various normalization processes which are discussed in Sec-
+                          tion 2.2.3.2 For example, if the document to be indexed is to sleep perchance to
+                          dream, then there are 5 tokens, but only 4 types (since there are 2 instances of
+                          to). However, if to is omitted from the index (as a stop word, see Section 2.2.2
+                          (page 27)), then there will be only 3 terms: sleep, perchance, and dream.
+                             The major question of the tokenization phase is what are the correct tokens
+                          to use? In this example, it looks fairly trivial: you chop on whitespace and
+                          throw away punctuation characters. This is a starting point, but even for
+                          English there are a number of tricky cases. For example, what do you do
+                          about the various uses of the apostrophe for possession and contractions?
+                              Mr. O’Neill thinks that the boys’ stories about Chile’s capital aren’t
+                              amusing.
+                          For O’Neill, which of the following is the desired tokenization?
+                               neill
+                               oneill
+                               o’neill
+                               o’ neill
+                               o neill ?
+                          And for aren’t, is it:
+                               aren’t
+                               arent
+                               are n’t
+                               aren t ?
+                          A simple strategy is to just split on all non-alphanumeric characters, but
+                          while o neill looks okay, aren t looks intuitively bad. For all of them,
+                          the choices determine which Boolean queries will match. A query of neill
+                          AND capital will match in three cases but not the other two. In how many
+                          cases would a query of o’neill AND capital match? If no preprocessing of a
+                          query is done, then it would match in only one of the five cases. For either
+                          2. That is, as defined here, tokens that are not indexed (stop words) are not terms, and if mul-
+                          tiple tokens are collapsed together via normalization, they are indexed as one term, under the
+                          normalized form. However, we later relax this definition when discussing classification and
+                          clustering in Chapters 13–18, where there is no index. In these chapters, we drop the require-
+                          ment of inclusion in the dictionary. A term means a normalized word.
+Online edition (c)                          2009 Cambridge UP

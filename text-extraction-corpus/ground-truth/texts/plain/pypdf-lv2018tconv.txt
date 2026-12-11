@@ -1,0 +1,414 @@
+2018 IEEE ビッグデータとスマートコンピューティングに関する国際会議
+T-CONV: マルチスケールタクシーの軌跡予測のための畳み込みニューラルネットワー
+ク
+Jianming Lv Qing Li Qinghui Sun 香港大学 コンピュータ科学工学部 南中国工科大学 Ema
+il:qing.li@cityu.edu.hk 南中国工科大学 Email: jmlv@scut.edu.cn Email:csqinghuisun@
+mail.scut.edu.cn
+概要-タクシーの軌跡の正確な目的地予測は、乗客の正確な広告
+など、多くの知的な位置情報に基づくサービスに利益をもたらす
+ことができる。従来の予測手法は、軌跡を一次元のシーケンスと
+して扱い、単一スケールで処理するため、異なる空間スケールの
+軌跡の多様な二次元パターンを捉えることができない。本論文で
+は、軌跡を2次元画像としてモデル化するT-CONVを提案し、多層
+畳み込みニューラルネットワークを採用して、複数スケールの軌
+跡パターンを組み合わせて正確な予測を実現する。さらに、T-CO
+NVが捉えるマルチスケール空間パターンを可視化するために勾配
+分析を行い、最終的な予測に明確な影響を与える領域を抽出する
+。最後に、これらの重要な領域を深く掘り下げるために、複数の
+局所強化畳み込み場を統合し、より良い予測を行う。実際の軌跡
+データに基づく包括的な実験により、T-CONVは最先端の手法より
+も高い精度を達成できることが示された。 図1. m 1 : 走行中のタクシーが広告会社に軌跡を報告する m
+2 : 履歴軌跡データベースに基づいて、タクシーの目的地が
+ショッピングモールに近いと予測する m 3 : 目的地に関連す
+る広告内容を広告データベースに問い合わせる m 4 :会社が
+タクシーに設置されたテレビ端末に広告をプッシュする。
+タクシーは、今日、大都市における主要な交通手段の一つ
+となっている。都市で走行するタクシーの効率的なスケジ
+ュールとセキュリティ監視のために、移動式GPS装置は、そ
+の軌道を記録し報告するために、ほとんどのタクシーに広
+く設置されている。タクシーの軌跡の目的地を分析するこ
+とで、視認場所の推奨、目的地に基づく正確な広告など、
+乗客にとって多くの場所ベースのサービスに利益をもたら
+すことができる。図1は、走行中のタクシーに設置されたモ
+バイルテレビが、一定時間間隔で広告会社にその位置を報
+告する、目的地予測の典型的なユースケースである。タク
+シーの軌跡とデータベースに格納された過去の軌跡から得
+られた知識に基づいて、会社はこの旅行の目的地が高い確
+率でショッピングモールに近いかもしれないと予測し、そ
+の結果、ショッピングモールで現在販売されている商品の
+いくつかの割引情報をモバイルテレビにプッシュする。ど
+のように正確に
+は、過去の軌跡に基づいて走行中のタクシーの目的地を
+予測することが、この種の位置に基づく推薦タスクの重
+要な問題である。この予測問題に関連する最新のイベン
+トは、ECML-PKDDコンペティション[1]であり、Portoでタ
+クシーの軌跡の目的地を予測するために設定されたもの
+である。優勝[2]では、MLP(多層知覚)とRNN(リカレント
+ニューラルネットワーク)のアルゴリズムが採用された。
+また、最近提案されたモデル[3-5]では、マルコフモデル
+を用いてクエリの軌跡と過去のレコードをマッチングさ
+せたり、移動物体を軌跡に従ってクラスタリングしたり
+、類似物体の移動パターンに従って予測を行うものがあ
+る[6]。既存の研究の多くは、軌跡を時空間点または道路
+セグメントのシーケンスとしてモデル化し、単一の空間
+スケールで処理するものである。このようなワン
+使用許諾の対象は以下の通りです。サウサンプトン大学 IEEE XploreからJune 13,2023 at 21:21:09 UTCにダウンロードされました。制限事項が適用されます。
+
+T-CONV: A Convolutional Neural Network For Multi-scale Taxi Trajectory
+Prediction
+Jianming Lv
+School of Computer Science and Engineering
+South China University of Technology
+Email: jmlv@scut.edu.cn
+Qing Li
+City University of Hongkong
+Email:qing.li@cityu.edu.hk
+Qinghui Sun
+School of Computer Science and Engineering
+South China University of Technology
+Email:csqinghuisun@mail.scut.edu.cn
+Xintong Wang
+School of Computer Science and Engineering
+South China University of Technology
+Email:csalexwang@mail.scut.edu.cn
+Abstract—Precise destination prediction of taxi trajectories
+can benefit many intelligent location based services such as
+accurate ad for passengers. Traditional prediction approaches,
+which treat trajectories as one-dimensional sequences and
+process them in single scale, fail to capture the diverse two-
+dimensional patterns of trajectories in different spatial scales.
+In this paper, we propose T-CONV which models trajectories as
+two-dimensional images, and adopts multi-layer convolutional
+neural networks to combine multi-scale trajectory patterns to
+achieve precise prediction. Furthermore, we conduct gradient
+analysis to visualize the multi-scale spatial patterns captured
+by T-CONV and extract the areas with distinct influence on
+the ultimate prediction. Finally, we integrate multiple local
+enhancement convolutional fields to explore these important
+areas deeply for better prediction. Comprehensive experiments
+based on real trajectory data show that T-CONV can achieve
+higher accuracy than the state-of-the-art methods.
+Keywords-trajectory; multi-scale; convolutional neural net-
+work;
+I. INTRODUCTION
+Taxi has become one of the major transportation tools
+in big cities nowadays. For efficient schedule and security
+monitoring of taxis running in a city, mobile GPS devices are
+widely installed in most of taxis to record and report their
+trajectories. Analysis of the destinations of taxi trajectories
+can benefit a lot of location based services for passengers,
+such as recommending sightseeing places, accurate ad based
+on destinations, etc.
+Fig. 1 shows a typical use case of the destination pre-
+diction, in which a mobile TV installed in the running taxi
+reports its location to an ad company at fixed time intervals.
+Based on the trajectory of the taxi and the knowledge learned
+from the historical trajectories stored in the database, the
+company predicts that the destination of this trip may be
+close to a shopping mall with high probability, and thus it
+pushes some discount information of the products currently
+on sale at the mall to the mobile TV. How to precisely
+Figure 1. A use case of the destination prediction problem: pushing ad
+to a running taxi based on its predicted destination. m1: the running taxi
+reports its trajectory to the ad company. m2: the company predicts that the
+destination of the taxi is close to a shopping mall based on the historical
+trajectory database. m3: the company queries the ad database for the ad
+content related to the destination. m4: the company pushes the ad to the
+TV terminal installed in the taxi.
+predict the destination of a running taxi based on historical
+trajectories is the key problem of this kind of location based
+recommendation tasks.
+The most recent event related to this prediction problem
+is the ECML-PKDD competition [1], which was set up
+to predict the destinations of taxi trajectories in Porto.
+The winner of the championship [2] adopted MLP (multi-
+layer perception) and RNN (recurrent neural network) algo-
+rithms. In addition, some recently proposed models [3–5]
+predict destination by using Markov models to match query
+trajectories with historical records, or cluster the moving
+objects according to their trajectories and makes prediction
+according to the mobility patterns of similar objects[6].
+Most of existing researches model trajectories as se-
+quences of spatio-temporal points or road segments, and
+process them in single spatial scale. This kind of one-
+82
+2018 IEEE International Conference on Big Data and Smart Computing
+2375-9356/18/$31.00 ©2018 IEEE
+DOI 10.1109/BigComp.2018.00021
+Authorized licensed use limited to: UNIVERSITY OF SOUTHAMPTON. Downloaded on June 13,2023 at 21:21:09 UTC from IEEE Xplore. Restrictions apply.
+
+以下のセクションは以下のように構成されている。セクション
+II では、いくつかの関連する研究を説明する。セクション I
+II では、問題分析を行う。セクション IV では、T-CONV を示
+す。セクション V では、T-CONV を検証するための実験結果を
+示す。セクション VI で本論文の結論を述べる。
+次元のデータ構造は、交差点、コーナー、巻線などの軌
+跡の2次元空間特徴を明示的に明らかにすることは困難
+であり、これらは道路網の構造と非常に関係が深く、タ
+クシーの軌跡の状態や目的地の理解に非常に有用である
+。さらに、軌跡は通常、異なるマルチスケール特性を持
+つことが観察され、予測性能を向上させるためにマルチ
+スケールアルゴリズムが好まれる。特に、異なる空間ス
+ケールの軌跡は、異なるパターンを示すことがある。ミ
+クロスケールでは、道路網上の正確な位置にある軌跡を
+観察することができる。しかし、このスケールではノイ
+ズの副作用が大きく、大きな空間範囲のグローバルな傾
+向を発見することは困難である。一方、マクロスケール
+では、軌跡の解像度が比較的低く、正確な予測をサポー
+トするために多くの詳細が失われるため、軌跡のグロー
+バルな傾向を容易に明らかにすることができる。実際、
+異なるスケールのパターンを組み合わせることで、より
+正確に、より完全な動きの特徴を捉えることができ、よ
+り良い予測が可能になると考えられる。上記の観察に基
+づき、我々は新しい予測アルゴリズムT-CONVを提案する
+。T-CONVは、軌跡を2次元画像として考慮して異なる視
+点からモデル化し、多層畳み込みニューラルネットワー
+ク(CNN)を適用して多次元2次元軌跡特徴を抽出し、正確
+な予測を行うものである。実データに基づく包括的な実
+験[1]により、本モデルが最先端のアルゴリズムよりも
+高い精度を達成できることが示された。本論文の主な貢
+献は以下のようにまとめられる。- T-CONVは、軌跡を2
+次元画像としてモデル化し、多層畳み込みニューラルネ
+ットワークを採用して、マルチスケール2次元軌跡特徴
+を組み合わせることで、正確な予測を行うことができる
+。従来の1次元軌跡モデルと比較して、T-CONVはより明
+示的で効率的に、異なる空間スケールの2次元局所パタ
+ーンを捉えることができる。- TCONVが捉えるマルチス
+ケールパターンを可視化するために、特徴量の勾配分布
+を分析した結果、T-CONVは1下位畳み込み層で小規模な
+軌跡パターンを効率的に学習し、2上位層で大規模パタ
+ーンに結合できることが示された。また、可視化により
+、入力軌跡の開始位置と終了位置に近い部分が、最終的
+な目的地の予測に明確な影響を与えることが明らかにな
+った。- また、T-CONVでは、入力軌跡全体を畳み込むだ
+けでなく、複数の局所強化畳み込み場を統合し、軌跡画
+像中の特定の重要領域をさらに探索することで、軌跡デ
+ータセットのスパース性問題を低減できるだけでなく、
+予測精度を大幅に向上させることができる。- また、実
+際の軌跡データを用いた包括的な実験を行い、TCONVが
+最先端手法よりも高い精度を達成できることを示す。
+本節では、軌跡予測に関連するいくつかの研究成果を紹介
+し、レビューする。既存の研究成果の多くは、軌跡を1次
+元の時空間シーケンスとしてモデル化し、クエリ軌跡と過
+去の軌跡をマッチングさせることにより、目的地を予測す
+るものである。具体的には、[7-9]はマップを2次元格子と
+して統一・固定空間スケールで表現し、1つのセル内のす
+べての空間点をそのセルのIDによって識別される1つの位
+置と見なす。このようにして、各軌跡はセルIDのシーケン
+スとしてモデル化することができる。これらのアルゴリズ
+ムは、過去のレコードの統計量に従って、観測された部分
+軌跡を条件として、与えられた目的地の確率を測定するた
+めにベイズ推論法を適用する。しかし、実際の展開では、
+軌跡のスパース性の問題から、過去の軌跡がクエリの軌跡
+と正確に一致することはしばしば困難である。ベイズ推論
+を[7-9]として採用するだけでは、ほとんどの時間におい
+て、すべての目的地候補に対してゼロ確率を返すことがあ
+る。この問題を解決するために、[3, 4]は軌道を隣接する
+2つの位置を結ぶ部分軌道に分解し、すべての目的地候補
+の確率を推論する一次マルコフモデルを採用する。また、
+[5]では、吸収型マルコフ連鎖モデルを採用し、目的地と
+通行地点の差を考慮したモデルを拡張している。[10]では
+、道路ネットワークの情報を利用し、軌跡を道路セグメン
+トに分割している。この研究では、道路ネットワーク上の
+履歴軌跡とクエリ軌跡をマッチングさせることにより、移
+動物体の将来の経路を予測することを目的としている。ま
+た、[11]では、個人の軌跡をグリッド上のセルの列として
+表現し、パターンツリー内の移動パターンを整理して予測
+をサポートする。さらに、クラスタリングアルゴリズムは
+、スパース性を克服し、軌道における意味のある基本単位
+を抽出するために一般的に使用される技術である。また、
+[6]では、移動物体を軌跡に従ってクラスタリングし、類
+似物体の移動パターンを用いて予測を行う。また、[12]で
+は、過去の軌跡をクラスタリングし、軌跡クラスタ内の空
+間点の分布をガウス混合モデルで表現している。各クエリ
+の軌跡は複数のクラスタに割り当てられ、これらのクラス
+タの目的地の平均[13]は、クラスタリングアルゴリズムを
+用いて、軌道上の交差点に近いサポートポイントと名付け
+られた重要な空間点を抽出する。サポートポイントとデス
+ティネーションの関係を確立するために、HMMベースのア
+ルゴリズムが採用されている。[14]は、DBSCANクラスタリ
+ングアルゴリズムの変形を提案し、以下を得る。
+使用許諾の対象は以下の通りです。サウサンプトン大学 IEEE XploreからJune 13,2023 at 21:21:09 UTCにダウンロードされました。制限事項が適用されます。
+
+dimensional data structures is hard to explicitly reveal the
+two-dimensional spatial features of trajectories, e.g. cross-
+ings, corners, and windings, which are highly related to the
+structure of road networks and very useful to understanding
+of the state and destination of taxi trajectories. Furthermore,
+we observe that trajectories usually have distinct multi-scale
+properties, which prefer a multi-scale algorithm to improve
+the prediction performance. In particular, trajectories in dif-
+ferent spatial scale can exhibit different patterns. In a micro
+scale, a trajectory can be observed with precise positions on
+the road network. However, in this scale the side-effect of
+noise has great impact and it is hard to discover the global
+trend of a large spatial scope. On the contrary, in a macro
+scale, the global trend of a trajectory can be easily revealed,
+whist its resolution is relatively low and many details are
+lost to support accurate prediction. In fact, combinations of
+the patterns in different scales may help capture the motion
+features more precisely and completely for better prediction.
+Based on the above observation, we propose a novel pre-
+diction algorithm, T-CONV, which models trajectories from
+a different view by considering them as two-dimensional im-
+ages, and applies multi-layer convolutional neural networks
+(CNN) to extract multi-scale two-dimensional trajectory
+features for accurate prediction. Comprehensive experiments
+based on real data [1] show that our model can achieve better
+precision than state-of-the-art algorithms.
+The main contributions of this paper are summarized as
+follows:
+• For accurate prediction, T-CONV models trajectories as
+two-dimensional images and adopts multi-layer convo-
+lutional neural networks to combine multi-scale two-
+dimensional trajectory features. Compared with tradi-
+tional one-dimensional trajectory models, T-CONV is
+more explicit and efficient to capture two-dimensional
+local patterns in different spatial scales.
+• To visualize the multi-scale patterns captured by T-
+CONV, the gradient distribution of features is ana-
+lyzed, and the results show that T-CONV can 1 learn
+small-scale trajectory patterns effectively in its lower
+convolutional layers, and 2 combine them into large-
+scale patterns in higher layers. The visualization also
+reveals that the portions close to the start and the end
+locations of an input trajectory have distinct impact on
+the prediction of its ultimate destination.
+• Beyond convolving the whole input trajectory, we fur-
+ther integrate multiple local enhancement convolutional
+fields in T-CONV to further explore the specific im-
+portant areas in a trajectory image, which not only can
+reduce the sparsity problem in trajectory datasets, but
+also may greatly improve the accuracy of prediction.
+• We conduct comprehensive experiments based on real
+trajectory data, the results of which show that T-
+CONV can achieve better accuracy than state-of-the-art
+methods.
+The following sections are organized as follows. Section
+II describes some related work. Section III offers problem
+analysis. Section IV presents T-CONV. Section V shows
+experimental results to validate T-CONV. We conclude this
+paper in Section VI.
+II. RELATED WORK
+In this section, we introduce and review some research
+works related to trajectory prediction.
+Most of the existing research works model a trajectory
+as a one-dimensional spatio-temporal sequence and pre-
+dict the destination by matching the query trajectory with
+historical trajectories. Specifically, [7–9] represent a map
+as a two-dimensional grid in a unified and fixed spatial
+scale, and all spatial points in one cell are considered as
+one location identified by the id of the cell. In this way,
+each trajectory can be modeled as a sequence of cell ids.
+These algorithms apply the Bayesian inference method to
+measure the probability of a given destination conditioned
+on the observed partial trajectory according to the statistics
+of the historical records. However, in real deployment, the
+sparsity problem of trajectories often makes it hard to find
+the historical trajectories exactly matching the query one.
+Simply adopting Bayesian inference as [7–9] may return
+zero probability for all candidate destinations most of the
+time. To solve this problem, [3, 4] decompose trajectories
+into sub-trajectories connecting two adjacent locations, and
+adopt first-orders Markov model to infer the probability of
+all candidate destinations. [5] extends the model to consider
+the difference between destinations and passing-by locations
+by adopting an absorbing Markov chain model. [10] utilizes
+the road network information and divides trajectories into
+road segments; the research aims to predict the future path
+of a moving object by matching the query trajectory with
+historical trajectories on a road network. [11] expresses a
+personal trajectory as a sequence of cells in a grid, and
+organizes movement patterns in a pattern tree to support
+prediction.
+Furthermore, clustering algorithms are commonly used
+techniques to overcome the sparsity problem and extract
+meaningful basic units in trajectories. [6] clusters the moving
+objects according to their trajectories and makes prediction
+using the mobility patterns of similar objects. [12] clusters
+historical trajectories and uses the Gaussian mixture model
+to describe the distribution of spatial points in a trajectory
+cluster. Each query trajectory is assigned to multiple clusters
+and the mean of the destinations of these clusters is the
+predicted destination. [13] uses clustering algorithms to
+extract some important spatial points, named the support
+points, which are close to crossroads on trajectories. An
+HMM based algorithm is adopted to establish the relation-
+ship between support points and destinations. [14] proposes
+a variant of the DBSCAN clustering algorithm to obtain
+83
+Authorized licensed use limited to: UNIVERSITY OF SOUTHAMPTON. Downloaded on June 13,2023 at 21:21:09 UTC from IEEE Xplore. Restrictions apply.
+
+を推定し、可変次マルコフモデルを適用して個人の軌跡
+の次の位置を予測する。最近では、ニューラルネットワ
+ークを用いたアルゴリズムが、より正確にタクシーの軌
+跡の行き先を予測できるため、より注目されている。そ
+のようなアルゴリズムの1つ[2]は、実際にECML-PKDD競技
+[1]の優勝を果たしている。報告されているように、[2]
+はクエリ軌道の始点と終点に近い最後のk点を考慮し、こ
+れらの空間点をニューラルネットワークに送り込み、予
+測を実行する。通常の多層知覚、LSTM[15]に基づくRNN(
+リカレントニューラルネットワーク)、双方向RNN、メモ
+リネットワークなど、多くのニューラルネットワークが
+研究でテストされている。大規模な検証セットに基づく
+実験では、双方向RNNが他の方法を上回ることが示された
+。上記の研究のほとんどは、ある特定の空間スケールで
+のみ軌跡の特徴を抽出するものである。具体的には、グ
+リッドベースのアルゴリズム[3, 7-9]では、スケールは
+グリッドの密度によって決定され、通常、システムで事
+前定義され統一されている。クラスタリングに基づくア
+ルゴリズム[6, 12-14]は、空間点と軌跡をその空間分布
+を通してクラスタリングし、特定の種類の空間スケール
+を形成し、予測中に変化しないクラスタに基づいて目的
+地予測を実行する。一方、[2]のようなニューラルネット
+ワークベースのモデルでは、軌跡は最も細かい粒度で処
+理され、空間点に基づいて予測が行われ、その各々が緯
+度と経度のタプルとして表現される。
+は、過去の軌跡セットから学習した知識に基づいて、現在の
+旅行におけるタクシーの最終的な目的地Θ(ζ i,j )に依存す
+る。
+B. 軌道のマルチスケール特性
+軌道が地図上に表示されている間、図2(a)のような2次元
+の画像を得ることができる。また、天候や交通データな
+どの他の2次元空間データと同様に、軌跡もマルチスケー
+ルで重要な特性を持ち、異なる空間スケールでは、軌跡
+は異なる2次元パターンを示すことがある。図2は、異な
+るスケールでのタクシーの軌跡の典型的な例である。破
+線は、Oと書かれた位置から始まる走行中のタクシーの軌
+跡ζi,jを表している。図中の他の軌跡は、学習セット中
+の過去の軌跡である。図2(a)は、元の軌跡を最高解像度
+で示したものである。異なるスケールの軌跡を処理する
+場合、グリッドはマップを分割し、同じセルに属する空
+間点を1つの不可分な単位に結合するためによく使われる
+ツールである。図2(b)は、微細な空間スケールを密なグ
+リッドで表現したもので、軌跡は細かく記録されている
+。このスケールでは、軌跡の見え方が動きのパターンを
+最も詳細に示すため、軌跡の重なり具合が低く、軌跡マ
+ッチングを行う際にスパース性の問題が発生する。図2(c
+)に示すように、マップをより疎なグリッドに分割するこ
+とで、より大きな空間スケールで軌跡を説明することが
+できる。このスケールでは、軌跡の重なりが大きくなり
+、移動する物体のグローバルな傾向を捉えることが容易
+になる。軌跡は2つのクラスタに分類され、それによると
+タクシーの目的地は高い確率で'x'であるように見える。
+図2(d)はマクロ空間スケールで、軌跡のグローバルな傾
+向がより明確で、すべての軌跡が
+タクシーには、空の状態(乗客がいない状態)と、タクシ
+ーの座席占有センサーから収集した信号で区別できる占
+有状態(乗客がいる状態)の2種類がある。図1のm1ステッ
+プとm2ステップに示すように、本論文で考慮する問題は
+、占有状態における走行中のタクシーの行き先を予測す
+ることである。形式的には、タクシーT iが与えられたと
+き、そのj軌道ζ i,jは通常、一定の時間間隔でGPS装置
+から収集されたGPS位置のシーケンスとして記録される。
+図2. 異なる空間スケールでの軌跡。(a)元の軌跡。(b-d) 異なる空間スケー
+ルのグリッドで示された軌跡。
+はGPSの位置である。Φ i,j,k と Υ i,j,k はδ i,j,k
+の経度と緯度である。N i,j は軌跡 ζ i,j の長さである
+。特に、最初の位置δ i,j,1 は現在の旅行の開始を意味
+し、乗客がどこから来たのかを示す。最後の位置δ i,j,Ni, j
+は、タクシーの最新の位置である。任意の軌跡ζ i,j の
+最終的な目的地をΘ(ζ i,j ) とする。予測問題は次のよ
+うに定義できる:走行するタクシーT i の任意の軌跡ζ i,
+j が与えられたとき、我々は予測する必要がある。
+使用許諾の対象は以下の通りです。サウサンプトン大学 IEEE XploreからJune 13,2023 at 21:21:09 UTCにダウンロードされました。制限事項が適用されます。

@@ -1,0 +1,67 @@
+Breeze - Deploy a Production Ready Kubernetes Cluster with graphical interface
+Project Breeze is an open source trusted solution allow you to create Kubernetes clusters on your internal, secure,
+cloud network with graphical user interface.( https://github.com/wise2c-devops/breeze )
+Features
+* Easy to run: Breeze combines all resources you need such as kubernetes components images, ansible playbooks for the
+deployment of kubernetes clusters into a single docker image (wise2c/playbook). It also works as a local yum repository
+server. You just need a linux server with docker and docker-compose installed to run Breeze.
+* Simplified the process of kubernetes clusters deployment: With a few simple commands, you can get Breeze running, and
+then finish all the other deployment processes by the graphical interface.
+* Support offline deployment: After 4 images (playbook, yum-repo, pagoda, deploy-ui) have been loaded on the deploy
+server, kubernetes clusters can be setup without internet access. Breeze works as a yum repository server and deploys a
+local Harbor registry and uses kubeadm to setup kubernetes clusters. All docker images will be pulled from the local Harbor
+registry.
+* Support multi-cluster: Breeze supports multiple kubernetes clusters deployment.
+* Support high available architecture: With Breeze, you can setup kubernetes clusters with 3 master servers and 3 etcd
+servers combined with haproxy and keepalived. All worker nodes will use the virtual floating ip address to communicate with
+the master servers.
+Architecture
+You just need a linux server with docker and docker-compose installed to run Breeze.
+For offline deployment, just download those 4 images listed in the file docker-compose.yml.
+Below is the server list in our test environment:
+
+Hostname IP Address Role OS Components
+deploy 192.168.9.10 Breeze Deploy CentOS 7.6 x64 docker / docker-compose / Breeze
+master01 192.168.9.11 K8S Master Node CentOS 7.6 x64 K8S Master / etcd / HAProxy / Keepalived
+master02 192.168.9.12 K8S Master Node CentOS 7.6 x64 K8S Master / etcd / HAProxy / Keepalived
+master03 192.168.9.13 K8S Master Node CentOS 7.6 x64 K8S Master / etcd / HAProxy / Keepalived
+worker01 192.168.9.21 K8S Worker Node CentOS 7.6 x64 K8S Worker
+harbor 192.168.9.20 Harbor CentOS 7.6 x64 Harbor 1.7.0
+192.168.9.30 VIP HA virtual IP address
+Steps:
+1. Prepare the deploy server(deploy / 192.168.9.10)
+(1)Install CentOS 7.6-1810 (7.5 and 7.4 are also supported) with Minimal mode and execute commands as below:
+setenforce 0
+sed --follow-symlinks -i "s/SELINUX=enforcing/SELINUX=disabled/g" /etc/selinux/config
+firewall-cmd --set-default-zone=trusted
+firewall-cmd --complete-reload
+(2)Install docker-compose
+curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname
+-s)-$(uname -m) -o /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+(3)Install docker
+yum install docker
+systemctl enable docker && systemctl start docker
+(4)ssh login to other servers without password
+a) ssh keygen:
+ssh-keygen
+b) execute the ssh-copy-id command:
+ssh-copy-id 192.168.9.11
+ssh-copy-id 192.168.9.12
+ssh-copy-id 192.168.9.13
+ssh-copy-id 192.168.9.20
+ssh-copy-id 192.168.9.21
+2. Get the compose file (e.g. for Kubernetes v1.13.1)
+curl -L https://raw.githubusercontent.com/wise2c-devops/breeze/v1.13.1/docker-compose.yml -
+o docker-compose.yml
+docker-compose up -d
+3. Access the Breeze web portal:
+http://192.168.9.10:88
+
+(1)Click “start” button and then click “+”
+
+(2)Click this cluster icon to add servers:
+Click the “Add host” button.
+
+Repeatedly adding five servers to the cluster in turn:
+Click Next step for Service Component Definition

@@ -1,0 +1,272 @@
+Cascading Knapsack Inequalities: Hidden Structure in
+some Inventory-Production-Distribution problems
+Roger Rocha
+Logistic, Distribution and Transportation Division - Research and Development Center - CENPES,
+PETROBRAS. Av. Horácio de Macedo 950, Ilha do Fundão, CEP. 21949-900, Rio de Janeiro, Brazil,
+rogerocha@petrobras.com.br
+Ignacio E. Grossmann
+Department of Chemical Engineering - Carnegie Mellon University 5000 Forbes Avenue, Pittsburgh,
+Pennsylvania 15213-3890 USA, grossmann@cmu.edu
+Marcus Poggi
+Department of Informatics - Ponti c Catholic University - PUC-Rio Rua Marques de São Vicente 225,
+CEP. 22491-900, Rio de Janeiro, Brazil, poggi@inf.puc-rio.br
+In the last decade Mixed-Integer Programming solvers have evolved enormously contributing
+to the widespread application of optimization in real world problems in industry. Nonethe-
+less, it is paramount for practitioners to have basic knowledge on how these solvers work
+and to be able to identify model structures, so one can take full advantage of the machinery
+at hand. In this paper we present a reformulation to a simple problem that appears as
+sub-problem in a vast majority of supply chain models, and we show the advantage of using
+suitable mathematical structures in the form of cascading knapsack inequalities to solve it.
+Moreover, we introduce new reformulations to some special cases, producing tighter linear
+relaxation and faster solution times.
+Key words: integer programming; knapsack inequalities; inventory-distribution planning;
+model reformulations
+History:
+1. Introduction
+In order to solve real problems using Mixed-Integer Programming it is essential for the
+practitioner to have skills not only in modeling techniques but also in the algorithms used to
+solve them. Therefore, the best way to approach a problem is to propose a model close to the
+basic structures that are implemented in the current solvers. This is not an easy task, and
+frequently the most straightforward model is not the most appropriate to solve a problem
+in terms of computational time. Additionally, there is no simple guideline to determine the
+best formulation for a problem, and often this is found by experimentation.
+1
+
+In this paper we present a reformulation of inventory balance constraints of a particu-
+lar problem that leads to a formulation with a special structure identied in this work as
+Cascading Knapasack Inequalities. This structure is of great value as the knapsack inequal-
+ities have been studied since the beginning of the integer programming area (Parsons, 1969;
+Guignard and Spielberg, 1972; Balas, 1975) and nowadays all solvers have implemented very
+sophisticated techniques to exploit such structures (Atamturk and Savelsbergh, 2005; Ash-
+ford, 2007; Bixby and Rothberg, 2007). Besides, the cascading form allows us to derive tigher
+reformulations for some special cases.
+To motivate the discussion of the reformulation using cascading knapsack inequalities,
+we present a simple problem that usually arises as a subproblem in supply chain models,
+namely, the inventory-production-distribution problem (Lejeune and Margot, 2008; Chen,
+2003; Chandra and Fisher, 1994). A company has several industrial plants producing parts
+that are shipped to its distribution centers to supply its customers. The production of parts
+per time period is known. The company wants to determine the best shipment schedule in
+order to satisfy the customer demands and avoid inventory shortfalls at the industrial plants,
+as well as at the distribution centers in the planning horizon. The customer demands are
+known in advance, and due to the company shipping policy the trucks must be loaded to full
+capacity. Additionally, we assume that the number of shipments per time period between
+each pair of plant-distribution center is limited to at most one, and that the number of trucks
+in each type of truck is unlimited. The simplication on the number of shipments allows
+us to dene the shipment variables as binary. However, all ideas presented in this work
+apply without any modication to the case of more than one shipment, i.e integer shipment
+variables. The problem can be described by the following data.
+Plant Data
+- Number of industrial plants: P
+- Initial inventory of parts at plant p: ISPp
+- Production of parts at plant p and time t: PRp,t
+- Maximum storage capacity at plant p: CAPp
+- Set of distribution centers that can be supplied by plant p: Sdc(p)
+- Set of types of trucks available for shipping at plant p: Str(p)
+2
+
+Truck Fleet Data
+- Number of types of trucks: TR
+- Average transportaion capacity of trucks in truck type tr: CPtr
+- Transportation cost per time period for trucks in truck type tr: Ctr
+Distribution Center Data
+- Number of distribution centers: DC
+- Initial inventory of parts at distribution center dc: ISDCdc
+- Maximum storage capacity at distribution center dc: CAPdc
+- Customer demands at distribution center dc and time period t: DMdc,t
+- Transportation time from plant p to distribution center dc: VTp,dc
+Planning Horizon: T
+1.1. Initial Mathematical Formulation
+The mathematical representation describing the problem presented above consists of inven-
+tory balance equations for the industrial plants as well as for the distribution centers. One
+of the most straightforward ways to formulate these equations is to perform the material
+balance for consecutive times as shown below.
+Nomenclature
+Indices
+p: Industrial Plant
+dc: Distribution Center
+tr: Truck type
+t: Time period
+Variables
+xp,dc
+tr,t ∈ {0, 1}: binary variable indicating if a truck type tr is assigned to unload
+plant p at time period t and delivery parts to the distribution center
+dc
+spp,t ∈ R+: stock level at plant p at time period t
+sdcdc,t ∈ R+: stock level at distribution center dc at time period t
+3
+
+Min
+P
+X
+p=1
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+T
+X
+t=1
+2CtrVTp,dcxp,dc
+tr,t (1)
+s.t.
+spp,1 = ISPp ∀p ∈ {1, ..., P} (2)
+spp,t = spp,t−1 + PRp,t−1 −
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+CPtrxp,dc
+tr,t−1 (3)
+∀p ∈ {1, ..., P}, ∀t ∈ {2, ..., T + 1}
+sdcdc,1 = ISDCdc ∀dc ∈ {1, ..., DC} (4)
+sdcdc,t = sdcdc,t−1 − DMdc,t−1 +
+P
+X
+p=1/
+dc∈Sdc(p)∧
+t≥VTp,dc
+X
+tr∈Str(p)
+CPtrxp,dc
+tr,t−VTp,dc (5)
+∀dc ∈ {1, ..., DC}, ∀t ∈ {2, ..., T + 1}
+0 ≤ spp,t ≤ CAPp ∀p ∈ {1, ..., P}, ∀t ∈ {1, ..., T + 1} (6)
+0 ≤ sdcdc,t ≤ CAPdc ∀dc ∈ {1, ..., DC}, ∀t ∈ {1, ..., T + 1} (7)
+xp,dc
+tr,t ∈ {0, 1} ∀p ∈ {1, ..., P}, ∀dc ∈ Sdc(p), ∀tr ∈ Str(p), ∀t ∈ {1, ..., T} (8)
+The objetive function is to minimize the transportation cost from plant p to the associated
+distribution centers as given by the set S(p) for the planning horizon T. Note that we
+multiply this cost by 2 to account for the return trip, i.e we are assuming that the truck will
+go back to the same plant unloaded in previous time. This simplication is justied, since
+the number of trucks is considered unlimited for each type of truck. The equations (3) and
+(5) are the inventory balance at the industrial plants and distribution centers, respectively.
+In this work we will refer to this formulation as the Initial Formulation, since subsequently
+reformulations will be presented having this formulation as starting point.
+1.2. Inventory balance Reformulation
+The previous model can be reformulated by projecting out the plant and distribution center
+stock variables in the following way. First, writing down the accumulated inventory at
+industrial plants and distribution centers for each time period t, we obtain,
+4
+
+spp,t = ISPp +
+t−1
+X
+τ=1
+PRp,τ −
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+CPtr
+t−1
+X
+τ=1
+xp,dc
+tr,τ (9)
+∀p ∈ {1, ..., P}, ∀t ∈ {2, ..., T + 1}
+sdcdc,t = ISDCdc −
+t−1
+X
+τ=1
+DMdc,τ +
+P
+X
+p=1/
+dc∈Sdc(p)∧
+t≥VTp,dc
+X
+tr∈Str(p)
+CPtr
+t−1
+X
+τ=1
+xp,dc
+tr,τ (10)
+∀dc ∈ {1, ..., DC}, ∀t ∈ {2, ..., T + 1}
+Substituting the equations (9) and (10) into (6) and (7), respectively, the initial formu-
+lation can be rewritten as,
+Min
+P
+X
+p=1
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+T
+X
+t=1
+2CtrVTp,dcxp,dc
+tr,t (11)
+s.t.
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+CPtr
+t
+X
+τ=1
+xp,dc
+tr,τ ≤ ISPp +
+t
+X
+τ=1
+PRp,τ ∀p ∈ {1, ..., P}, ∀t ∈ {1, ..., T}
+(12)
+X
+dc∈Sdc(p)
+X
+tr∈Str(p)
+CPtr
+t
+X
+τ=1
+xp,dc
+tr,τ ≥ ISPp +
+t
+X
+τ=1
+PRp,τ − CAPp (13)
+∀p ∈ {1, ..., P}, ∀t ∈ {1, ..., T}
+P
+X
+p=1/
+dc∈Sdc(p)∧
+t≥VTp,dc
+X
+tr∈Str(p)
+CPtr
+t
+X
+τ=1
+xp,dc
+tr,τ ≥
+t
+X
+τ=1
+DMdc,τ − ISDCdc (14)
+∀dc ∈ {1, ..., DC}, ∀t ∈ {1, ..., T}
+P
+X
+p=1/
+dc∈Sdc(p)∧
+t≥VTp,dc
+X
+tr∈Str(p)
+CPtr
+t
+X
+τ=1
+xp,dc
+tr,τ ≤
+t
+X
+τ=1
+DMdc,τ + CAPdc − ISDCdc (15)
+∀dc ∈ {1, ..., DC}, ∀t ∈ {1, ..., T}
+xp,dc
+tr,t ∈ {0, 1} ∀p ∈ {1, ..., P}, ∀dc ∈ Sdc(p), ∀tr ∈ Str(p), t ∈ {1, ..., T} (16)
+Note that the inequalities (12), (13), (14), and (15) are knapsack inequalities. Further-
+more, they have a special cascading structure since the left-hand side of the inequality at
+5

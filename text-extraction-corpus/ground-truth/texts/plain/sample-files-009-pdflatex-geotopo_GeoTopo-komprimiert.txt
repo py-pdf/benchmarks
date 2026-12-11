@@ -1,0 +1,83 @@
+Einführung in die
+Geometrie und Topologie
+0. Auflage, 31. Dezember 2016 Martin Thoma
+
+Vorwort
+Dieses Skript wurde im Wintersemester 2013/2014 von Martin Thoma geschrieben. Es beinhaltet
+die Mitschriften aus der Vorlesung von Prof. Dr. Herrlich sowie die Mitschriften einiger Übungen
+und Tutorien.
+Das Skript ist kostenlos über martin-thoma.com/geotopo verfügbar. Wer es gerne in A5 (Schwarz-
+Weiß, Ringbindung) für 10 Euro hätte, kann mir eine E-Mail schicken (info@martin-thoma.de).
+Danksagungen
+An dieser Stelle möchte ich Herrn Prof. Dr. Herrlich für einige Korrekturvorschläge und einen
+gut strukturierten Tafelanschrieb danken, der als Vorlage für dieses Skript diente. Tatsächlich
+basiert die Struktur dieses Skripts auf der Vorlesung von Herrn Prof. Dr. Herrlich und ganze
+Abschnitte konnten direkt mit LATEX umgesetzt werden. Vielen Dank für die Erlaubnis, Ihre
+Inhalte in diesem Skript einbauen zu dürfen!
+Vielen Dank auch an Frau Lenz und Frau Randecker, die es mir erlaubt haben, ihre Übungsauf-
+gaben und Lösungen zu benutzen.
+Jérôme Urhausen hat durch viele Verbesserungsvorschläge und Beweise zu einer erheblichen
+Qualitätssteigerung am Skript beigetragen und meine Tutorin Sarah hat mir viele Fragen per
+E-Mail und nach dem Tutorium beantwortet. Danke!
+Was ist Topologie?
+Die Kugeloberfläche S2 lässt sich durch strecken, stauchen und umformen zur Würfeloberfläche
+oder der Oberfläche einer Pyramide verformen, aber nicht zum R2 oder zu einem Torus T2. Für
+den R2 müsste man die Oberfläche unendlich ausdehnen und für einen Torus müsste man ein
+Loch machen.
+Erforderliche Vorkenntnisse
+Es wird ein sicherer Umgang mit den Quantoren (∀, ∃), Mengenschreibweisen (∪, ∩, \, ∅, R,P(M))
+und ganz allgemein formaler Schreibweise vorausgesetzt. Auch die Beweisführung mittels Wider-
+spruchsbeweisen sollte bekannt sein und der Umgang mit komplexen Zahlen C, deren Betrag,
+Folgen und Häufungspunkten nicht weiter schwer fallen. Diese Vorkenntnisse werden vor allem
+in „Analysis I“ vermittelt.
+Außerdem wird vorausgesetzt, dass (affine) Vektorräume, Faktorräume, lineare Unabhängigkeit,
+der Spektralsatz und der projektive Raum P(R) aus „Lineare Algebra I“ bekannt sind. In „Lineare
+Algebra II“ wird der Begriff der Orthonormalbasis eingeführt.
+
+iii
+(a) S2 (b) Würfel (c) Pyramide
+y
+x
+(d) R2 (e) T2
+Abbildung 0.1: Beispiele für verschiedene Formen
+Obwohl es nicht vorausgesetzt wird, könnte es von Vorteil sein „Einführung in die Algebra und
+Zahlentheorie“ gehört zu haben.
+
+Inhaltsverzeichnis
+1 Topologische Grundbegriffe 2
+1.1 Topologische Räume . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.2 Metrische Räume . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+1.3 Stetigkeit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+1.4 Zusammenhang . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+1.5 Kompaktheit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+1.6 Wege und Knoten. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Übungsaufgaben . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2 Mannigfaltigkeiten und Simplizialkomplexe 24
+2.1 Topologische Mannigfaltigkeiten . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+2.2 Differenzierbare Mannigfaltigkeiten . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+2.3 Simplizialkomplex . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Übungsaufgaben . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+3 Fundamentalgruppe und Überlagerungen 44
+3.1 Homotopie von Wegen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+3.2 Fundamentalgruppe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+3.3 Überlagerungen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+3.4 Gruppenoperationen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+4 Euklidische und nichteuklidische Geometrie 64
+4.1 Axiome für die euklidische Ebene . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+4.2 Weitere Eigenschaften einer euklidischen Ebene . . . . . . . . . . . . . . . . . . . 74
+4.2.1 Flächeninhalt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+4.3 Hyperbolische Geometrie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77
+Übungsaufgaben . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+5 Krümmung 87
+5.1 Krümmung von Kurven . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+5.2 Tangentialebene . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+5.3 Gauß-Krümmung . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+5.4 Erste und zweite Fundamentalform . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+Lösungen der Übungsaufgaben 99
+Bildquellen 105
+Abkürzungsverzeichnis 106
+Ergänzende Definitionen und Sätze 107
+Symbolverzeichnis 108
+
+2 Inhaltsverzeichnis
+Stichwortverzeichnis 111

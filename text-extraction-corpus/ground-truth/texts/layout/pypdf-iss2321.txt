@@ -1,0 +1,188 @@
+               2019 11th International Conference on Cyber Conflict:                   Permission to make digital or hard copies of this publication for internal
+                                                                                       use within NATO and for personal or educational use when for non-profit or
+               Silent Battle
+                                                                                       non-commercial purposes is granted providing that copies bear this notice
+               T. Minárik, S. Alatalu, S. Biondi,                                      and a full citation on the first page. Any other reproduction or transmission
+               M. Signoretti, I. Tolga, G. Visky (Eds.)                                requires prior written permission by NATO CCD COE.
+               2019 © NATO CCD COE Publications, Tallinn
+               Addressing Adversarial
+               Attacks Against Security
+               Systems Based on
+               Machine Learning
+               Giovanni Apruzzese                                                      Michele Colajanni
+               Department of Engineering                                               Department of Engineering
+               “Enzo Ferrari”                                                          “Enzo Ferrari”
+               University of Modena and                                                University of Modena and
+               Reggio Emilia                                                           Reggio Emilia
+               Modena, Italy                                                           Modena, Italy
+               giovanni.apruzzese@unimore.it                                           michele.colajanni@unimore.it
+               Luca Ferretti                                                           Mirco Marchetti
+               Department of Engineering                                               Department of Engineering
+               “Enzo Ferrari”                                                          “Enzo Ferrari”
+               University of Modena and                                                University of Modena and
+               Reggio Emilia                                                           Reggio Emilia
+               Modena, Italy                                                           Modena, Italy
+               luca.ferretti@unimore.it                                                mirco.marchetti@unimore.it
+               Abstract: Machine-learning solutions are successfully adopted in multiple contexts
+               but the application of these techniques to the cyber security domain is complex and
+               still immature. Among the many open issues that affect security systems based on
+               machine learning, we concentrate on adversarial attacks that aim to affect the detection
+               and prediction capabilities of machine-learning models. We consider realistic types of
+               poisoning and evasion attacks targeting security solutions devoted to malware, spam
+               and network intrusion detection. We explore the possible damages that an attacker can
+               cause to a cyber detector and present some existing and original defensive techniques
+               in the context of intrusion detection systems. This paper contains several performance
+               evaluations that are based on extensive experiments using large traffic datasets.
+               The results highlight that modern adversarial attacks are highly effective against
+               machine-learning classifiers for cyber detection, and that existing solutions require
+                                                                                                                                                                        1
+Authorized licensed use limited to: CACI. Downloaded on November 16,2022 at 20:47:00 UTC from IEEE Xplore. Restrictions apply.
+
+          improvements in several directions. The paper paves the way for more robust machine-
+          learning-based techniques that can be integrated into cyber security platforms.
+          Keywords: adversarial attacks, machine learning, deep learning, poisoning attacks,
+          evasion attacks, intrusion detection
+          1. IntroductIon
+          Solutions based on machine- and deep-learning algorithms are becoming pervasive
+          in multiple fields [1], with documented successes for computer vision, speech
+          processing, social media analysis and healthcare [2]. However, the application of
+          these techniques to cyber security is still affected by several shortcomings that limit
+          their effectiveness in real scenarios. Recent results evidence that utmost care and due
+          diligence should be adopted when considering defensive methods based on machine
+          learning to protect current organizations [3, 4, 5]. There are several motivations for
+          these problems: attacks are relatively infrequent compared to the massive number
+          of events generated by modern enterprises; they evolve rapidly, with consequences
+          for possible ground truth for validation; and attackers are not constrained by rules
+          as in artificial intelligence gaming. In this paper, we consider the additional problem
+          presented by the inherent vulnerability of machine-learning methods to adversarial
+          attacks, through which opponents can thwart the system by inducing the generation of
+          incorrect or undesirable results [6]. This issue is aggravated by the multiple variations
+          of malicious actions that can be performed during the training- or test-time of the
+          machine-learning algorithms [7, 8].
+          Adversarial attacks against machine learning have been explored in image processing
+          [9], but lack adequate analyses in the cyber security domain. The papers that evaluate
+          the performance of cyber detectors in adversarial settings (e.g., [7, 10]) consider a
+          limited number of cyber security problems, few machine-learning classifiers, and
+          a restricted subset of adversarial attacks. The main focus is on spam and malware
+          analysis [11, 12], while we consider this issue from a network intrusion detection
+          perspective [13], where experimental evaluations and novel solutions are lacking
+          [5]. We provide a comprehensive overview of adversarial attacks against cyber
+          security applications of machine learning and propose a taxonomy of these threats
+          in three areas: network intrusion detection, malware analysis, and spam and phishing
+          detection. We present existing solutions to counter this menace, and propose an
+          original method for mitigating attacks based on data poisoning. We have executed a
+          large set of experiments to evaluate and compare the performance of cyber detectors
+2
+ Authorized licensed use limited to: CACI. Downloaded on November 16,2022 at 20:47:00 UTC from IEEE Xplore. Restrictions apply.
+
+          under normal and adversarial settings. In addition, we have measured the effectiveness
+          of some countermeasures, including the strategy proposed in this paper.
+          The remainder of this paper is structured as follows. Section 2 provides a thorough
+          description of adversarial attacks in the cyber security sphere. Section 3 explores
+          existing strategies for countering these threats and proposes our original methodology
+          against poisoning attacks. Section 4 presents the experimental results and evaluations.
+          Section 5 concludes the paper with final remarks and future work.
+          2. AdversArIAl AttAcks And cyber securIty
+          To defend against cyber threats, security operators rely on techniques borrowed
+          from the machine-learning domain [14, 15] because of their anomaly detection
+          capabilities, which may identify novel attacks and which are not recognizable through
+          signature-based approaches [16, 17]. Machine-learning algorithms can be divided
+          into supervised and unsupervised techniques, depending on the requirement of the
+          training phase, with a set of labelled data [18]. Both groups can solve cyber security
+          problems [3], but supervised methods are appreciated due to their ability to provide
+          actionable results, such as detecting an attack [4]. On the other hand, unsupervised
+          techniques are employed for ancillary tasks such as data clustering [19]. All these
+          methods present several open issues that must be considered when integrating them
+          into security systems [18]. Here, we focus on the topic of adversarial attacks.
+          Adversarial attacks against machine-learning solutions represent a major limitation to
+          the adoption of a fully autonomous cyber defence platform. These threats are based
+          on the generation of specific samples that induce the model to produce an output
+          that is favourable to the attacker, and leverage the intrinsic sensitivity of machine-
+          learning models to their internal configuration settings [14, 20, 21]. Although
+          adversarial perturbations affect all applications of machine learning, the cyber
+          security field presents several characteristics that further aggravate this menace: there
+          is a constantly evolving arms race between attackers and defenders; the system and
+          network behaviour of an organization can be subject to continuous modifications.
+          These unavoidable and unpredictable changes are denoted as the concept drift
+          [22] problem, which decreases the performance of any model based on anomaly
+          detection. Mitigations involve periodic retraining and adjustment processes that
+          can identify behavioural modifications and recent related threats. While performing
+          such operations is a challenging task in itself [18], it also facilitates the execution of
+          adversarial attacks [23].
+          Many research results (e.g., [6, 24, 8]) show that machine-learning algorithms are
+                                                                                                            3
+Authorized licensed use limited to: CACI. Downloaded on November 16,2022 at 20:47:00 UTC from IEEE Xplore. Restrictions apply.
+
+          unsuitable to face adversarial settings. The first examples of adversarial attacks date
+          back to 2004 [25], but the advent of deep learning drew the attention of the research
+          community to this issue [26]. Possible countermeasures have appeared in the computer
+          vision literature [9], with several papers proposing solutions for improving the
+          robustness of deep neural networks for image classification in adversarial environments
+          [27]. However, the performance of machine-learning algorithms depends on their
+          application contexts, hence it is of paramount importance to understand the effects
+          of adversarial threats against cyber security detectors. We consider different classes
+          of attacks by proposing a taxonomy inspired by the work of Huang et al. [6], where
+          threats are classified on the basis of two properties: the influence determines whether
+          an attack is performed at training-time or test-time; the violation denotes the type of
+          security violation that may affect availability or integrity of the system.
+               •    Influence
+                     °  Training-time: these attacks include the manipulation of the training set
+                        used by the machine-learning model through the insertion or removal
+                        of specific samples that alter the decision boundaries of the algorithm.
+                        They are also known as poisoning attacks.
+                     °  Test-time: These attacks assume that the detector has been deployed and
+                        aim to subvert its behaviour through the submission of specific samples
+                        during its operational phase.
+               •    Violation
+                     °  Integrity: often referred to as evasion attacks, these attacks aim to
+                        increase the false negative rate of the model by introducing malicious
+                        samples that are classified as benign. Hence, when successful, these
+                        stealthy threats do not cause any defensive action to be taken by the
+                        targeted organization.
+                     °  Availability: these attacks make the targeted model useless, for example
+                        by causing overwhelming spikes of false alarms. For this reason, attacks
+                        of this type usually induce some sort of response action by the defending
+                        side, such as temporary shut-down and recalibration of the model.
+          A comprehensive classification of adversarial attacks requires a definition of the
+          attacker model. According to Biggio et al. [24], we should consider the following
+          main features.
+               •    The goal is related to the security violation purpose of the adversarial attack.
+               •    The knowledge denotes the information possessed by the attacker on
+                    the machine-learning system that may include the adopted algorithm, its
+                    parameters, and its training data set. Depending on the type of information,
+4
+ Authorized licensed use limited to: CACI. Downloaded on November 16,2022 at 20:47:00 UTC from IEEE Xplore. Restrictions apply.
+
+                    we can distinguish between black box attacks (zero knowledge), grey box
+                    attacks (partial knowledge), and white box attacks (complete knowledge).
+               •    The capability determines the type of actions that an attacker can perform
+                    against the targeted environment that includes, but is not limited to, the
+                    machine-learning system. As a strict requirement, it is important to specify
+                    which kind of access the attacker has to the cyber detector: he can have full
+                    access (that is, reading its output and modifying its internals), limited access
+                    (can only read its output) or no access at all.
+               •    The strategy denotes the workflow pursued by the attacker to achieve his
+                    goal by leveraging previous knowledge and capabilities.
+          The attacker model distinguishes the adversarial attacks against cyber security systems
+          from offences against other domains of application of machine learning. For example,
+          most papers on image recognition [9, 28] assume that the attacker has complete
+          knowledge and capability. These assumptions are unrealistic in cyber security
+          applications for two reasons: cyber detectors are protected by multiple defence layers;
+          if an attacker overcomes these barriers and can modify the detector, he can achieve
+          his goals without relying on adversarial attack strategies. Thus, in the remainder of
+          this paper, we consider attacks in which the attacker has limited or no access to the
+          machine-learning system.
+          In Table 1, we classify the most important examples of adversarial attacks against
+          three cyber security areas (Network intrusion detection, Malware analysis, Spam
+          detection) representing scenarios where machine-learning methods are achieving
+          appreciable results (e.g., [14, 15, 29]). In this table, columns indicate the cyber
+          security problem while rows denote the adversarial attack class. Each cell reports the
+          machine-learning algorithms that are tested against the related class of attacks. We
+          remark that algorithms written in bold are evaluated for the first time in this paper.
+          The existing literature focuses mainly on integrity attacks, with several algorithms
+          evaluated for Malware analysis and Spam analysis. Few solutions exist and are tested
+          in the Network intrusion detection context, and this observation motivates this paper.
+          There are few documented attacks targeting the system availability, and there are no
+          specific studies at test-time.
+                                                                                                             5
+Authorized licensed use limited to: CACI. Downloaded on November 16,2022 at 20:47:00 UTC from IEEE Xplore. Restrictions apply.
