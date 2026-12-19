@@ -76,6 +76,17 @@ def measure[T](function: Callable[..., T], *args: bytes) -> tuple[T, float]:
     return result, best
 
 
+def get_calibration_seconds() -> float:
+    """
+    Return the shortest time of REPETITIONS runs of the calibration workload.
+
+    Call it right before each measured function: a benchmark of a large
+    document takes minutes, and the load of the machine changes in that time.
+    """
+    _, seconds = measure(calibration_workload)
+    return seconds
+
+
 def warm_up_tika(data: bytes) -> None:
     """
     Start the Tika server and let the JVM warm up before timing anything.
@@ -118,11 +129,10 @@ def main(
             print(f"Skip {doc.name} for {lib.name}")
             continue
         cache.benchmark_times[lib.pathname][doc.name] = {}
-        _, cache.calibration_seconds[lib.pathname][doc.name] = measure(
-            calibration_workload
-        )
+        calibrations = cache.calibration_seconds[lib.pathname][doc.name] = {}
         if lib.text_extraction_function:
             print(f"{name} now parses {doc.name}...")
+            calibrations["read"] = get_calibration_seconds()
             pages, seconds = measure(lib.text_extraction_function, data)
             text = postprocess_pages(pages, doc, name)
             write_single_result("read", name, doc.name, text, "txt")
@@ -131,6 +141,7 @@ def main(
                 doc, lib.pathname
             )
         if lib.watermarking_function:
+            calibrations["watermark"] = get_calibration_seconds()
             watermarked, seconds = measure(
                 lib.watermarking_function, watermark_data, data
             )
@@ -143,6 +154,7 @@ def main(
                 count_pages_without_watermark(watermark_data, data, watermarked)
             )
         if lib.image_extraction_function:
+            calibrations["image_extraction"] = get_calibration_seconds()
             extracted_images, seconds = measure(lib.image_extraction_function, data)
             write_single_result(
                 "image_extraction", name, doc.name, extracted_images, "image-list"

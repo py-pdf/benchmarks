@@ -110,7 +110,9 @@ def get_times(
             doc: (
                 None
                 if tmp[doc].get(benchmark_type) is None
-                else to_reference_seconds(tmp[doc][benchmark_type], calibration[doc])
+                else to_reference_seconds(
+                    tmp[doc][benchmark_type], calibration[doc][benchmark_type]
+                )
             )
             for doc in tmp
         }

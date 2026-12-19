@@ -239,13 +239,18 @@ libraries on it by less than 0.001 points.
 pypdf and PyMuPDF were measured again after a version change. The machine was
 busier than in the last run: the calibration took 150ms instead of 109ms
 before pypdf and 149ms instead of 127ms before PyMuPDF. The averages below
-include source2e.
+include source2e. pypdf was measured on source2e again with the calibration
+before each benchmark, see "2026-12-19, calibration before each benchmark"
+below.
 
 ### pypdf
 - Version: 7.3.0 -> 7.4.2
-- Speed: text extraction 3.8s -> 3.7s, image extraction 2.9s -> 3.1s,
-  watermarking 3.0s -> 4.0s on average. Only source2e changed: its
-  watermarking took 41.8s -> 56.0s and its image extraction 12.9s -> 14.9s.
+- Speed: text extraction no change (3.8s), image extraction 2.9s -> 3.0s,
+  watermarking 3.0s -> 3.2s on average. Only source2e changed: watermarking
+  41.8s -> 44.7s, image extraction 12.9s -> 13.6s. Its raw times went down
+  (watermarking 46.0s -> 45.5s, image extraction 14.2s -> 14.0s). The 7.3.0
+  times still use the single calibration taken before its text extraction
+  (127ms), see "2026-12-19, calibration before each benchmark" below.
   Without source2e, watermarking is 0.26s -> 0.27s and image extraction
   2.19s -> 2.22s, which is within the noise.
 - Text extraction quality: 96.90% -> 96.91%
@@ -253,7 +258,9 @@ include source2e.
   (97.2% -> 97.4%), the comma and the decimal point of the math font are
   extracted correctly again instead of as "𝑊" and "𝑌" ("1𝑊2" -> "1,2",
   "0𝑌2365" -> "0.2365"), and "𝑚" and "𝑜" are "<" and ">" again. In source2e,
-  "⁄permyriad" is now "/permyriad".
+  "⁄permyriad" is now "/permyriad". When watermarking source2e, 7.3.0 and
+  7.4.2 call the same functions equally often, and run alternately on the
+  same machine they take 45.7s and 45.4s at best.
 
 ### PyMuPDF
 - Version: 2.2 -> 2.3
@@ -268,3 +275,18 @@ include source2e.
   "j=1 cij\nis the accuracy.", "∂u1 (p) =" -> "∂u1\n(p) ="). The watermarked
   files are a few hundred bytes larger, and source2e is 52 KB larger. The
   image counts and the watermark check did not change.
+
+## 2026-12-19, calibration before each benchmark
+
+The calibration workload now runs right before each benchmark (text
+extraction, watermarking, image extraction), not once before all benchmarks
+of a document. The benchmarks of source2e take minutes, and a single
+calibration did not follow the load of the machine in that time: pypdf
+7.4.2 watermarked source2e in 56.0s (57.1s raw) in the first run and in
+50.4s (45.0s raw) in a second one, as the calibration took 117ms and 103ms.
+Ten runs of the calibration on the idle machine took 104ms to 123ms. With
+the new calibration (106ms before text extraction, 117ms before
+watermarking, 118ms before image extraction), source2e took 44.7s (45.5s
+raw). The cache keeps the calibration of a document for each of its
+benchmarks until its library is measured again, so the other results do not
+change.

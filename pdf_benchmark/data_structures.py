@@ -135,9 +135,11 @@ class Cache(BaseModel):
     benchmark_times: dict[str, dict[str, dict[str, float]]] = Field(
         default_factory=dict
     )
-    # The time of the calibration workload, measured right before the
-    # benchmarks of the library and the document, see calibration.py
-    calibration_seconds: dict[str, dict[str, float]] = Field(default_factory=dict)
+    # The time of the calibration workload, measured right before each
+    # benchmark, see calibration.py. Keyed like benchmark_times.
+    calibration_seconds: dict[str, dict[str, dict[str, float]]] = Field(
+        default_factory=dict
+    )
     read_quality: dict[str, dict[str, float]] = Field(default_factory=dict)
     watermarking_result_file_size: dict[str, dict[str, float]] = Field(
         default_factory=dict
@@ -174,8 +176,6 @@ class Cache(BaseModel):
 
     def has_doc(self, library: Library, document: Document) -> bool:
         """Return whether all benchmarks of `library` ran for `document`."""
-        if document.name not in self.calibration_seconds[library.pathname]:
-            return False
         if (
             library.image_extraction_function
             and document.name not in self.image_counts[library.pathname]
@@ -187,7 +187,11 @@ class Cache(BaseModel):
         ):
             return False
         times = self.benchmark_times[library.pathname].get(document.name, {})
-        return all(benchmark in times for benchmark in library.benchmarks)
+        calibrations = self.calibration_seconds[library.pathname].get(document.name, {})
+        return all(
+            benchmark in times and benchmark in calibrations
+            for benchmark in library.benchmarks
+        )
 
     def resolve_release_date(self, library: Library) -> str:
         """Return `library`'s last PyPI release date, fetching and caching it
