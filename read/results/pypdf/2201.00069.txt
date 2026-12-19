@@ -1,13 +1,13 @@
 MeerKAT, e-MERLIN, Swift and H.E.S.S., observations of three localised FRBs 1
 A MeerKAT, e-MERLIN, H.E.S.S. and Swift search for persistent
 and transient emission associated with three localised FRBs
-J. O. Chibueze,1𝑊2★ M. Caleb,3𝑊4† L. Spitler,5 H. Ashkar,6𝑊17 F. Schüssler,6 B. W. Stappers,4
-C. Venter,1 I. Heywood,7𝑊8𝑊9 A. M. S. Richards,3 D. R. A. Williams,3 M. Kramer,3𝑊5
+J. O. Chibueze,1,2★ M. Caleb,3,4† L. Spitler,5 H. Ashkar,6,17 F. Schüssler,6 B. W. Stappers,4
+C. Venter,1 I. Heywood,7,8,9 A. M. S. Richards,3 D. R. A. Williams,3 M. Kramer,3,5
 R. Beswick,3 M. C. Bezuidenhout,3 R. P. Breton,3 L. N. Driessen,3 F. Jankowski,3
 E. F. Keane,10 M. Malenta,3 M. Mickaliger,3 V. Morello3, H. Qiu,11 K. Rajwade,3
 S. Sanidas,3 M. Surnis,3 T. W. Scragg,3 C. R. H. Walker,5 and N. Wrigley,3
-H.E.S.S. Collaboration: F. Aharonian,12𝑊13𝑊14 F. Ait Benkhali,15 E.O. Angüner,16 M. Backes,18𝑊1
-V. Baghmanyan,19 V. Barbosa Martins,20 R. Batzofin,21 Y. Becherini,22𝑊23 D. Berge,20
+H.E.S.S. Collaboration: F. Aharonian,12,13,14 F. Ait Benkhali,15 E.O. Angüner,16 M. Backes,18,1
+V. Baghmanyan,19 V. Barbosa Martins,20 R. Batzofin,21 Y. Becherini,22,23 D. Berge,20
 M. Böttcher,1 C. Boisson,24 J. Bolmont,25 M. de Bony de Lavergne,26 M. Breuhaus,13
 R. Brose,12 F. Brun,6 T. Bulik,27 F. Cangemi,25 S. Caroff,25 S. Casanova,19
 J. Catalano,28 M. Cerruti,22 T. Chand,1 A. Chen,21 O.U. Chibueze,1
@@ -20,7 +20,7 @@ K. Katarzyński,33 U. Katz,28 B. Khélifi,22 W. Kluźniak,34 Nu. Komin,21
 K. Kosack,6 D. Kostunin,20 A. Lemière,22 J.-P. Lenain,25 F. Leuschner,35
 T. Lohse,36 A. Luashvili,24 I. Lypova,15 J. Mackey,12 D. Malyshev,35
 V. Marandon,13 P. Marchegiani,21 A. Marcowith,37 G. Martí-Devesa,38 R. Marx,15
-A. Mitchell,28𝑊13 R. Moderski,34 L. Mohrmann,13 E. Moulin,6 J. Muller,17
+A. Mitchell,28,13 R. Moderski,34 L. Mohrmann,13 E. Moulin,6 J. Muller,17
 K. Nakashima,28 M. de Naurois,17 A. Nayerhoda,19 J. Niemiec,19 A. Priyana Noel,32
 P. O’Brien,39 S. Ohm,20 L. Olivera-Nieto,13 E. de Ona Wilhelmi,20 M. Ostrowski,32
 S. Panny,38 R.D. Parsons,36 S. Pita,22 V. Poireau,26 D.A. Prokhorov,40
@@ -31,7 +31,7 @@ H.M. Schutte,1 U. Schwanke,36 J.N.S. Shapopi,18 A. Specovius,28
 S. Spencer,29 R. Steenkamp,18 S. Steinmassl,13 T. Takahashi,43 T. Tanaka,44
 C. Thorpe-Morgan,35 N. Tsuji,45 C. van Eldik,28 J. Veh,28
 J. Vink,40 S.J. Wagner,15 A. Wierzcholska,19 Yu Wun Wong,28 A. Yusafzai,28
-M. Zacharias,24𝑊1 D. Zargaryan,12𝑊14 A.A. Zdziarski,34 A. Zech,24 S.J. Zhu,20
+M. Zacharias,24,1 D. Zargaryan,12,14 A.A. Zdziarski,34 A. Zech,24 S.J. Zhu,20
 S. Zouari,22 N. Żywucka,1
 Accepted XXX. Received YYY; in original form ZZZ
 MNRAS 000, 1–15 (2021)
@@ -43,11 +43,11 @@ We report on a search for persistent radio emission from the one-off Fast Radio 
 MeerKATradiotelescope.ForFRB20171019Awealsoconductedsimultaneousobservations
 with the High Energy Stereoscopic System (H.E.S.S.) in very high energy gamma rays and
 searchedforsignalsintheultraviolet,optical,andX-raybands.ForthisFRB,weobtainaUV
-fluxupperlimitof 1𝑌39×10−16 erg cm−2 s−1Å−1,X-raylimitof∼ 6𝑌6×10−14 erg cm−2 s−1 and
-alimitonthevery-high-energygamma-rayfluxΦ(𝐸 𝑜 120 GeV) 𝑚 1𝑌7 × 10−12 erg cm−2 s−1.
+fluxupperlimitof 1.39×10−16 erg cm−2 s−1Å−1,X-raylimitof∼ 6.6×10−14 erg cm−2 s−1 and
+alimitonthevery-high-energygamma-rayfluxΦ(𝐸 > 120 GeV) < 1.7 × 10−12 erg cm−2 s−1.
 Weobtainaradioupperlimitof∼15𝜇Jybeam−1 forpersistentemissionatthelocationsofboth
 FRBs 20190711A and 20171019A, but detect diffuse radio emission with a peak brightness
-of ∼53𝜇Jybeam−1 associated with FRB 20190714A at 𝑧 = 0𝑌2365. This represents the first
+of ∼53𝜇Jybeam−1 associated with FRB 20190714A at 𝑧 = 0.2365. This represents the first
 detectionoftheradiocontinuumemissionpotentiallyassociatedwiththehost(galaxy)ofFRB
 20190714A, and is only the third known FRB to have such an association. Given the possible
 association of a faint persistent source, FRB 20190714A may potentially be a repeating FRB
@@ -106,7 +106,7 @@ timebyseveralinstruments(Tavanietal.2021;Ridnaiaetal.2021;
 Mereghetti et al. 2020; Insight-HXMT 2020).
 Of the 19 FRBs that have been associated with host galaxies2,
  only the sub-arcsecond localisation of the repeating FRB
-20121102A to a host galaxy at a redshift of 𝑧 = 0𝑌19273 ± 0𝑌0008
+20121102A to a host galaxy at a redshift of 𝑧 = 0.19273 ± 0.0008
 (Tendulkar et al. 2017; Bassa et al. 2017) showed that it is physically
  associated with a compact (≤ 0.7 pc), persistent radio source
 of luminosity 𝜈𝐿𝜈 ∼ 1039 erg s−1 at a few GHz (Marcote et al.
@@ -114,19 +114,19 @@ of luminosity 𝜈𝐿𝜈 ∼ 1039 erg s−1 at a few GHz (Marcote et al.
 etal.2020;Chatterjeeetal.2017)andisseentoexhibit∼ 10% variability
  on day timescales. In contrast, a similar sub-milliarcsecond
 localisation of another repeating FRB20180916B to a nearby massive
- spiral galaxy at 𝑧 = 0𝑌0337 ± 0𝑌0002 (Marcote et al. 2020)
+ spiral galaxy at 𝑧 = 0.0337 ± 0.0002 (Marcote et al. 2020)
 showednoassociatedpersistentradioemission.Thisplacesastrong
-upperlimitonthepersistentsourceluminosityof𝜈𝐿𝜈 ≲ 7𝑌6 × 1035
+upperlimitonthepersistentsourceluminosityof𝜈𝐿𝜈 ≲ 7.6 × 1035
 erg s−1 at 1.6GHz, which is three orders of magnitude lower than
 that of FRB 20121102A. Recently, the CHIME/FRB collaboration
 announced heightened activity in the repeating FRB 20201124A
 (Chime/FRB Collaboration 2021), which was localised to a host
-galaxy at a redshift of 𝑧 = 0𝑌0979 ± 0𝑌0001 (Fong et al. 2021).
+galaxy at a redshift of 𝑧 = 0.0979 ± 0.0001 (Fong et al. 2021).
 Persistent radio emission was detected by the upgraded Giant Metrewave
  Radio Telescope (uGMRT) (Wharton et al. 2021) and the
 Karl G. Jansky Very Large Array (JVLA) (Ricci et al. 2021) on
 angular scales of a few arcseconds, but resolved out to scales of
-∼ 0𝑌1 arcsecondswiththeEuropeanVLBINetwork(Marcoteetal.
+∼ 0.1 arcsecondswiththeEuropeanVLBINetwork(Marcoteetal.
 2021).
 Localisations of four one-off FRBs through imaging of
 2 https://frbhosts.org/
@@ -255,26 +255,26 @@ frequency of 1.51GHz) observations of the target with the enhanced
  array in the United Kingdom (project code: CY10003)
 on 13 January, 2021 (see Section 3.1.2). Six antennas were used
 including the 75-m Lovell telescope and the target pointing centre
- was R.A. = 12ℎ15𝑚55𝑠.12, Dec. = −13◦01′15𝑌′′7. 1407+2827
+ was R.A. = 12ℎ15𝑚55𝑠.12, Dec. = −13◦01′15.′′7. 1407+2827
 was used as the bandpass calibrator, 1331+3030 as the flux calibrator
  and 1216−1033 as the phase calibrator. The angular separation
  between the target and the phase calibrator is 2.47◦. The
 data reduction was done following standard e-MERLIN calibration
  procedures6 with additional flagging of bad visibilities followed
  by imaging. We found two confusing sources in the field,
-at R.A. = 12ℎ15𝑚44𝑠.669, Dec. = −12◦57′59𝑌′′56 and R.A. =
-12ℎ15𝑚37𝑠.216, Dec. = −13◦09′33𝑌′′44 at 4.1′ and 9.4′ from the
+at R.A. = 12ℎ15𝑚44𝑠.669, Dec. = −12◦57′59.′′56 and R.A. =
+12ℎ15𝑚37𝑠.216, Dec. = −13◦09′33.′′44 at 4.1′ and 9.4′ from the
 pointing centre, respectively. They had apparent flux densities of 4
 and 1.3mJy without primary beam correction. We used these for
 self-calibration of the field and then subtracted them before final
-imaging. The final image synthesized beam is 0𝑌′′65 × 0𝑌′′15, positionangle
+imaging. The final image synthesized beam is 0.′′65 × 0.′′15, positionangle
  15◦ elongatedintheDeclinationdirectionduetothelow
 target elevation from the UK.
 2.3 The Swift satellite: UVOT and XRT observations
 NeilGehrelsSwiftObservatory(Swift)isamulti-wavelengthNASA
 space mission operating in soft-X-rays and optical/UV. Here we
 use data from the X-ray Telescope (XRT) (Burrows et al. 2005)
-which operates in the soft X-ray domain of 0𝑌3 − 10 keV as well as
+which operates in the soft X-ray domain of 0.3 − 10 keV as well as
 data taken by the UV/Optical Telescope (UVOT) (Roming et al.
 2005) operating in the UV to optical domain (170 − 600 nm).
 During the FRB 20171019A multi-wavelength (MWL) observing
@@ -320,7 +320,7 @@ the same acceptance and under the same observation conditions.
 3 RESULTS
 3.1 MeerKAT
 ThetheoreticalthermalnoiseoftheMeerKATcanbecalculatedas
-𝑆rms = 1 𝜂𝑐 SEFD√︃ 𝑛pol ×𝑁(𝑁− 1)×Δ𝜈×𝑡int 𝑌 (1)
+𝑆rms = 1 𝜂𝑐 SEFD√︃ 𝑛pol ×𝑁(𝑁− 1)×Δ𝜈×𝑡int . (1)
 The system equivalent flux density (SEFD) of MeerKAT at the
 1.28GHzis443Jyand𝜂𝑐 isthecorrelatorefficiency.Weused𝑛pol
 = 2 polarisation products (XX and YY), N = 64 telescopes, Δ𝜈 =
@@ -341,7 +341,7 @@ obtained with MeerKAT and NVSS are in good agreement with
 each other within errors of ∼ 5%. We compared the astrometry of
 the discrete radio sources obtained with MeerKAT and NVSS in
 Figure 1. The position uncertainty of the MeerKAT ranges from
-0𝑌′′2 (close to the centre of the primary beam) to a few arcseconds
+0.′′2 (close to the centre of the primary beam) to a few arcseconds
 towards the edge of the primary beam. The scatter observed in
 Figure1ismostlyduetotheprobabilityofthecentroidsofemission
 in the ∼45′′ NVSS resolution being different from the centroids at
@@ -364,12 +364,12 @@ isoffsetby∼2′′.1fromthepeakofthe𝑖-bandmagnitudeoftheopticalgalaxyidenti
 
 ResponseSystem(PanSTARRS,locatedatHaleakalaObservatory)
 image (shown as contours in Figures 2 and 3). The MeerKAT radio
- source is offset by 1𝑌′′68 from the localisation region of FRB
+ source is offset by 1.′′68 from the localisation region of FRB
 20190714 (cyan circle in Figures 2 and 3).
 3.1.2 e-MERLIN detection of compact emission towards
 FRB20190714
 Compact persistent emission was detected in the 1.51GHz eMERLIN
- image at R.A. = 12ℎ15𝑚55𝑠.116, Dec. =−13◦01′14𝑌′′48
+ image at R.A. = 12ℎ15𝑚55𝑠.116, Dec. =−13◦01′14.′′48
 at 86𝜇Jybeam−1 by e-MERLIN. The stochastic position uncertainty
  is (0.04, 0.15) arcsec and the uncertainty (due to the separation
  between phase-calibrator and target, and antenna position
@@ -383,10 +383,10 @@ e-MERLIN flux scale nominal uncertainty is ∼5%, in these data it
 is possibly higher due to the low declination of the phase-reference
 source and to the strong RFI which were removed from the data
 but may have affected the linearity of the receiver response. The
-peak of the e-MERLIN radio emission is offset by ∼ 1𝑌′′4 from the
+peak of the e-MERLIN radio emission is offset by ∼ 1.′′4 from the
 peak of the PanSTARRS 𝑖-band emission in Figures 2 and 3. The
 e-MERLIN radio source (shown by the cyan cross in Figures 2 and
-3) is offset by 0𝑌′′53 from the localised position of FRB 20190714.
+3) is offset by 0.′′53 from the localised position of FRB 20190714.
 We estimate the probability of a chance alignment of a background
  persistent radio source and the host galaxy, following the
 procedure of Eftekhari et al. (2018). Instead of using the FRB localisation
@@ -423,7 +423,7 @@ etal.2010),thesesourcesarecross-matchedwithknowncatalogue
 sources. We find that out of the 30 sources detected by UVOT, 28
 arespatiallycoincidentwithstarscataloguedintheSDSScatalogue
 (DR12;Alametal.2015),andonesourceiscoincidentwithagalaxy
-(AGN broadline SDSS ID: 1237652599570890948 at 𝑧 ∼ 0𝑌156).
+(AGN broadline SDSS ID: 1237652599570890948 at 𝑧 ∼ 0.156).
 ThisgalaxyisalsodetectedbytheMeerKATradioobservations.We
 use the NASA/IPAC Extragalactic Database (NED)8 to search for
 knowngalaxiesintheFRB20171019Auncertaintyregions.Wefind
@@ -432,19 +432,19 @@ conclusions on the host galaxy from our observations. Using a 50′′
 circularONregioncentredonthepositionofFRB20171019Aand
 a50′′ OFFregionthatdoesnotcontainanyofthedetectedsources,
 we run the uvotsource tool with a 5𝜎 background threshold and
-obtain a flux upper limit of 1𝑌4 × 10−16 erg cm−2 s−1Å−1 without
+obtain a flux upper limit of 1.4 × 10−16 erg cm−2 s−1Å−1 without
 applying a Calactic extinction correction.
 The XRT summed image is shown in Figure 5. At the edge
 of the field-of-view, we detect a source spatially coincident with
 the Wolf 1561 star. As we consider this source unrelated to the
 FRB, we use the online Swift-XRT data products generator (Evans
 et al. 2007) (Evans et al. 2009) to derive upper limits in the 0.310
- keV range on the count rate of 0𝑌001885 counts𝑌s−1. Using
-WebPIMMS9 (v4.11a)andassumingaweightedaverage𝑁H = 5𝑌12×
+ keV range on the count rate of 0.001885 counts.s−1. Using
+WebPIMMS9 (v4.11a)andassumingaweightedaverage𝑁H = 5.12×
 1020 cm−2 from the direction of the source estimated from the
 NASA’s HEASARC 10 online tools (HI4PI Collaboration et al.
 2016) and a power law model with a photon index = 2, this upper
-limittranslatestoanenergyfluxof 6𝑌6 × 10−14 erg cm−2 s−1 (8𝑌3 ×
+limittranslatestoanenergyfluxof 6.6 × 10−14 erg cm−2 s−1 (8.3 ×
 10−14 erg cm−2 s−1 unabsorbed).
 3.3 H.E.S.S.
 No significant gamma-ray excess above the expected background
@@ -474,8 +474,8 @@ MNRAS 000, 1–15 (2021)
 Figure 1. Astrometric comparison between MeerKAT and NVSS discrete compact sources.The open circles represent the difference in position between the
 MeerKAT and NVSS sources.
 gamma-rayfluxabovethatthresholdandassuminganenergydependencefollowing
- 𝐸−2 isΦ(𝐸 𝑜 120 GeV) 𝑚 2𝑌10 × 10−12 cm−2 s−1
-or Φ(𝐸 𝑜 120 GeV) 𝑚 1𝑌7 × 10−12 erg cm−2 s−1. A variation of
+ 𝐸−2 isΦ(𝐸 > 120 GeV) < 2.10 × 10−12 cm−2 s−1
+or Φ(𝐸 > 120 GeV) < 1.7 × 10−12 erg cm−2 s−1. A variation of
 ±0.5oftheassumedspectralindexleadstoavariationintheupper
 limitoflessthan±19%.Amapofenergyfluxupperlimitscovering
 the full region accessible within the H.E.S.S. field of view above
@@ -492,11 +492,11 @@ intensitieswithinthemeasuredrmsoftheimages(seeTables1and
 out 2D Gaussian fit using similar ellipses enclosing the detected
 persistent emission. The average flux density is ∼ 3 times less than
 thatofthepersistentsourceassociatedwithFRBs20121102A,one
-of the most prolific repeaters, located at 𝑧= 0𝑌19273(8). Persistent
+of the most prolific repeaters, located at 𝑧= 0.19273(8). Persistent
 radioemissionfromFRB20201124AwasdetectedbytheuGMRT
 (Wharton et al. 2021) and the JVLA (Ricci et al. 2021) on angular
 scales of a few arcseconds. However, it is resolved out at scales of
-∼ 0𝑌1 arcsecondswiththeEuropeanVLBINetwork(Marcoteetal.
+∼ 0.1 arcsecondswiththeEuropeanVLBINetwork(Marcoteetal.
 2021) suggesting that it is not a compact source directly associated
 with the FRB. In contrast, the other localised, prolific repeating
 FRB 20180916A has no persistent radio counterpart.
@@ -504,10 +504,10 @@ In the image in Figure 3 one can see that the persistent radio
 source lies at the edge of the optical extent of the host galaxy
 as seen in PanSTARRS observations (Heintz et al. 2020). Our
 derived 1283MHz peak position with MeerKAT places it just
-1𝑌′′68 away from the position of FRB 20190714A (𝛼𝐽2000𝑊𝛿𝐽2000
-= 12ℎ15𝑚55𝑠.12, -13◦01′15𝑌′′70; Heintz et al. 2020). The positionaluncertaintyontheFRBpositionis0𝑌′′283.Similarly,thepeak
+1.′′68 away from the position of FRB 20190714A (𝛼𝐽2000,𝛿𝐽2000
+= 12ℎ15𝑚55𝑠.12, -13◦01′15.′′70; Heintz et al. 2020). The positionaluncertaintyontheFRBpositionis0.′′283.Similarly,thepeak
 
-1.51GHze-MERLINpositionofthepersistentradiosourceisseparatedfromthepositionofFRB20190714Aby0𝑌′′53.Thepersistent
+1.51GHze-MERLINpositionofthepersistentradiosourceisseparatedfromthepositionofFRB20190714Aby0.′′53.Thepersistent
 
 source nearFRB 20190714Ahas aflux broadly consistentwith the
 MeerKAT flux and is unresolved on the e-MERLIN baselines. The
@@ -532,16 +532,16 @@ et al. (2019).
 Table 1. Details of the FRB fields observed with MeerKAT.
 Field name Observation date Synthesized beam rms (𝜇Jybeam−1) Detected?
 FRB 20171019A 28 September 2019 – No (calibration failure)
-FRB 20171019A 18 October 2019 6𝑌′′8 × 5𝑌′′0 5.2 𝑚 15𝜇Jy beam−1
-FRB 20190711A 23 August 2019 11𝑌′′7 × 4𝑌′′9 4.9 𝑚 15𝜇Jy beam−1
-FRB 20190711A 09 September 2019 12𝑌′′5 × 4𝑌′′9 4.6 𝑚 15𝜇Jy beam−1
-FRB 20190714A 14 September 2019 7𝑌′′1 × 6𝑌′′2 4.2 54.4 𝜇Jy beam−1
-FRB 20190714A 28 September 2019 6𝑌′′5 × 5𝑌′′1 5.8 52.0 𝜇Jy beam−1
+FRB 20171019A 18 October 2019 6.′′8 × 5.′′0 5.2 < 15𝜇Jy beam−1
+FRB 20190711A 23 August 2019 11.′′7 × 4.′′9 4.9 < 15𝜇Jy beam−1
+FRB 20190711A 09 September 2019 12.′′5 × 4.′′9 4.6 < 15𝜇Jy beam−1
+FRB 20190714A 14 September 2019 7.′′1 × 6.′′2 4.2 54.4 𝜇Jy beam−1
+FRB 20190714A 28 September 2019 6.′′5 × 5.′′1 5.8 52.0 𝜇Jy beam−1
 Table 2. Details of the radio continuum source associated with FRB 20190714A.
 Field name Observation date Telescope 𝜈centre (GHz) 𝛼J2000 𝛿J2000 Maj. × min. axis Pos. angle Int. flux density
-FRB 20190714A 28 September 2019 MeerKAT 1.283 12ℎ15𝑚55𝑠.154 -13◦01′17𝑌′′30 9𝑌′′6 × 7𝑌′′4 88.7◦ 87.4 𝜇Jy
-FRB 20190714A 18 October 2019 MeerKAT 1.283 12ℎ15𝑚55𝑠.193 −13◦01′17𝑌′′18 8𝑌′′2 × 6𝑌′′4 12.2◦ 80.7 𝜇Jy
-FRB 20190714A 13 January 2021 e-MERLIN 1.510 12ℎ15𝑚55𝑠.116 −13◦01′14𝑌′′51 0𝑌′′15 × 0𝑌′′65 17.6◦ 107.5 𝜇Jy
+FRB 20190714A 28 September 2019 MeerKAT 1.283 12ℎ15𝑚55𝑠.154 -13◦01′17.′′30 9.′′6 × 7.′′4 88.7◦ 87.4 𝜇Jy
+FRB 20190714A 18 October 2019 MeerKAT 1.283 12ℎ15𝑚55𝑠.193 −13◦01′17.′′18 8.′′2 × 6.′′4 12.2◦ 80.7 𝜇Jy
+FRB 20190714A 13 January 2021 e-MERLIN 1.510 12ℎ15𝑚55𝑠.116 −13◦01′14.′′51 0.′′15 × 0.′′65 17.6◦ 107.5 𝜇Jy
 largeoffsetfromthecentreofthegalaxymakesthepersistentsource
 unlikelytobeanAGN.SofarthisFRBhasnotbeenseentorepeat.
 Higher resolution imaging will be required to be certain of a direct
@@ -555,13 +555,13 @@ MNRAS 000, 1–15 (2021)
  Chibueze et al.
 Figure 5. XRT summed image of FRB 20171019A region taken during the MWL observation campaign in September - October 2019. The position of the
 Wolf 1561 star is shown in cyan and is labelled. The green box indicates FRB20171019A 90% localisation region as reported in Kumar et al. (2019).
-FRB 20190714A (780 Mpc), an unresolved source with an angularsizeof0𝑌′′6correspondstoaphysical
+FRB 20190714A (780 Mpc), an unresolved source with an angularsizeof0.′′6correspondstoaphysical
  extentof ≲2.3kpc.The
 uGMRT reported the detection of an unresolved radio emission at
 650MHzwithafluxdensityof 700±100 𝜇Jy(Whartonetal.2021),
 while the JVLA detected persistent emission with a flux density of
 340 ± 30 𝜇Jy at 3GHz (Ricci et al. 2021). Assuming the estimated
-spectralindexbetweenthesefrequencies(∼−0𝑌5,Riccietal.2021),
+spectralindexbetweenthesefrequencies(∼−0.5,Riccietal.2021),
 the 1.3GHz flux density would be ∼ 500 𝜇Jy (similar to the 3-𝜎
 upper limit on observations from 1 − 2 GHz; Law et al. 2021). The
 flux density we measured for FRB 20190714A is a factor of ∼10
@@ -633,7 +633,7 @@ of three FRBs (FRB 20190714A, 20190711A and 20171019A),
 and also a multi-wavelength campaign on one of these (FRB
 20171019A).
 Wedetectedpersistentcompactradioemissionassociatedwith
-FRB 20190714A (at 𝑧 = 0𝑌2365) using the MeerKAT and eMERLIN
+FRB 20190714A (at 𝑧 = 0.2365) using the MeerKAT and eMERLIN
  radio telescope. This represents the first detection of the
 radiocontinuumemissionassociatedwiththehost(galaxy)ofFRB
 20190714A and is only the third known FRB to have such an association.

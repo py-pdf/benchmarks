@@ -348,7 +348,9 @@ Time series of intensity images from HMI, with the same properties of the Dopple
  and Postel projected. The horizontal flows are deduced by tracking the proper motions of granules between
 consecutive intensity images, which we denote as I1, I2.
 The LCT method selects a patch in two images each
-(I1 = I1e(x−xij)2/2 sigma2, I2 = I2e(x−xij)2/2 sigma2) that observe the same granule at the grid point xij = (xi, yj).
+(I1 = I1e(x−xij)2/2 sigma2
+, I2 = I2e(x−xij)2/2 sigma2
+) that observe the same granule at the grid point xij = (xi, yj).
 A Gaussian of width sigma allows to isolate a small region surrounding the grid point of interest as the distance
 moved by granules are usually in sub-pixel regime. The convention for the direction of x is the same as described in
 section 1.1. The two patches I1, I2 are then cross correlated for different values of position shifts ∆x,
@@ -390,7 +392,8 @@ and curl is given by,
 h
 ∇× u(q, z)
 i
-z = q2T.
+z
+= q2T.
 (17)
 We follow similar steps to those taken in Langfellner et al. (2015) for comparison of flow maps with LCT. The
 essential step for comparison at different length scales is to bandpass filter the Fourier-space flow around the qR⊙of
@@ -649,7 +652,8 @@ j
 n
 q2 fjP σ
 jq (ˆk · ˆk
-′ H′
+′
+H′
 kH∗
 k′ + V ′
 kV ∗
@@ -662,7 +666,8 @@ jq + k · (q×ez) fjT σ
 jq
 
 (ˆk · ˆk
-′ HkH∗
+′
+HkH∗
 k′ + VkV ∗
 k′)
 o #
@@ -674,14 +679,16 @@ Z
 dz ρ
 h
 q2 fj (ˆk · ˆk
-′ H′
+′
+H′
 kH∗
 k′ + V ′
 kV ∗
 k′)
 −k · q f ′
 j (ˆk · ˆk
-′ HkH∗
+′
+HkH∗
 k′ + VkV ∗
 k′)
 i
@@ -689,7 +696,8 @@ i
 Dqj,k = k · (q×ez)
 Z
 dz ρ fj (ˆk · ˆk
-′ HkH∗
+′
+HkH∗
 k′ + VkV ∗
 k′).
 (A6)

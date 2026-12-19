@@ -731,7 +731,8 @@ Table 2.1.: Pooling types for a set A of activations a ∈R.
 picked with probability pi =
 ai
 P
-aj ∈A aj . This assumes the activations ai are non-negative.
+aj ∈A aj
+. This assumes the activations ai are non-negative.
 Pooling is applied for three reasons: To get local translational invariance, to get invariance
 against minor local changes and, most important, for data reduction to
 1
@@ -1059,7 +1060,8 @@ i=1 cii
 PK
 i=1
 PK
-j=1 cij is the accuracy.
+j=1 cij
+is the accuracy.
 The sums r(i) = PK
 j=1 cij of each class i are worth being investigated as they show if the
 classes are skewed. If the number of samples of one class dominates the data set, then the
@@ -1376,7 +1378,8 @@ X
 i=1
 N
 max
-j=1,j̸=i ρk(Wi, Wj)
+j=1,j̸=i
+ρk(Wi, Wj)
 where N is the number of filters in the layer W and Wi denotes the ith filter.
 2.5.9. Weight update tracking
 Andrej Karpathy proposed in the 5th lecture of CS231n to track weight updates to check if

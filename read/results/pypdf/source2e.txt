@@ -41231,15 +41231,15 @@ Similar declarations should probably be made for other encodings like OT4 if the
 use.
 1093 %\UndeclareTextCommand{\textsterling}{OT4}
 1094 %\UndeclareTextCommand{\textdollar} {OT4}
-From the T1 encoding there are two candidates for removal: ‰ and ⁄permyriad since these are
+From the T1 encoding there are two candidates for removal: ‰ and /permyriad since these are
 both constructed from % followed by a tiny ‘/perthousandzero’ rather than being a single glyph. The problem
  with this approach is that in PostScript fonts this small zero is usually not available
 resulting in % rather than ‰ while the real glyph (at least for \textperthousand) is
 available in the PostScript version of TS1. So for the moment we compromise by removing
 the T1 declaration for \textperthousand but keeping the one for \textpertenthousand.
 This will have the effect that with Computer Modern fonts everything will come out (although
- ‰ and ⁄permyriad are not taken from the same physical font) and with PostScript fonts
-‰ will come out correctly while ⁄permyriad will most likely look like % — which is probably an
+ ‰ and /permyriad are not taken from the same physical font) and with PostScript fonts
+‰ will come out correctly while /permyriad will most likely look like % — which is probably an
 improvement over just getting a single ‘ ’ to indicate a completely missing glyph, which
 would happen if we also ‘undeclared’ \textpertenthousand.
 1095 \UndeclareTextCommand{\textperthousand}{T1}

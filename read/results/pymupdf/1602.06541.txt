@@ -189,7 +189,8 @@ as done in many publications [SWRC06], [CP08],
 Pk
 i=1 nii
 Pk
-i=1 ti . Taking the pixel-wise classification
+i=1 ti
+. Taking the pixel-wise classification
 accuracy has two major drawbacks:
 P1 Tasks like segmenting images for autonomous cars
 have large regions which have one class. This
@@ -212,14 +213,16 @@ problem P1 are used in [LSD14]:
 k · Pk
 i=1
 nii
-ti ∈[0, 1]
+ti
+∈[0, 1]
 • mean intersection over union:
 1
 k · Pk
 i=1
 nii
 ti−nii+Pk
-j=1 nji ∈[0, 1]
+j=1 nji
+∈[0, 1]
 • frequency
 weighted
 intersection
@@ -231,7 +234,8 @@ i=1 ti)
 i=1 ti ·
 nii
 ti−nii+Pk
-j=1 nji ∈[0, 1]
+j=1 nji
+∈[0, 1]
 Another problem might be pixels which cannot be
 assigned to one of the known classes. For this reason,
 [SWRC06] makes use of a void class. This class gets

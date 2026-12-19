@@ -954,8 +954,10 @@ C = (C ∩A1)
 ist Zerlegung in nichtleere, disjunkte, abgeschlossene Teilmengen ⇒Widerspruch
 b) Sei X =
 n
-(x, y) ∈R2  x2 + y2 = 1 ∨y = 1 + 2 · e−1
-10 x o
+(x, y) ∈R2
+ x2 + y2 = 1 ∨y = 1 + 2 · e−1
+10 x
+o
 .
 Abbildung 1.8a veranschaulicht diesen Raum.
 Sei U1 ∪U2 = X, U1̸ = U2 = ∅, Ui offen. X = C ∪S. Dann ist C ⊆U1 oder C ⊆U2,
@@ -1272,7 +1274,8 @@ a) Sei y ∈Rn \ V (F). Weil F stetig ist, gibt es δ > 0, sodass F(Bδ(y)) ⊆B
 2∥F(y)∥. Folgt Bδ(y) ∩V (F) = ∅⇒Rn \ V (F) ist offen.
 b) Sei x ∈X mit grad(F)(x)̸ = 0, also o. B. d. A.
 ∂F
-∂X1 (x)̸ = 0, x = (x1, . . . , xn),
+∂X1
+(x)̸ = 0, x = (x1, . . . , xn),
 x′ := (x2, . . . , xn) ∈Rn−1. Der Satz von der impliziten Funktion liefert nun: Es
 gibt Umgebungen U von x′ und differenzierbare Funktionen g : U →R, sodass
 G : U →Rn, u 7→(g(u), u) eine stetige Abbildung auf eine offene Umgebung V von x
@@ -1578,7 +1581,8 @@ Fj(u, v, t) := (x(u, v), y(u, v), z(u, v) + t)
 Offensichtlich: f
 Fj|Uj×{ 0 } = Fj
 Jf
-Fj =
+Fj
+=
 
 
 ∂x
@@ -1598,7 +1602,8 @@ Fj =
 1
 
 ⇒det Jf
-Fj(v0, 0)̸ = 0
+Fj
+(v0, 0)̸ = 0
 Analysis II
 ======⇒Es gibt Umgebungen W von Fj von f
 Fj(v0, 0) = Fj(v0) = s, sodass f
@@ -1612,7 +1617,8 @@ hat.
 Weiter gilt:
 f
 Fj
-−1|W∩S = F −1
+−1
+|W∩S = F −1
 j
 |W∩S
 ⇒F −1
@@ -3376,7 +3382,8 @@ Beweis: Sei △ein Dreieck mit IWS(△) = π + ε
 γ
 P
 (a) Summe der Winkel α, β und γ
-α1α2
+α1
+α2
 β
 γ
 M
@@ -3948,7 +3955,8 @@ d
 Gehe zu Fall 2.
 Fall 2: a̸ = 0
 Nun wird in M durch M · A 1
-a an der Stelle von a eine 1 erzeugt:
+a
+an der Stelle von a eine 1 erzeugt:
 a
 b
 c
@@ -4717,7 +4725,8 @@ det(IS) =
 
 2
 Beweis: Sei ∂F
-∂u1 (p) =
+∂u1
+(p) =
 
 
 x1
@@ -4726,7 +4735,8 @@ x3
 
 ,
 ∂F
-∂u2 (p) =
+∂u2
+(p) =
 
 
 y1
@@ -4735,8 +4745,10 @@ y3
 
 
 Dann ist ∂F
-∂u1 (p) × ∂F
-∂u2 (p) =
+∂u1
+(p) × ∂F
+∂u2
+(p) =
 
 
 z1
@@ -4897,14 +4909,17 @@ d) Zu zeigen: ∀x, y ∈IsS : ⟨x, dsn(y)⟩= ⟨dsn(x), y⟩
 Aufgrund der Bilinearität des Skalarproduktes genügt es diese Eigenschaft für die
 Basisvektoren zu zeigen.
 Sei xi = DpF(ei) = ∂F
-∂ui (p)
+∂ui
+(p)
 i = 1, 2
 Beh.: ⟨xi, dsn(xj)⟩= ⟨
 ∂2F
-∂ui∂uj (p), dsn(xi)⟩
+∂ui∂uj
+(p), dsn(xi)⟩
 ⇒⟨
 ∂2F
-∂ui∂uj (p), dsn(xi)⟩= ⟨xj, dsn(xi)⟩
+∂ui∂uj
+(p), dsn(xi)⟩= ⟨xj, dsn(xi)⟩
 Bew.:
 0 =
 ⟨∂F
@@ -4925,9 +4940,11 @@ dt
 {z
 }
 ∂2F
-∂uj∂ui (p)
+∂uj∂ui
+(p)
 
-t=0, n(s)⟩+ ⟨xi, dsn DpF(ej)
+t=0
+, n(s)⟩+ ⟨xi, dsn DpF(ej)
 |
 {z
 }
@@ -4955,7 +4972,8 @@ dt(⟨n(γ(t)), γ′(t))
  d
 dtn(γ(t))
 
-t=0, γ′(0)
+t=0
+, γ′(0)
 
 + ⟨n(s), γ′′(0)⟩
 
@@ -5103,14 +5121,16 @@ ist kompakt.
 
 
 Lösungen der Übungsaufgaben
-SLn(R) ⊆GLn(R) lässt sich mit einer Teilmenge des Rn2 identifizieren. Nach Satz 1.1
+SLn(R) ⊆GLn(R) lässt sich mit einer Teilmenge des Rn2
+identifizieren. Nach Satz 1.1
 sind diese genau dann kompakt, wenn sie beschränkt und abgeschlossen sind. Definiere
 nun für für n ∈N≥2, m ∈N:
 Am = diagn(m, 1
 m, . . . , 1)
 Dann gilt: det Am = 1, d. h. Am ∈SLn(R), und Am ist unbeschränkt, da ∥Am∥∞=
 m −−−−→
-m→∞∞.
+m→∞
+∞.
 ■
 (c) Beh.: P(R) ist kompakt.
 Bew.: P(R) ∼= Sn/x∼−x. Per Definition der Quotiententopologie ist die Klassenabbildung
