@@ -233,3 +233,38 @@ libraries on it by less than 0.001 points.
 - Speed: text extraction 5.6s -> 4.8s (raw 6.4s -> 5.9s at the same
   calibration time)
 - Text extraction quality: no change; the extracted text is the same
+
+## 2026-12-19
+
+pypdf and PyMuPDF were measured again after a version change. The machine was
+busier than in the last run: the calibration took 150ms instead of 109ms
+before pypdf and 149ms instead of 127ms before PyMuPDF. The averages below
+include source2e.
+
+### pypdf
+- Version: 7.3.0 -> 7.4.2
+- Speed: text extraction 3.8s -> 3.7s, image extraction 2.9s -> 3.1s,
+  watermarking 3.0s -> 4.0s on average. Only source2e changed: its
+  watermarking took 41.8s -> 56.0s and its image extraction 12.9s -> 14.9s.
+  Without source2e, watermarking is 0.26s -> 0.27s and image extraction
+  2.19s -> 2.22s, which is within the noise.
+- Text extraction quality: 96.90% -> 96.91%
+- Notes: only the text of 2201.00069 and source2e changed. In 2201.00069
+  (97.2% -> 97.4%), the comma and the decimal point of the math font are
+  extracted correctly again instead of as "𝑊" and "𝑌" ("1𝑊2" -> "1,2",
+  "0𝑌2365" -> "0.2365"), and "𝑚" and "𝑜" are "<" and ">" again. In source2e,
+  "⁄permyriad" is now "/permyriad".
+
+### PyMuPDF
+- Version: 2.2 -> 2.3
+- Speed: text extraction no change (0.31s), image extraction 0.51s -> 0.49s,
+  watermarking 0.55s -> 0.38s on average. Watermarking source2e took
+  6.6s -> 4.3s, the other documents 0.12s -> 0.10s. PyMuPDF now ranks
+  first in watermarking speed, ahead of pdfrw.
+- Text extraction quality: no change (96.52%); 6 documents change by less
+  than 0.02 points
+- Notes: text after a subscript, a superscript or an accent now starts a new
+  line instead of following a space ("j=1 cij is the accuracy." ->
+  "j=1 cij\nis the accuracy.", "∂u1 (p) =" -> "∂u1\n(p) ="). The watermarked
+  files are a few hundred bytes larger, and source2e is 52 KB larger. The
+  image counts and the watermark check did not change.
