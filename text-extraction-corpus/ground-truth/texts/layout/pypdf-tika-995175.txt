@@ -1,0 +1,284 @@
+                                             Wm, Department
+                                                          Veterans Affairs
+Journal of Rehabilitation Research and
+Development Vol. 35 No. 3, July 1998
+Pages 327-334
+Mathematical modeling of normal pharyngeal bolus transport:
+ A preliminary study
+ Michael W. Chang, MD, PhD; Brigette Rosendall, MS; Bruce A. Finlayson, PhD
+ Departments of Rehabilitation Medicine and of Chemical Engineering, University of Washington,
+ Seattle, WA 98195
+ Abstract—Dysphagia (difficulty in swallowing) is a common            pharyngeal bolus transport, which, to our knowledge, has not
+ clinical symptom associated with many diseases, such as              been attempted before . This model also addresses the need
+ stroke, multiple sclerosis, neuromuscular diseases, and cancer.      and the potential for CFD in understanding the physiology
+ Its complications include choking, aspiration, malnutrition,         and pathophysiology of the pharyngeal phase of swallowing.
+ cachexia, and dehydration. The goal in dysphagia manage-             Improvements of the model are underway. Combining the
+ ment is to provide adequate nutrition and hydration while            model with individualized clinical data should potentially
+ minimizing the risk of choking and aspiration. It is important       improve the management of dysphagia.
+ to advance the individual toward oral feeding in a timely
+ manner to enhance the recovery of swallowing function and             Key words: mathematical modeling, pharyngeal bolus trans-
+ preserve the quality of life. Current clinical assessments of        port, swallowing.
+ dysphagia are limited in providing adequate guidelines for
+ oral feeding.
+      Mathematical modeling of the fluid dynamics of pharyn-           INTRODUCTION
+ geal bolus transport provides a unique opportunity for
+ studying the physiology and pathophysiology of swallowing.                 Effective clinical management of dysphagia re-
+ Finite element analysis (FEA) is a special case of computa-
+ tional fluid dynamics (CFD). In CFD, the flow of a fluid in a         quires insight about the transport properties of the bolus,
+ space is modeled by covering the space with a grid and                forces applied to the bolus, and bolus movement.
+ predicting how the fluid moves from grid point to grid point.         Common clinical strategies involved in dysphagia
+ FEA is capable of solving problems with complex geometries            management include dietary modification, such as
+  and free surfaces.                                                   selective bolus volume and consistency, and/or modifi-
+       A preliminary pharyngeal model has been constructed             cation of forces applied to the bolus, such as changing
+  using FEA. This model incorporates literature-reported,              posture or utilizing certain maneuvers. By changing
+  normal, anatomical data with time-dependent pharyngeal/              bolus consistency, volume, and/or altering forces ap-
+  upper esophageal sphincter (UES) wall motion obtained from           plied to the bolus, bolus movement can be modified to
+  videofluorography (VFG). This time-dependent wall motion             aid in the development of a safe swallowing strategy.
+  can be implemented as a moving boundary condition in the                   Current methods for the clinical evaluation of
+  model. Clinical kinematic data can be digitized from VFG             dysphagia are still quite limited . Videofluorography
+  studies to construct and test the mathematical model . The           (VFG), widely used in clinical dysphagia studies, is
+  preliminary model demonstrates the feasibility of modeling
+                                                                       limited because it reveals only the movement of the
+  This material is based upon work supported, in part, by a biomedical bolus. VFG describes little about the forces applied to
+  engineering research grant from the Whitaker Foundation.             the bolus that propel it through the pharynx into the
+  Address all correspondence and requests for reprints to: Michael W. Chang, esophagus. Clinical management of dysphagia requires
+  MD, PhD, University of Washington, Department of Rehabilitation Medi-
+  cine, Box 356490, Seattle, WA 98195 ; email : mwc@u.washington .edu . insight into these forces and how they can be modified
+                                                                    327
+
+            328
+            Journal of Rehabilitation Research and Development Vol. 35 No. 3 1998
+                What is mathematical modeling?                               the limitations of current clinical tools for the evaluation
+                                                                             of dysphagia. Hence; mathematical modeling of the
+                                                                             fluid dynamics of pharyngeal bolus transport can
+                                Mathematical World                           provide another method for the evaluation of dysphagia.
+                                         Step 2                                   Concepts of mathematical modeling have been
+                              Mathematical techniques                        widely used in science and engineering; however, the
+             Equations                                        Solutions      application of these concepts to clinical medicine is
+                                     Computer                                currently quite limited. Li and Brasseur have used
+                   Step 1                                   Step 3           mathematical modeling to successfully describe
+Problems                                                      Answers        esophageal bolus transport under various constraints (2).
+                                                                             To the best of our knowledge, a mathematical model
+                                  Clinical Practice                          has never been applied to the pharyngeal phase of
+                                                                             swallowing. The inherent difficulty of the pharyngeal
+                                                                             bolus transport is its complex and moving geometry.
+            Figure 1.                                                             In this work, we present a preliminary model for a
+            Three steps involved in mathematical modeling : the formulation of normal bolus movement in the pharynx. This model
+            mathematical equations from clinical problems; the solution of
+            mathematical equations; and the interpretation of clinical answers uses pharyngeal and UES wall movements obtained
+            from mathematical solutions.                                     from VFG (3,4). Transport properties for the standard
+                                                                             e.z .hd (250 percent w/v) barium sulfate mixture are
+                                                                             provided in the literature (5) . This model demonstrates
+            to achieve safe swallowing . Manometry permits pres-             the feasibility of simulating pharyngeal bolus transport
+            sure (force/area) measurement for pharyngeal bolus               and potential clinical applications in dysphagia manage-
+            transport with sufficient spatial and temporal resolution.       ment. Improvements of the current model are underway
+            However, these pressure measurements can be mislead-             to incorporate more clinical parameters into consider-
+            ing. A distinction must be made between the hydrody-             ation (6).
+            namic pressure, measured when the bolus is passing the
+            transducer, and the contact pressure, measured when the          Background
+            pharyngeal wall is contracting upon the transducer.              Mathematical Modeling
+            Other shortcomings also exist for manometry in the                    Mathematical modeling is a technique widely used
+            pharynx. The presence of the catheter causes discomfort          in science and engineering; however, direct application
+            and inherently disrupts the flow of the bolus (1). Also,         in clinical medicine for patient care is still quite limited.
+            laryngeal elevation and shortening of the pharyngeal             Steps involved in formulating a mathematical model
+            wall result in movement of the catheter and uncertainty          applied to clinical medicine are summarized in Figure
+            as to where the pressures are actually being measured.           1.
+            Some of these shortcomings can be overcome by                         When problems are encountered in clinical prac-
+            performing concurrent pressure measurement and VFG,              tice, it may be possible to pose them with a set of
+            known as manofluorography (MFG). MFG can poten-                  equations (Step 1). Once that is accomplished, the
+            tially provide a good clinical evaluation of dysphagia,          clinical problem, in essence, is in the mathematical
+            because it provides insight about bolus movement under           world, and there are many mathematical techniques
+            external forces, but it is still not well suited for a           available to solve these equations (Step 2) . With
+            thorough evaluation of the various clinical options              developments in numerical analysis and rapid advance-
+            available in dysphagia management. Also, MFG is not              ment in computer technology, the task of solving
+            readily available in most major medical centers for the          equations has been greatly simplified. Once solutions
+            evaluation of dysphagia.                                         are obtained, they must be interpreted in the context of
+                  A mathematical model of the pharyngeal phase of            the real world, namely clinical problems, to apply the
+            swallowing can be used as an adjunct tool for clinical           solutions to client-care issues (Step 3).
+            evaluation of the effects of changing bolus volume,
+            bolus properties, and/or forces without exposing the             Physics of Fluid Flow
+            individual to uncomfortable procedures and excessive                  Equations that describe the physics of fluid move-
+            radiation. Mathematical modeling can also make up for            ment include the continuity equation and the equation of
+
+                                                                                                                     329
+                                                                        CHANG et al. Modeling of Pharyngeal Bolus Transport
+motion (7). The continuity equation, Equation 1, is a         by covering the space with a grid and then predicting
+mathematical statement of the conservation of mass.           how the fluid moves from grid point to grid point. CFD
+                                                               is used extensively to model the flow of air past aircraft
+                      aP = —(V pv)                      [1]    and automobiles . The results are used in conjunction
+                      at                                       with wind tunnel experiments to deduce the effect of
+V is the divergence operator, p is the density of the
+                                                               geometric changes on the wind resistance. Description
+fluid, v is the velocity vector, and t is time. The
+                                                               of the FEA technique is beyond the scope of this article,
+equation of motion, Equation 2, is a mathematical
+                                                               but reviews of the method and its application to fluid
+statement of the conservation of linear momentum, or
+                                                               dynamics can be found in some standard textbooks
+Newton's Law applied to fluids.
+                                                               (8-12).
+           at pv = —[V•pvv] — Vp— [V T]+pg a            [2]         To simulate bolus movement, it is necessary to
+                                                               model the flow of viscoelastic fluids, which is more
+p is the pressure, g is vector representing the body force     complicated than modeling the flow of air. A
+per unit mass (most commonly gravity), T, and is the           viscoelastic fluid exhibits elasticity, like a rubber band,
+stress tensor. Stress is a force per unit area.                but flows, like water. When there is a free surface (a
+     For a Newtonian fluid, the relevant transport             gas-liquid interface like that around a bolus), the elastic
+properties of the bolus are the density (p) and the            effects are particularly important. FEA is a computer-
+viscosity (p) . The viscosity appears in the equation of       aided mathematical technique for obtaining approximate
+motion through a constitutive relation, which relates the      numerical solutions to the abstract equations of calculus
+ stress response (T) to the rate of deformation of the fluid   that predict the response of bolus movement subjected
+ (d). For a Newtonian fluid, the stress is linearly            to external influences. FEA is also capable of solving
+proportional to the rate of deformation . The constitutive     problems with complex geometry such as occur when
+ relation for a Newtonian fluid is given in Equation 3.        modeling the human oral-pharyngeal anatomy, and of
+                         T = —μd                        [3]    modeling problems with a moving boundary such as
+      A non-Newtonian fluid is simply a fluid that does        peristalsis in the pharynx. Not only viscoelastic proper-
+ not follow Newtonian behavior: the stress is not linearly     ties, but also surface properties of the food bolus can be
+ proportional to the rate of deformation . A bolus to be       modeled in FEA. No attempt has been encountered in
+ swallowed is often classified as a viscoelastic fluid . A     the literature to model all these phenomena in pharyn-
+ viscoelastic fluid is a non-Newtonian fluid that exhibits     geal bolus transport. Such problems with moving
+ behavior typical of both a fluid (viscous) and a solid        boundaries in intricate geometries are complex, and the
+ (elastic).                                                    FEA that solves them is necessarily complicated.
+      Due to the transient nature of pharyngeal bolus
+ transport, these equations must be solved in their
+ time-dependent form. The first term on the right hand         METHOD
+ side of the Equation 2 represents inertial forces . It is
+ shown below that the inertial force cannot be ignored in           We present here a preliminary model for pharyn-
+ the pharyngeal phase of bolus transport.                       geal bolus transport using a relatively simple geometry.
+      Equations 1 and 2 describe the physics of the bolus       The major assumptions of this model are:
+ movement under external forces. The constitutive equa-
+                                                                • Axisymmetric geometry . Cross-sectional areas are
+ tion relates bolus consistency to stress . Writing down
+                                                                  taken from literature. Radius is calculated assuming
+ these equations accomplishes Step 1 of the mathemati-
+                                                                  cylindrical geometry. Pharyngeal and UES diameter
+ cal modeling (see Figure 1) . Solving these equations
+                                                                  data obtained from Kahrilas et al . and Cook et al.,
+ helps to reveal the relationship between bolus transport
+                                                                  respectively (3,4). Length data are estimated from
+ properties and the bolus movement under external
+                                                                  Kahrilas et al. (13).
+ forces. Computational fluid dynamics (CFD) is a
+                                                                • Time zero is taken as the opening of the glossopalatal
+ method for the numerical solution of these equations.
+                                                                  junction (GPJ) . GPJ closure at 0.54 s.
+ Finite Element Analysis                                        • UES opening at 0.34 seconds, closure at 1 .04 s.
+       Finite element analysis (FEA) is a special case of       • Laryngeal elevation and pharyngeal shortening are
+ CFD, in which the flow of a fluid in a space is modeled          complete at the start of pharyngeal bolus transport .
+
+ 330
+ Journal of Rehabilitation Research and Development Vol. 35 No. 3 1998
+ • Minimum radius corresponding to pharyngeal closure                             simple: at rest, the diameter is the same at every length,
+    is equal to 0.1 cm. Residual volume at final time                             and while distended, the radius is constant over the
+    equals to 0.16 mL.                                                            majority of the wavelength. This is not true in the
+ • Bolus size is 20 mL. Pharynx is initially filled with                          pharynx. The best description of the shape of any cross
+    2.7 mL of fluid.                                                              section of the pharynx is ellipsoidal. While the bolus is
+ • Single-phase, incompressible, Newtonian fluid.                                 passing, at any length; the magnitude of either semi-axis
+ • Fluid properties for standard e•z•hd mix (250 percent                          changes rapidly with time. Kahrilas et al. and Cook et
+    will) from Li et al. (5).                                                     al. have digitized data from biplanar fluoroscopy studies
+                             p = 1 .8 g/cm3                                       to determine the shape of the pharynx at various
+                                                                                  locations as a function of time (3,4) . Their interpolated
+                             p = 1.5 g/cm•s                                       data are shown in Figure 2. The shapes of these curves
+       A good model for the transport of a liquid bolus                           vary significantly between lengths of the pharynx ; thus,
+ from the mouth to the esophagus needs to incorporate                             an algebraic expression for a simple wave form cannot
+ the changing geometry of the bolus. A model of the                               be accurately derived. This is where using FEA is
+ esophageal phase of swallowing accomplished this by                              advantageous. The motion of the nodes on the boundary
+ assuming a certain shape of the bolus that remains                               between the bolus and the wall of the pharynx can be
+ constant throughout the esophagus . This assumption is                           prescribed as a function of time. This is what has been
+ acceptable in the esophagus since its geometry is                                done in the preliminary model.
+                                                                                        Figure 2 also shows a diagram of the finite
+ Boundary Condition at Wall                                                       element (FE) mesh set up for the preliminary model of
+                                                       fllossopalatal Junction
+ Prescribed nodal movement as a function of time:                                the pharynx. The geometry is assumed axisymmetric
+       L4 ,
+                                                       Time   Boundary
+                                                        s     Condition           with the cross-sectional area of the cylinder at any
+                                                        0    a,= 22.5 mmHg       length equal to the cross-sectional area of the ellipse
+                                                        0,32 do=0mmHg
+                                                        0.54 >= 0                from the literature values. The area included in the
+                                                        1 .0 V,=0
+                                                                                 model extends from the GPJ to the UES, with the
+                                                     Homiet Stress between times in table
+                                                     desnntnsd by linter inlamplation. distance between these two locations taken as 5 cm.
+                                                                                 This length assumes laryngeal elevation and pharyngeal
+                                                                                 shortening have been completed before the initiation of
+                                                                                 the pharyngeal bolus transport. The position of the
+                                                                                 nodes on the wall boundary are at the time when the
+                                                                                 bolus is held in the mouth prior to the initiation of the
+                                                                                 oral phase. At this time, the GPJ and the UES are
+                                                                                 closed. Complete closure of any portion of the pharynx
+                                                                                 cannot be modeled: the mesh cannot collapse onto itself.
+                                                                                 A minimum radius, corresponding to complete closure,
+                                                                                 is chosen as 1 mm. This value can be varied to obtain
+                                                                                 desired pressure signatures. A similar procedure was
+                                                                                 used by Li et al. in their model of the esophagus (2).
+                                                              UES                       The position of the nodes on the wall boundary are
+                                                        Time   Boundary
+                                                               Condition         taken from literature sources for a 20-mL bolus at 4
+                                                        0     v=o
+       a  "Ti . O4                                      0 .335 V,=0              locations shown in Figure 2. The geometry at the
+        ~     o.a
+               time (s                                  0 .34 a,= 0
+           Cook et el. (1989)                           1 .0  a,= 0              entrance to the UES was taken as the same as the exit,
+ Movement of nodes between data points                                           but the wall movement is started at an earlier time . This
+  by B-spline interpolation in space and time.                                   shift in time was determined using a velocity found by
+                                                                                 integrating the cross-sectional area at the exit over time
+Figure 2.                                                                        and dividing this result into the volume of the bolus.
+Preliminary mathematical model in axisymmetric geometry, with the                This gives a velocity at 18.4 cm/s. Since the length of
+centerline of symmetry at the right border. Initial and boundary                 the UES is 1 cm, this gives a shift in time of 0 .0542 s.
+conditions are prescribed at the glossopalatal junction (GPJ),                   Data for the entire lumen were found using a b-spline
+pharyngeal wall, and the upper esophageal sphincter (UES) .                      interpolation through these 5 data points.
+
+                                                                                                                           331
+                                                                            CHANG et at. Modeling of Pharyngeal Bolus Transport
+     The boundary conditions are also outlined in
+Figure 2. A symmetry condition is applied at the
+centerline. The radial velocity of the nodes on the wall                        I
+are prescribed as discussed above. The axial velocity of
+the nodes on the wall are 0 (no slip).
+      At the GPJ, the tongue is forcing the fluid from the
+mouth into the pharynx (t=0) . This driving force is
+modeled by specifying a force/area (normal stress) at
+the GPJ during the time it is open. The maximum
+opening is reached at 0.32 s. The GPJ reaches the
+minimum diameter again at 0.54 s and remains closed                                               t=0.36s       t=0.46 s
+during the rest of the simulation. The stress normal
+(pressure) to the inlet is initially set at 22 .5 mmHg and
+is reduced linearly to zero at time 0 .32 s. This is the oral
+                                                                                            81
+phase of the swallow. The bolus is being transported
+from the mouth to the pharynx. If it is assumed that
+there is a constant force pushing the bolus through the
+GPJ, the stress should decrease over this time, since the
+ cross-sectional area is increasing . From time 0.32 to
+ 0.54 s, the normal stress remains 0 (free) . From time
+ 0.54 to 1.08 s, the axial velocity is set to 0 (no flow).
+      From time 0 to 0.33 s, the UES is closed. It begins
+ to open at 0.33 s and reaches the maximum opening                 t = 0.54        0.62s      t = 0_S2~s
+ around 0.6 s. The UES is closed again when the bolus
+ has passed into the esophagus at time 1 .04 s. The axial         Figure 3.
+ velocity at the outlet is 0 from time 0 to 0 .33 s (no           Finite element meshes representing the geometry of the pharyngeal
+ flow) . The UES opens at time 0.33 s. From time 0.33 s            chamber at various time steps. All pharyngeal chambers are
+ to the end of the solution, the normal stress is 0 at the         represented by axisymmetric geometries, with centerlines of symme-
+ outlet (free).                                                    try at right borders. Important time events are marked as: t=0: onset
+      The mathematical model is solved using FEA, with             of GPJ opening; t=0.37 s: onset of UES opening; t=0.54 s: GPJ
+                                                                   closure; t=1.04 s: UES closure.
+ geometry information and boundary conditions provided
+ to the computer program FIDAP (v . 7.06, Fluid
+ Dynamics International, Inc., Evanston, IL), running on
+ a Silicon Graphics Indigo Workstation XZ 4000. Eighty
+ quadrilateral elements were used in this model, with 369          data, will include separate consideration for the anterior
+ nodes and 896 degrees of freedom.                                 and posterior pharyngeal wall movements. The prelimi-
+                                                                   nary model incorporates tongue actions by specifying
+                                                                   stresses at the GPJ (see Figure 2). Future models will
+ RESULTS AND DISCUSSION                                            directly include tongue-based movements as boundary
+                                                                   conditions. Figure 3 demonstrates the ability of FEA to
+       Figure 3 shows FE meshes representing pharyn-               represent the changing geometry of the pharynx while
+ geal chambers at various time steps from 0 to 1 .04 s.            the bolus is passing. Whereas this assumed axisym-
+  All pharyngeal chambers are represented by axisym-               metric geometry in the preliminary model is simple, the
+  metric geometries, with centerlines of symmetry at the           use of FEA will allow much more complex geometries,
+  right border. Clearly the axisymmetrical geometry                including the three-dimensional.
+  represents an oversimplification of the pharyngeal wall                Including inertial effects in the solution means that
+  motion. Movements of the anterior pharyngeal wall are            nonlinear terms in Equation 2 cannot be set to zero.
+  currently "lumped" together with the posterior pharyn-           These nonlinear terms result in a mathematical problem
+  geal wall motion to represent a peristaltic pharyngeal           that cannot be solved analytically (on paper) . The
+  wall action. Future models, incorporating our own VFG            importance of inertial effects can be estimated by

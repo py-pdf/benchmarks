@@ -1,0 +1,79 @@
+ORNL/NRC/LTR-99/3
+Contract Program or Technical Assistance in Review of Licensing Actions
+Project Title: for Light Water Reactors
+Subject of Document: Calculation of pH and Iodine Volatility Under Reactor
+Accident Conditions
+Type of Document: Letter Report
+Authors: C. F. Weber (10) and E. C. Beahm (03)
+Date Published: March 1, 1999
+Responsible NRC Individual J. Schaperow (301) 415-5970
+and NRC Office or Division: U.S. Nuclear Regulatory Commission
+Prepared for
+U.S. Nuclear Regulatory Commission
+Washington, D.C. 20555-0001
+Under Interagency Agreement 1886-N245-2J
+NRC JCN J2452
+Prepared by the
+OAK RIDGE NATIONAL LABORATORY
+managed by
+LOCKHEED MARTIN ENERGY RESEARCH CORP.
+for the
+U.S. DEPARTMENT OF ENERGY
+under contract DE-AC05-96OR22464
+
+
+
+TABLE OF CONTENTS
+Page
+LIST OF FIGURES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . v
+LIST OF TABLES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . vii
+PART A - CALCULATION OF pH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+1. INTRODUCTION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2. MATERIALS THAT INFLUENCE pH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2.1 RADIOLYTIC ACID FORMATION IN CONTAINMENT . . . . . . . . . . . . . . . . . . . 3
+2.1.1 Acids from Organic Materials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.1.2 Nitric Acid . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.2 CHEMICALS USED IN REACTORS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.2.1 Borates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.2.2 Materials for pH Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+2.3 FISSION PRODUCTS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+3. MODEL FOR CALCULATION OF pH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+4. CODE DESCRIPTION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.1 GENERAL INPUT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4.2 PARTICULAR INPUT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4.3 OUTPUT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4.4 OPERATION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+5. VALIDATION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+6. REFERENCES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+PART B - CALCULATION OF IODINE SPECIATION AND TRANSPORT . . . . . . . . . . . . 17
+1. INTRODUCTION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+2. IODINE CHEMISTRY AND INTERPHASE TRANSPORT . . . . . . . . . . . . . . . . . . . . . 20
+2.1 IODINE HYDROLYSIS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+2.2 IODINE RADIOLOYSIS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+2.3 GAS/LIQUID PARTITIONING . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+2.4 ORGANIC IODIDES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+iii
+
+2.5 DEPOSITION ON STEEL SURFACES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3. DESCRIPTION OF MODELS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+3.1 INPUT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+3.2 OUTPUT . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+4. SUMMARY . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+5. REFERENCES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+iv
+
+v
+LIST OF FIGURES
+Figure Page
+1. Contents of input file ‘init.dat’ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+2. Sample output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+3. Data from ref. 11. pH in trisodium phosphate solutions at 25 and 37EC . . . . . . . . . . . . . . 12
+4. pH in solutions of borax (Na B O · 10 H O) and HCl or NaOH. Data from ref. 12 . . . . . 12
+2 4 7 2
+5. pH in solutions of KH PO + NaOH and Na HPO + NaOH. Data from ref. 12 . . . . . . . . 13
+2 4 2 4
+6. pH in mixed phosphate-borate systems. Data from this study . . . . . . . . . . . . . . . . . . . . . . 13
+7. Temperature variation of pH. Data from ref. 12. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+PART B - CALCULATION OF IODINE SPECIATION AND TRANSPORT
+1. Input file ‘input.dat’ for sample calculation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+2. Screen output for sample calculation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28

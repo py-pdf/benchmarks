@@ -1,0 +1,305 @@
+Technical Appendixes
+
+Page intentionally left blank
+
+Since its inception in 1964, the Projection of Education
+Statistics series has been providing projections of key
+education statistics to policy makers, educators, researchers,
+the press, and the general public. This edition, the Projections
+of Education Statistics to 2016, is the thirty-fifth in the series.
+It provides projections of enrollment, graduates, teachers,
+and expenditures.
+The general procedure for Projections of Education Statistics to
+2016 was to express the variable to be projected as a percent
+of a “base” variable. These percents were then projected and
+applied to projections of the “base” variable. For example,
+the number of 18‐year‐old college students was expressed as
+a percent of the 18‐year‐old population for each year from
+1972 through 2005. This enrollment rate was then projected
+through the year 2016 and applied to projections of the
+18‐year‐old population from the U.S. Census Bureau.
+Enrollment projections are based primarily on population
+projections. Projections of high school graduates and
+earned degrees conferred are based primarily on enrollment
+projections.
+Exponential smoothing and multiple linear regression are the
+two major projection techniques used in this publication.
+Single exponential smoothing is used when the historical
+data have a basically horizontal pattern. On the other hand,
+double exponential smoothing is used when the time series is
+expected to change linearly with time. In general, exponential
+smoothing places more weight on recent observations than
+on earlier ones. The weights for observations decrease
+exponentially as one moves further into the past. As a result,
+the older data have less influence on these projections. The
+rate at which the weights of older observations decrease is
+determined by the smoothing constant selected.
+where:
+P = projected value
+a = smoothing constant (0 < a < 1)
+Xt = observation for time t
+This equation illustrates that the projection is a weighted
+average based on exponentially decreasing weights. For a
+relatively high smoothing constant (0.7 or higher), weights
+for earlier observations decrease rapidly. For a relatively
+low smoothing constant (0.3 or lower), decreases are more
+moderate. Projections of enrollments and public high school
+graduates are based on a smoothing constant of a = 0.4.
+The farther apart the observations are spaced in time, the
+more likely it is that there are changes in the underlying
+social, political, and economic structure. Since the
+observations for most variables in this report are collected
+on an annual basis, major shifts in the underlying process
+are more likely in the time span of just a few observations
+than if the observations were available on a monthly or
+weekly basis. As a result, the underlying process for annual
+models tends to be less stable from one observation to the
+next. Another reason for using high smoothing constants
+for some time series is that most of the observations are
+fairly accurate, because most observations are population
+values rather than sample estimates. Therefore, large shifts
+tend to indicate actual changes in the process rather than
+noise in the data.
+Multiple linear regression also is used in making projections
+of college enrollment and earned degrees conferred.
+This technique is used when it is believed that a strong
+relationship exists between the variable being projected (the
+dependent variable) and independent variables. However,
+this technique is used only when accurate data and reliable
+projections of the independent variables are available.
+The equations in this appendix should be viewed as
+forecasting rather than structural equations, as the
+limitations of time and available data precluded the building
+of a large-scale, structural teacher model. The particular
+equations shown were selected on the basis of their statistical
+properties, such as coefficients of determination (R2s), the
+t-statistics of the coefficients, the Durbin-Watson statistic,
+and residual plots.
+The functional form primarily used is the multiplicative
+model. When used with two independent variables, this
+model takes the form:
+Appendix A
+Projection Methodology
+83
+
+84
+This equation can easily be transformed into the linear form
+by taking the natural log (ln) of both sides of the equation:
+The multiplicative model has a number of advantages.
+Research has found that it is a reasonable way to represent
+human behavior. Constant elasticities are assumed, which
+means that a 1 percent change in X will lead to a given
+percent change in Y. This percent change is equal to b1.
+And the multiplicative model lends itself easily to “a priori”
+analysis because the researcher does not have to worry about
+units of measurement when specifying relationships. In
+fact, the multiplicative model is considered the standard
+in economic analyses. For additional information, see
+Forecasting: Methods and Applications by Spiro Makridakis,
+Steven C. Wheelwright, and Rob J. Hyndman (John Wiley
+and Sons, 1998, p. 607).
+Assumptions
+All projections are based on underlying assumptions, and
+these assumptions determine projection results to a large
+extent. It is important that users of projections understand
+the assumptions to determine the acceptability of projected
+time series for their purposes. Descriptions of the primary
+assumptions upon which the projections of time series are
+based are presented in table A1.
+For some projections, low, middle, and high alternatives
+are shown. These alternatives reveal the level of uncertainty
+involved in making projections, and they also point out the
+sensitivity of projections to the assumptions on which they
+are based.
+The key economic determinants of higher education
+enrollment are household income, which represents ability
+to pay, and an age‐specific unemployment rate, which acts as
+a proxy for opportunity costs faced by students. Age-specific
+unemployment rates are likely to increase during a weak
+or pessimistic economy, with the result that the estimated
+opportunity costs will be lower. This will have a positive
+impact on higher education enrollment, as students face
+less attractive alternatives. This will be apparent in the short
+term, resulting in a potential reversal in the expected pattern
+across the alternative economic scenarios. As a result, the high
+alternative projections can be lower than the low alternative
+projections in the short term. However, in the long term,
+the effect of the per capita income variable dominates the
+effects of the unemployment rate. This results in a pattern
+where the high alternative projections are greater than the
+low alternative projections.
+Many of the projections in this publication are demographically
+based on U.S. Census Bureau middle series projections of the
+population by age. The population projections developed by
+the U.S. Census Bureau are based on the 2000 census and
+the middle series assumptions for the fertility rate, internal
+migration, net immigration, and mortality rate.
+The future fertility rate assumption along with corresponding
+projections of females, determine projections of the number
+of births, a key assumption in making population projections.
+This assumption plays a major role in determining
+population projections for the age groups enrolled in nursery
+school, kindergarten, and elementary grades. The effects of
+the fertility rate assumption are more pronounced toward
+the end of the projection period, while the immigration
+assumptions affect all years.
+For enrollments in secondary grades and college, the
+fertility assumption is of no consequence, since all the
+population cohorts for these enrollment ranges have already
+been born. For projections of enrollments in elementary
+schools, only middle series population projections were
+considered. Projections of high school graduates are based
+on projections of the percent of grade 12 enrollment
+that are high school graduates. Projections of associate’s,
+bachelor’s, master’s, doctor’s, and first‐professional degrees
+are based on projections of college‐age populations and
+college enrollment, by sex, attendance status, level enrolled
+by student, and type of institution. Projections of college
+enrollment are also based on disposable income per capita
+and unemployment rates. The projections of elementary and
+secondary teachers are based on education revenue receipts
+from state sources and enrollments. The projections of
+expenditures of public elementary and secondary schools are
+based on enrollments and projections of disposable income
+per capita and various revenue measures of state and local
+governments. Projections of disposable income per capita
+and unemployment rates were obtained from the company
+Global Insight, Inc. Many additional assumptions were made
+in projecting these variables.
+Limitations of Projections
+Projections of time series usually differ from the final reported
+data due to errors from many sources. This is because of the
+inherent nature of the statistical universe from which the
+basic data are obtained and the properties of projection
+methodologies, which depend on the validity of many
+assumptions. Therefore, alternative projections are shown
+for most statistical series to denote the uncertainty involved
+in making projections. These alternatives are not statistical
+confidence limits, but instead represent judgments made by
+the authors as to reasonable upper and lower bounds. The
+mean absolute percentage error is one way to express the
+forecast accuracy of past projections. This measure expresses
+the average value of the absolute value of errors over past
+projections in percentage terms. For example, the mean
+absolute percentage errors of public school enrollment in
+grades K–12 for lead times of 1, 2, 5, and 10 years were 0.3,
+0.6, 1.2, and 2.4 percent, respectively. For more information
+on mean absolute percentage errors, see table A-2.
+Appendix A. Projection Methodology
+
+85
+Appendix A. Projection Methodology
+Table A-1. Summary of forecast assumptions to 2016
+Variable Middle alternative Low alternative High alternative
+Demographic assumptions
+Population Projections are consistent
+with the Census Bureau
+middle series Projections1.
+Same as middle
+alternative
+Same as middle
+alternative
+18- to 24-year-old population Census Bureau middle series
+projection: average annual
+growth rate of 0.1%
+Same as middle
+alternative
+Same as middle
+alternative
+25- to 29-year-old population Census Bureau middle series
+projection: average annual
+growth rate of 1.0%
+Same as middle
+alternative
+Same as middle
+alternative
+30- to 34-year-old population Census Bureau middle series
+projection: average annual
+growth rate of 0.8%
+Same as middle
+alternative
+Same as middle
+alternative
+35- to 44-year-old population Census Bureau middle series
+projection: average annual
+decline of 0.6%
+Same as middle
+alternative
+Same as middle
+alternative
+Economic assumptions
+Disposable income per capita in constant dollars Annual percent changes
+range between 0.9% and
+3.3% with an annual
+growth rate of 2.1%
+Annual percent changes
+range between 0.7% and
+2.4% with an annual
+growth rate of 1.7%
+Annual percent changes
+range between 0.9% and
+3.9% with an annual
+growth rate of 2.5%
+Education revenue receipts from state
+–––sources per capita in constant dollars
+Annual percent changes
+range between 1.6% and
+4.5% with an annual
+growth rate of 2.7%
+Annual percent changes
+range between 1.2% and
+3.4% with an annual
+growth rate of 2.2%
+Annual percent changes
+range between 1.7% and
+5.3% with an annual
+growth rate of 3.2%
+Inflation rate Inflation rate ranges
+between 1.8% and 3.4%
+Inflation rate ranges
+between 1.2% and 3.3%
+Inflation rate ranges
+between 2.4% and 3.9%
+Unemployment rate (men)
+Ages 18 and 19 Remains between
+15.2% and 16.4%
+Remains between
+15.1% and 16.3%
+Remains between
+15.4% and 16.5%
+Ages 20 to 24 Remains between
+9.0% and 9.7%
+Remains between
+8.9% and 9.7%
+Remains between
+9.1% and 9.8%
+Age 25 and over Remains between
+3.7% and 4.0%
+Remains between
+3.6% and 4.0%
+Remains between
+3.7% and 4.0%
+Unemployment rate (women)
+Ages 18 and 19 Remains between
+12.6% and 13.2%
+Remains between
+12.5% and 13.1%
+Remains between
+12.7% and 13.3%
+Ages 20 to 24 Remains between
+7.3% and 7.7%
+Remains between
+7.2% and 7.6%
+Remains between
+7.4% and 7.8%
+Age 25 and over Remains between
+4.0% and 4.2%
+Remains between
+3.9% and 4.2%
+Remains between
+4.0% and 4.2%
+1As the Census Bureau projections was not updated to reflect the 2005 Census Bureau population estimates, the Census Bureau age-specific population projections for each year used
+adjusted by multiplying the ratio of the total Census Bureau estimate for 2005 to the total Census Bureau projection for 2005.
+SOURCE: U.S. Department of Commerce, Census Bureau, Population Estimates, retrieved October 10 and 11, 2006, from http://www.census.gov/popest/national/asrh/2005_nat_af.html;
+and Population Projections, retrieved October 10 and 11, 2006, from http://www.census.gov/ipc/www/usinterimproj/; and Global Insight, Inc., “U.S. Quarterly Model.” (This table was
+prepared January 2007.)

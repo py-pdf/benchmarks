@@ -1,0 +1,123 @@
+                  PROPOSED
+TOTAL MAXIMUM DAILY LOAD (TMDL)
+                       For
+    Dissolved Oxygen and Nutrients
+                        In
+         Butcher Pen Creek (2322)
+  Lower St. Johns River Basin, Florida
+                   Prepared by:
+                 US EPA Region 4
+               61 Forsyth Street SW
+              Atlanta, Georgia 30303
+                  September 2005
+
+                                                     TABLE OF CONTENTS
+1.        INTRODUCTION .................................................................................................................................1
+2.        PROBLEM DEFINITION ...................................................................................................................1
+3.        WATERSHED DESCRIPTION ..........................................................................................................2
+4.        WATER QUALITY STANDARD AND TARGET IDENTIFICATION.......................................3
+5.        WATER QUALITY ASSESSMENT AND DEVIATION FROM TARGET ................................3
+6.        SOURCE ASSESSMENT.....................................................................................................................5
+   6.1        Point Sources................................................................................................................6
+   6.2        Non-point Sources.........................................................................................................7
+7.        ANALYTICAL APPROACH ..............................................................................................................8
+   7.1        PLSM Model..................................................................................................................8
+    7.1.1        PLSM Setup ..............................................................................................................9
+    7.1.2        PLSM Calculations...................................................................................................10
+   7.2        WASP Model...............................................................................................................11
+    7.2.1        WASP Input.............................................................................................................11
+    7.2.2        WASP Calibration ....................................................................................................13
+    7.2.3.       WASP Results .........................................................................................................14
+8.        DETERMINATION OF TMDL ........................................................................................................14
+   8.1        Critical Conditions .......................................................................................................15
+   8.2        Existing Conditions......................................................................................................15
+   8.3        Margin of Safety ..........................................................................................................15
+   8.4        Determination of TMDL, LA and WLA..........................................................................15
+    8.4.1        Waste Load Allocations ...........................................................................................16
+    8.4.2        Load Allocations ......................................................................................................16
+   8.5        Seasonal Variation ......................................................................................................16
+9.        RECOMMENDATIONS ....................................................................................................................16
+REFERENCES .................................................................................................................................................18
+APPENDIX A              WATER QUALITY DATA ................................................................................................1
+                                                                        ii
+3⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄43⁄4
+
+
+
+                                    LIST OF ABBREVIATIONS
+ ________________________________________________________________________________________
+AWT            Advanced Waste Treatment
+BMP            Best Management Practices
+BOD            Biochemical Oxygen Demand
+CBOD           Carbonaceous Biological Oxygen Demand
+CBODu          Ultimate Carbonaceous Biological Oxygen Demand
+CFS            Cubic Feet per Second
+DEM            Digital Elevation Model
+DMR            Discharge Monitoring Report
+DO             Dissolved Oxygen
+EPA            Environmental Protection Agency
+F.A.C.         Florida Administrative Code
+GIS            Geographic Information System
+HUC            Hydrologic Unit Code
+JEA            Jacksonville Electrical Authority
+LA             Load Allocation
+MGD            Million Gallons per Day
+MOS            Margin of Safety
+MS4            Municipal Separate Storm Sewer Systems
+NASS           National Agriculture Statistics Service
+NLCD           National Land Cover Data
+NPDES          National Pollutant Discharge Elimination System
+PLRG           Pollutant Load Reduction Goal
+Rf3            Reach File 3
+RM             River Mile
+SOD            Sediment Oxygen Demand
+TBN            Total Bioavailable Nitrogen
+TBP            Total Bioavailable Phosphorus
+TMDL           Total Maximum Daily Load
+TN             Total Nitrogen
+TP             Total Phosphorus
+USGS           United States Geological Survey
+WBID           Water Body Identification
+WLA            Waste Load Allocation
+WMP            Water Management Plan
+                                                iv
+
+                                        SUMMARY SHEET
+                              Total Maximum Daily Load (TMDL)
+ 1. 303(d) Listed Waterbody Information
+    State:       Florida
+    HUC:         03080103
+                 Impaired Waterbodies for TMDLs (1998 303(d) List):
+             Segment Name
+   WBID                             River Basin        County      Constituent(s)
+             and Type
+             Butcher Pen Creek
+   2322                             Lower St. Johns    Duval       Dissolved Oxygen, Nutrients
+             (freshwater stream)
+2. TMDL Endpoint (i.e., Target):
+    The State of Florida water quality criteria for dissolved oxygen (DO) in freshwater streams require
+    in no case shall the concentration be less than 5 mg/L. Therefore, the DO target is a
+    concentration of 5 mg/L.    The State of Florida has narrative water quality criteria for nutrients
+    requiring in no case shall nutrient concentrations of a body of water be altered so as to cause an
+    imbalance in natural populations of aquatic flora or fauna. The Total Nitrogen (TN) allocation is
+    set to achieve a reduction of 22 percent as indicated in the Lower St. Johns River TMDL. By
+    achieving the DO standard, nutrient loadings will be reduced resulting in a natural balance of flora
+    and fauna in the creek.
+3. TMDL Approach
+    The Pollutant Load Screening Model (PLSM) was used to estimate seasonal nutrient (TN and TP)
+    and BOD loadings from nonpoint sources in the watershed. BOD loads were converted to CBOD
+    for input to the Water Quality Analysis Simulation Program (WASP) model for simulation of
+    instream DO and nutrient concentrations.
+4. TMDL Allocation:
+                                            WLA
+ Stream Name /                                                   LA          TMDL           Percent
+                   Parameter
+      WBID                       Continuous     MS4            (lb/day)     (lb/day)      Reduction
+                                 (lb/day)       (reduction)
+   Butcher Pen        BOD            N/A           50%          1.78          1.78           50%
+  Creek (2322)         TN            N/A           22%          9.91          9.91           22%
+ 5.      Endangered Species (yes or blank): Yes
+ 6.      EPA Lead on TMDL (EPA or blank): EPA
+ 7.      TMDL Considers Point Source, Nonpoint Source, or both: Nonpoint
+ 8.      Major NPDES Discharges to surface waters in the watershed: None
+                                                   v

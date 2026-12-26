@@ -1,0 +1,388 @@
+Atmos. Chem. Phys., 9, 1419–1430, 2009
+www.atmos-chem-phys.net/9/1419/2009/
+© Author(s) 2009. This work is distributed under
+the Creative Commons Attribution 3.0 License.
+Atmospheric
+Chemistry
+and Physics
+Physical interpretation of the spectral radiative signature in the
+transition zone between cloud-free and cloudy regions
+J. C. Chiu1, A. Marshak2, Y. Knyazikhin3, P. Pilewski4, and W. J. Wiscombe2,5
+1University of Maryland Baltimore County, Baltimore, MD, USA
+2NASA/Goddard Space Flight Center, Greenbelt, MD, USA
+3Boston University, Boston, MA, USA
+4University of Colorado at Boulder, Boulder, CO, USA
+5Brookhaven National Laboratory, New York, NY, USA
+Received: 29 July 2008 – Published in Atmos. Chem. Phys. Discuss.: 26 September 2008
+Revised: 26 January 2009 – Accepted: 26 January 2009 – Published: 23 February 2009
+Abstract. One-second-resolution zenith radiance measure-
+ments from the Atmospheric Radiation Measurement pro-
+gram’s new shortwave spectrometer (SWS) provide a unique
+opportunity to analyze the transition zone between cloudy
+and cloud-free air, which has considerable bearing on the
+aerosol indirect effect. In the transition zone, we find a re-
+markable linear relationship between the sum and difference
+of radiances at 870 and 1640 nm wavelengths. The intercept
+of the relationship is determined primarily by aerosol prop-
+erties, and the slope by cloud properties. We then show that
+this linearity can be predicted from simple theoretical con-
+siderations and furthermore that it supports the hypothesis of
+inhomogeneous mixing, whereby optical depth increases as
+a cloud is approached but the effective drop size remains un-
+changed.
+1 Introduction
+The aerosol indirect effect is the largest source of uncertainty
+in the radiative forcing of climate (The Intergovernmental
+Panel on Climate Change, IPCC, Fourth Assessment Report,
+2007). Using 11 GCM models, Stephens (2002) also showed
+the importance of cloud feedbacks in modeling responses of
+climate to a doubling of carbon dioxide. We cannot evaluate
+performance of climate models without accurate knowledge
+of aerosol forcing and cloud feedbacks (Diner et al., 2004).
+Studies on aerosol direct and indirect effects demand a
+precise separation of cloud-free and cloudy areas (Charl-
+son et al., 2007; Koren et al., 2007). However, separation
+between cloud-free and cloudy areas from remotely sensed
+Correspondence to: J. C. Chiu
+(christine.chiu@nasa.gov)
+measurements is ambiguous. From the ground, separations
+have been made using broadband pyranometer, microwave
+radiometer, total sky imager, radar, lidar, and ceilometer data
+(Long and Ackerman, 2000; Berendes et al., 2004; Long et
+al., 2006a, b; Taylor et al., 2008). Each instrument has a
+different field of view, sensitivity, and sampling resolution;
+in addition, each method uses different thresholds for the
+separation. From satellites, the separation depends on spa-
+tial resolution, illumination and observation geometry, sur-
+face types, and screening algorithms (Ackerman et al., 1998;
+Martins et al., 2002; Brennan et al., 2005; Gomez-Chova et
+al., 2007). While a separation is not free of ambiguity at any
+scale (Koren et al., 2008), it is important to understand the
+transition zone between cloud-free and cloudy areas.
+Many investigators have studied the transition zone, each
+with their own definition and each finding a different range
+for its horizontal extent. From extensive analyses of air-
+craft in situ data and model simulations, Perry and Hobbs
+(1996) and Lu et al. (2003) found haloes of enhanced hu-
+midity around cloud boundaries. The humidity halo typi-
+cally extended from 150 m to 3 km from the cloud boundary.
+Platt and Gambling (1971) reported enhancements of lidar
+backscatter and downward infrared flux in the zones between
+clouds and “visually clear” areas, and suggested that the en-
+hancements were caused by increased humidity and aerosol
+swelling near cloud boundaries. Their transition zone could
+extend up to 1–4 km away from the cloud boundary, consis-
+tent with what Su et al. (2008) found from airborne High
+Spectral Resolution Lidar data. Koren et al. (2007) found a
+transition zone that extended tens of kilometers, due mainly
+to undetected clouds and humidified aerosols.
+Published by Copernicus Publications on behalf of the European Geosciences Union.
+
+1420 J. C. Chiu et al.: Interpretation of radiative signature in transition zones
+Yet it has been difficult to study the transition zone using
+conventional data. Both satellite and in situ aircraft data are
+inadequate. Satellite data are hampered both by lack of high
+enough spatial resolution and by ambiguity in interpreting
+radiances due to 3-D radiative transfer effects. As a result,
+aerosol retrievals in the vicinity of clouds may be contami-
+nated by undetected clouds (Zhang et al., 2005) as well as
+by radiation reflected from clouds (Marshak et al., 2008). In
+addition, cloud properties in the collection 5 Moderate Reso-
+lution Imaging Spectroradiometer (MODIS) product are not
+reported for cloudy pixels that border clear-sky pixels, be-
+cause those cloudy pixels may include both clear and cloudy
+areas, and the retrievals of their microphysical properties are
+not reliable (Coakley et al., 2005).
+On the other hand, in situ data are hampered by lack of fast
+enough time resolution. For measuring cloud microphysi-
+cal properties, most probes have no better than 1 to 10 Hz
+sampling rate, though some probes can sample faster (e.g.,
+2000 Hz from Gerber probes, Davis et al., 1999; and 1000 Hz
+from Fast Forward Scattering Spectrometer probe, Brenguier
+et al., 1998). However, due to tiny sample volumes, averag-
+ing over longer time periods is usually necessary to achieve
+statistical significance. If measurements are averaged to 1–
+2 Hz with an aircraft speed of 100 m/s, the spatial resolution
+will be 50–100 m, which is not fine enough to study physical
+processes around cloud edges.
+In situ data are also hampered by noise in measurements.
+For example, standard hot-wire liquid water probes are noisy
+at the 0.2 g m−3 level. Uncertainty of cloud microphysical
+measurements is in an order of 20% (Allan et al., 2008). The
+variations in the transition zone would be masked by such
+large noise values.
+This paper aims to study changes of aerosol and cloud
+properties in the transition zone from radiative signatures
+measured by the new Atmospheric Radiation Measurement
+(ARM) Program shortwave spectrometer (SWS). The SWS
+is the first ground-based instrument that measures zenith ra-
+diances with high temporal (1-s) and spectral resolution in
+the visible and near-infrared region. Spectra from SWS con-
+tain rich information on radiative properties of aerosols and
+clouds to advance our understanding of physical processes
+in the transition zone, such as activation and evaporation of
+cloud droplets and humidification of aerosols.
+2 Shortwave spectrometer and ancillary ARM data
+The SWS, a ground-based instrument based upon the design
+of the airborne Solar Spectral Flux Radiometer (Pilewskie et
+al., 2003), was first deployed in March 2006 at the ARM Ok-
+lahoma site. The SWS measures zenith radiance at 418 wave-
+lengths between 350 and 2170 nm. The spectral resolution
+for visible and near infrared regions is 8 and 12 nm, respec-
+tively. The field of view is 1.4◦. The integration time of each
+1-s measurement is about 300 ms. The SWS is calibrated bi-
+weekly using the on-site ARM 1200 integrating sphere that
+is in turn calibrated by the 3000 sphere at the NASA Ames
+Research Center. Therefore, the absolute accuracy of mea-
+surements depends on the accuracy of the transfer standard
+from the 3000 sphere to the 1200 sphere. The 3000 sphere has
+an accuracy of 1–2%.
+We used two discrete SWS wavelengths of 870 and
+1640 nm to explore their spectral changes in more details. We
+selected these wavelengths to minimize Rayleigh scattering
+and maximize the sensitivity of zenith radiance to cloud opti-
+cal depth and cloud drop size. Neither liquid water nor vapor
+absorb sunlight at 870 nm wavelength. On the other hand,
+liquid water absorbs weakly at 1640 nm (and is amplified by
+multiple scattering within cloud), where there is negligible
+absorption by water vapor and carbon dioxide. We further
+normalized zenith radiance measurement Im,λ at wavelength
+λ using:
+Iλ =
+π · Im,λ
+μ0 · FTOA,λ
+, (1)
+where Iλ is the normalized zenith radiance; FTOA,λ is the
+solar irradiance at the top of the atmosphere; and μ0 is the
+cosine of solar zenith angle (SZA). We denote normalized
+zenith radiances at 870 and 1640 nm hereafter as I870 and
+I1640, respectively, as well as
+SUM = I870 + I1640 (2a)
+DIF = I870−I1640 (2b)
+which are in many cases more informative and illustrative
+than radiances themselves.
+We also used ancillary instruments and products to better
+understand atmospheric state and cloud field for case study.
+First, the ARM Total Sky Imager (TSI) captures cloud field
+images at a 30-s sampling interval with a half-hemispheric
+field of view (Long et al., 2001). A shadowband on the
+mirror blocks the intense direct-normal light from the sun.
+Although clouds of interest are those at the center of TSI
+images and are often blocked by the shadowband, one can
+see cloud evolution and movement from time series of cloud
+images. Second, cloud boundary heights were obtained at
+a 10-s resolution from the ARM Active Remotely Sensed
+Clouds Locations (ARSCL) product, based on measurements
+of cloud radar, micropulse lidar, and ceilometer (Clothiaux
+et al., 2000). Third, liquid water path was retrieved from
+ARM microwave radiometer measurements at a 20-s resolu-
+tion (Turner et al., 2007). Finally, wind speed was estimated
+from the merged sounding product (Miller et al., 2003). Note
+that the temporal resolutions of all ancillary data (10, 20, 30-
+s, and 1-min) are much lower than that of the SWS (1-s).
+In addition to clouds, aerosols and the underlying surface
+also affect zenith radiance. Aerosol properties were obtained
+from the NASA Aerosol Robotic Network standard products
+(Holben et al., 1998). The underlying surface around the site
+Atmos. Chem. Phys., 9, 1419–1430, 2009 www.atmos-chem-phys.net/9/1419/2009/
+
+J. C. Chiu et al.: Interpretation of radiative signature in transition zones 1421
+Table 1. Case summary.
+Case ID 1 2 3
+Date 2007/05/18a 2006/06/27b 2007/09/05b
+Starting time (UTC) 21:35:24 18:52:50 22:46:01
+Solar zenith angle (deg) 45 15 65
+Aerosol optical depthc at 870 and 1640 nm (0.14, 0.10) (0.07, –) (0.09, 0.07)
+Aerosol effective radiusc (μm) 0.4 0.25 0.45
+Peaks of bimodal size distributionc (μm) (0.15, 1.7) (0.15, 2.7) (0.15, 5.0)
+Cloud-base heightd (km) 2.0 3.5 1.2 for Cu
+Cloud top heightd (km) 2.1 3.8 1.7 for Cu
+Liquid water pathe (gm−2) 16 16 –
+Wind speed at cloud-base heightf (ms−1) 3 6 7
+Wind directionf (deg) 197 343 180
+Surface albedog at 870 and 1640 nm (0.30, 0.24) (0.32, 0.35) (0.36, 0.35)
+a Data length is 300 s
+b Data length is 120 s
+c estimated from NASA’s Aerosol Robotic Network (AERONET)
+d estimated from ARM’s Active Remotely Sensed Clouds Locations (ARSCL) product
+e estimated from an ARM PI product (MWRRET)
+f estimated from ARM’s Merged Sounding product
+g estimated from NASA’s Moderate Resolution Imaging Spectroradiometer (MODIS)
+Note that aerosol properties at 1640 nm are not available at the Oklahoma site until May 2007.
+is vegetated. For a single leaf, the reflectance at 870 nm is
+generally 1.2–1.5 times greater than that at 1640 nm (Walter-
+Shea and Norman, 1991). However, surface albedo depends
+not only on properties of single leaf, but also on canopy struc-
+tures (Knyazikhin et al., 1997). In this paper, values of sur-
+face albedo were based on MODIS collection 5 retrievals at
+a 500 m resolution (Schaaf et al., 2002).
+3 Observed spectral signatures from SWS in the transi-
+tion zone
+We chose three cases (Table 1) to show how the spectral
+signature of the transition zone changes between cloud-free
+and cloudy areas for different solar zenith angles. We made
+our choices using the following criteria. First, we sepa-
+rated cloudy from cloud-free times in the SWS data using
+radiances at wavelengths of 673 and 870 nm. Marshak et
+al. (2004) suggested that over a vegetated surface, a larger
+radiance at 673 nm than at 870 nm indicates a cloud-free sit-
+uation. For cloudy situations, the situation reverses; the ra-
+diance at 870 nm becomes larger. Second, we limited our-
+selves to cases in which the cloud-free and cloudy periods
+both lasted at least one minute, to avoid very small clouds
+and gaps. This criterion leads to 300–500 m sizes of cloud
+and gap, typical for fair weather cumulus (Joseph and Caha-
+lan, 1990; Lane et al., 2002). Third, to avoid messy situations
+in which the cloud itself is very fragmented, we excluded
+cases in which the ratio of radiances at 673 nm and 870 nm
+changed by more than 10% during cloudy periods.
+3.1 Case 1
+Case 1 is a single small cumulus cloud passing over; we look
+at the transitions at both the beginning and end of the pas-
+sage. Images of the sky dome, taken by the TSI, are shown
+in Fig. 1a. The cumulus cloud of interest was blocked by
+the shadowband at 21:35 UTC, but could be seen in TSI im-
+ages after 21:36 UTC. The cloud moved toward the northeast
+(upper-right corner of the sky images) with a 3 m s−1 speed at
+its cloud-base height of 2 km. Liquid water path of the cloud
+was ∼16 g m−2. The sun was in the west with a solar zenith
+angle of 45◦. Because the sun was shining behind the cloud,
+the radiometer was on the cloud’s shadowed side before the
+cloud passed over, and the illuminated side after.
+Figure 1b shows the time series of Case 1 SWS spectral
+radiances as a color contour plot. The structure of this plot
+will be similar for the other two cases, so we describe it here
+briefly. The times (T 1, etc.) indicated correspond to the
+images in Fig. 1a. The brighter colors indicate the cloudy
+period, the darker colors the cloud-free period, and the in-
+termediate colors the transition period, which obviously has
+a finite temporal (and hence horizontal) extent. The vertical
+black bands during the cloudy period are absorption bands of
+water vapor.
+Performing cuts of Fig. 1b at wavelengths of 870 and
+1640 nm (marked by arrows on the x-axis) leads to the two
+www.atmos-chem-phys.net/9/1419/2009/ Atmos. Chem. Phys., 9, 1419–1430, 2009
+
+1422 J. C. Chiu et al.: Interpretation of radiative signature in transition zones
+Fig. 1. Case 1, 18 May 2007 with a SZA of 45◦: (a) total sky im-
+ages (from TSI instrument), and (b) time-wavelength contour plot
+of SWS spectra measured from 21:35:24 to 21:40:24 UTC (300 s).
+SWS-observed zenith radiances have been normalized by the ex-
+traterrestrial solar spectrum and by cos(SZA). In (b), arrows pointed
+at the time axis correspond to the times of the sky images shown in
+(a), while arrows pointed at the wavelength axis correspond to 870
+and 1640 nm. We also see strong water vapor absorption bands at
+wavelengths of 930, 1120, 1400, and 1900 nm. (c) is time series
+of radiances at 870 and 1640 nm corresponding to two slices of (b).
+(d) is the plot of normalized radiance difference versus sum at wave-
+lengths of 870 and 1640 nm. Letters S and E indicate the start and
+end of the time series, while two thick arrows indicate the flow of
+time evolution.
+time series in Fig. 1c. During the cloud-free period, both ra-
+diances I870 and I1640 are small, and I870 is greater than I1640
+due to stronger molecular (Rayleigh) and aerosol scattering;
+neither radiance changes significantly during this period. In
+the transition period from cloud-free to cloudy, I870 and I1640
+both increase sharply and switch order.
+Figure 1d re-plots the data from Fig. 1c on the DIF vs.
+SUM plane (cf. Eqs. 2a and b). Here, one can follow the evo-
+lution from cloud-free (upper left corner) to cloudy (lower
+right corner) and back again to near the starting point; the
+arrows indicate the flow of time. The main message of this
+figure is that, in both transition periods, there is a linear rela-
+tionship between SUM and DIF. In the cloudy period, Fig. 1c
+shows three peaks of I870 and I1640 due to internal cloud
+variability; this variation causes the wandering behavior dis-
+played by the black cloudy points.
+The linear relationships shown in the two transition pe-
+riods have a similar slope. Radiances in the second transi-
+tion period are slightly higher because the spectrometer is
+viewing the illuminated side of the cloud. At the illuminated
+cloud edge, more photons are scattered into the radiometer
+than for the shadowed cloud edge in the first transition pe-
+riod. Note that this type of radiance enhancement in cloud-
+free areas is similar to what Wen et al. (2007) and Marshak
+et al. (2008) found in satellite reflectance.
+3.2 Case 2
+Case 2 involves the edge of a large cumulus cloud that just
+strikes a kind of grazing blow, and then is followed by a small
+puff of cloud; we look at the transition out of the large cloud
+and into the small puff. The large cloud (around the shad-
+owband in TSI images of Fig. 2a) moved toward the south
+with a 6 m s−1 speed at its cloud-base height of 3.5 km. Liq-
+uid water path of the cloud was ∼16 g m−2. The small puffy
+cloud approached the FOV of SWS (the center of TSI im-
+ages) at 18:54:00 and 18:54:30 UTC. The sun was near over-
+head with a SZA of 15◦. For this case, the sun illuminated
+the cloud edge in the first transition period.
+The contour plot of SWS radiances (Fig. 2b) clearly shows
+two transition periods, even before the small puff cloud was
+about to enter the FOV. Radiances I870 and I1640 in this case
+behave similar to what we have found in Case 1. First, Fig. 2c
+shows that during the clear sky period, I870 is greater than
+I1640, and neither fluctuates substantially. When clouds ap-
+proach, I870 and I1640 increase sharply. Second, for both
+transition periods there is a linear relationship between SUM
+and DIF (Fig. 2d). The SUM was slightly greater in the first
+transition period than that in the second one because of cloud
+edge illuminations. The slopes of the linear relationships are
+close.
+3.3 Case 3
+Case 3 is a low large cumulus cloud passing over; we look
+at the transitions at the end of the passage. Figure 3a shows
+that in the beginning of this case, the low cumulus cloud was
+imaged at the center of the TSI images, and high cirrus and
+altocumulus clouds were to the west. The low cumulus cloud
+moved toward the north with a 7 m s−1 speed at its cloud-
+based height of 1 km. The liquid water path retrieval is not
+available for the cloud. The sun was in the west with a SZA
+of 65◦, illuminating the cumulus cloud during the whole pe-
+riod.
+Figure 3b shows that SWS spectral radiances are higher
+(brighter colors) during the cloud’s passage, due to enhanced
+Atmos. Chem. Phys., 9, 1419–1430, 2009 www.atmos-chem-phys.net/9/1419/2009/
+
+J. C. Chiu et al.: Interpretation of radiative signature in transition zones 1423
+Fig. 2. Same as Fig. 1, but for Case 2, 27 June 2006 during
+18:52:50–18:54:50 UTC (120 s). Solar zenith angle is around 15◦.
+Note that some points of the cloud are not shown in (d) to emphasize
+points in the transition periods.
+cloud scattering. In the beginning of the cloudy period, ra-
+diance I870 is much larger than I1640, and the difference be-
+tween two gradually becomes smaller (Fig. 3c). In the tran-
+sition to the cloud-free period, radiances I870 and I1640 both
+decrease sharply and switch order back and forth. Similar to
+the previous two cases, Fig. 3d shows a linear relationship
+between SUM and DIF in the transition period.
+3.4 Radiative signature regimes
+Based on the above cases, we have found the following:
+– During cloud-free periods, radiances at 870 and
+1640 nm are small. The radiance at 870 nm is higher
+than that at 1640 nm because of stronger molecu-
+lar (Rayleigh) and aerosol scattering at shorter wave-
+lengths.
+– During transition periods from cloud-free to cloudy,
+radiances at both wavelengths increase sharply in the
+Fig. 3. Same as Fig. 1, but for Case 3, 5 September 2007 during
+22:46:01–22:48:00 UTC (120 s). Solar zenith angle for this case is
+around 65◦.
+vicinity of cloud edges. A remarkable linear relation-
+ship is found between I870−I1640 (DIF) and I870+I1640
+(SUM) at various solar zenith angles. The slopes of
+linear relationships for different transition periods are
+close, but their intercepts differ and depend on sun-
+cloud-radiometer illumination.
+– During cloudy periods, I870 and I1640 are much higher
+than those in cloud-free periods. Whether the difference
+I870−I1640 is positive or negative depends on a number
+of factors, such as aerosol and cloud optical depth, par-
+ticle and droplet size, 3-D cloud structure, surface re-
+flectance, and solar zenith angle.
+Figure 4 is a schematic plot to show the above distinct spec-
+tral signatures found in those three cases. This plot is drawn
+based on 1-D plane-parallel radiative transfer calculations.
+In this plot, we define 5 regimes on the DIF vs. SUM plane.
+These regimes are:
+– Regime 0 corresponds to cloud-free areas. It is a single
+point on the DIF vs. SUM plane.
+www.atmos-chem-phys.net/9/1419/2009/ Atmos. Chem. Phys., 9, 1419–1430, 2009

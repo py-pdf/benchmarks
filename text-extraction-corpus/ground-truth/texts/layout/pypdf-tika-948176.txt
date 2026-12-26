@@ -1,0 +1,83 @@
+                                                                                          THE GEORGE W. WOODRUFF SCHOOL OF
+                           Tech                                                                   MECHANICAL ENGINEERING
+                                                                                                Georgia   Institute  of Technology
+                                                                                                Atlanta, Georgia 30332-0405
+                                                                    ME      4182
+                                             MECHANICAL              DESIGN          ENGINEERING
+                                 NASN/UNIVERSITY                  ADVANCED             DESIGN          PROGRAM
+                                                            LUNAR STONE               SAW
+                                                              DECEMBER                1988
+                                                                    TOM CLARK
+                                                                  TODD CROKER
+                                                                     KEN      HINES
+                                                                  MIKE       KNIGHT
+                                                                  TODD WALTON
+AnEqualEducationand EmploymentOpportunityInstitulion                                                                    AUnitof theEniv_sitySystemof Georgia
+
+                                                  ABSTRACT
+         This project addresses     the problem    of cutting lunar stones    into blocks to be used
+to construct   shelters   to protect  personnel    and equipment      from harmful    solar radiation.
+         This plant will manufacture      6"X1'X2'   blocks and will be located      near the south
+pole to allow it to be in the, shade at all times.      This design uses a computer       controlled
+robot, a boulder    handler   that uses hydraulics     for movement,     a computer    system    that
+ uses 3-D vision to determine       the size of boulders,    a polycrystalline   diamond    tipped   saw
+ blade that utilizes   radiation  for cooling, and a solar tower to collect      solar energy.     Only
+ two electric  motors   are u.,;ed in this plant because     of the heavy weight of electric      motors
+ and the problem     of cooling them.     These two motors will be cooled by thermoelectric
+ cooling.   All other motors and actuators       are to be hydraulic.
+          The architectural    design for the building    as well as the conceptual      design  of the
+ machines     for cutting  the blocks   are described    in this report.
+
+CONCEPTUAL  DESIGN FOR A SYSTEM TO OUT
+LUNAR STONE INTO RADIATION  SHIELDING
+
+                                                               TABLE           OF CONTENTS
+1.0            PROBLEM                        STATEMENT                             ....................................                                       1
+               1.1              BACKGROUND                                   .....................................                                             1
+               1.2          PERFORMANCE                               OBJECTIVES                          ............................                         1
+               1.3              CONSTRAINTS                                   .....................................                                            1
+2.0           DESCRIPTION                           OF           SOLUTION                       ..................................                             3
+3.0           DETAILS                     OF           SOLUTION                        .....................................                                   5
+               3.1        STRUCTURAL                         DESIGN               OF         BUILDING                 .......................                  5
+               3.2            SAW/CUTTING                               PLANT                  ................................                                6
+                              3.2.1             Electric/Hydraulic                            Motors                ......................                     6
+                              3.2.2                  Robot                    ......................................                                           6
+                              3.2.3           Hydraulic                  Boulder               Handler                ......................                    7
+                              3.2.4                  Turntable                        ..................................                                        8
+                              3.2.5                 Sweeper                         ...................................                                         8
+                              3.2.6        Hydraulic             Pumps/Solid                  State        Motor          Cooling           ..........          8
+                              3.2.7         SoliJ         State          Cooling/Resistive                       Heating             ...............            9
+               3.3            CONVEYOR                           SYSTEM                     ..................................                                  10
+                              3.3.1              A._cepts                 Conveyor                                                                              10
+                              3.3.2               Debris                Conveyor                                                                                10
+                              3.3.3              Delivery                  Conveyor                     ...........................                             10
+                              3.3.4           Conveyor                Material              and         Design              ....................                 10
+                3.4        DIAMOND                  TIPPED               CIRCULAR                    BLADE              ......................                   1 1
+                              3.4.1                  Material                      ..................................                                            11
+                              3.4.2                  Design                     ....................................                                             11
+                              3.4.3              T_mperature                         Control                 ..........................                          12
+                3.5         VISION                COMPUTER                        SYSTEM                   ............................                          14
+                              3.5.1                 ]ETECTION                             .................................                                      14
+                              3.5.2             PLANT                COORDINATION                               .........................                        14
+                3.6        SOLAR                POWER                 (PHOTOVOLTAICS)                                 ........................                   15
+                              3.6.1             Solar             Panel              Location                 ..........................15
+                              3.6.2              Power                Requirements                           ..........................                          15
+                              3.6.3                Array                Output                  ...............................                                  15
+                               3.6.4             S_lar             Panel              Wiring                ...........................                          15
+                               3.6.5            Power              Conditioning                      Unit           ........................                     16
+                               3.6.6               Distribution                       Unit            ............................                               1 6
+
+3.7        PRODUC'flON                   RATES            .................................                  17
+3.8          CONCLUSIONS                        .....................................                        18
+3.9         RECOMMENDATIONS                              .................................                   18
+           3.9.1             Saw            ......................................                           18
+           3.9.2             Blade             .....................................                         19
+           3.9.3          Power            Supply            ................................                20
+           3.9.4        M_terial          Handling/Conveyors                    ....................         21
+ 3.10         ACKNOWLEDGEMENTS                                ...............................                22
+ 3.11           REFERENCES                       .....................................                       23
+ 3.12          GRAPH CS/FIGURES                            ................................                  25
+ 3.13       APPENDIX              1:     CALCULATIONS ..........................                             36
+ 3.14       APPENDIX              2:     ALTERNATIVES                   ..........................           43
+ 3.15      APPENDIX            3: PROGRESS REPORTS ......................                                    51
+ 3.16      APPENDIX            4: PRELIMINARY DESIGNS ....................                                   61

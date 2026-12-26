@@ -1,0 +1,355 @@
+                                                                                                                                           1
+   Gridless Evolutionary Approach for Line Spectral
+                 Estimation with Unknown Model Order
+      Bai Yan, Qi Zhao, Jin Zhang, J. Andrew Zhang, Senior Member, IEEE and Xin Yao, Fellow, IEEE
+   Abstract—Gridless methods show great superiority in line               Many methods have been proposed for frequency estima-
+spectral estimation. These methods need to solve an atomic             tion. Classical methods such as subspace methods [2] are
+l0 norm (i.e., the continuous analog of l0 norm) minimization          based on sample statistics. Their performance highly rely on
+problem to estimate frequencies and model order. Since this
+problem is NP-hard to compute, relaxations of atomic l0 norm,          a large number of snapshots and uncorrelated components.
+such as nuclear norm and reweighted atomic norm, have been             Moreover, the model order is required as a priori. With the
+employed for promoting sparsity. However, the relaxations give         development of compressive sensing theory, sparse methods
+rise to a resolution limit, subsequently leading to biased model       have been presented for frequency estimation. These methods
+order and convergence error.                                           exhibit great advantages over sub-spaced methods, such as
+   To overcome the above shortcomings of relaxation, we propose
+a novel idea of simultaneously estimating the frequencies and          robustness to noise, no requirement for model order, and
+model order by means of the atomic l0 norm. To accomplish              low requirement for snapshots. Spare methods can be divided
+this idea, we build a multiobjective optimization model. The           into grid-based and gridless types. In the grid-based type
+measurment error and the atomic l0 norm are taken as the               [3][4][5][6], the continuous frequency domain must be dis-
+two optimization objectives. The proposed model directly exploits      cretized into a finite grid, and the frequencies are restricted to
+the model order via the atomic l0 norm, thus breaking the
+resolution limit. We further design a variable-length evolutionary     this grid. Then the LSE problem is simplified to a sparse recov-
+algorithm to solve the proposed model, which includes two              ery problem. However, gridding gives rise to the well-known
+innovations. One is a variable-length coding and search strategy.      basis mismatch issue that limits the estimation accuracy. To
+It flexibly codes and interactively searches diverse solutions with    avoid gridding, the so-called gridless type [7][8][9] have
+different model orders. These solutions act as steppingstones          been proposed, which can directly operate in the continuous
+that help fully exploring the variable and open-ended frequency
+search space and provide extensive potentials towards the optima.      frequency domain.
+Another innovation is a model order pruning mechanism, which              Apart from frequency estimation, the model order should
+heuristically prunes less contributive frequencies within the          also be determined in LSE. For subspace-based methods, some
+solutions, thus significantly enhancing convergence and diversity.     popular choices based on information criterion [10][11][12]
+Simulation results confirm the superiority of our approach in          can be incorporated to estimate the model order. It may be
+both frequency estimation and model order selection.
+                                                                       challenging to derive accurate model order in non-asymptotic
+   Index Terms—Line spectral estimation, model order, gridless         regimes such as limited snapshots or low signal-to-noise-ratio
+method, multiobjective evolutionary algorithm, atomic l0 norm.
+                                                                       (SNR) [8]. Differently, sparse methods adopt sparse penalties
+                                                                       to exploit frequencies’ sparsity. Ideally, the l0 norm or atomic
+                        I. INTRODUCTION
+                                                                       l0 norm is the best choice for sparse penalty, but they incur
+LINE spectral estimation (LSE) aims at frequency esti-                 an NP-hard problem. To make this problem easily solvable,
+      mation and model order selection from measurements               the l0 norm or atomic l0 norm is usually relaxed to other
+collected as a superposition of complex sinusoids. Here, the           sparse metric, e.g., lp-norm (p ∈ (0, 1]) sparse penalty, atomic
+“model order selection” means determining the number of                norm [13], reweighted atomic-norm [14][15], Gaussian prior
+frequencies. LSE has received significant attention as a major         [16] or Gaussian-Bernoulli prior [8][17][18]. Such relaxation
+subject in signal processing fields. It has various applications,      makes sparse methods suffer from a resolution limit [14][19],
+e.g., direction-of-arrival estimation in radar and sonar [1],          i.e., the true frequencies are required to be well separated for
+channel estimation in wireless communications, and simula-             successful recovery. Consequently, the resolution limit may
+tion of atomic systems in molecular dynamics.                          lead to biased model order and frequency error.
+  Corresponding author: Jin Zhang.                                        In order to not only jointly estimate the model order and
+  B. Yan and Q. Zhao are with Guangdong Provincial Key Laboratory of   frequencies but also break the resolution limit, in this paper,
+Brain-Inspired Intelligent Computation, Department of Computer Science we propose a multiobjective LSE model. The measurement
+and Engineering, Southern University of Science and Technology, Shenzhen
+518055, China, and also with School of Computer Science and Technology, error and atomic l0 norm are taken as the two conflicting
+University of Science and Technology of China, Hefei 230027, China (email: objectives. The multiobjective setting enables the frequencies
+yanb@sustech.edu.cn; zhaoq@sustech.edu.cn).                            and model order to be simultaneously estimated. Moreover, we
+  J. Zhang and X. Yao are with Guangdong Provincial Key Laboratory
+of Brain-Inspired Intelligent Computation, Department of Computer Science exactly exploit the model order by the atomic l0 norm without
+and Engineering, Southern University of Science and Technology, Shenzhen relaxation, thus breaking the resolution limit and providing
+518055, China (email: zhangj4@sustech.edu.cn; xiny@sustech.edu.cn).    accurate model order.
+  J. A. Zhang is with Global Big Data Technologies Centre (GBDTC),
+University of Technology Sydney, NSW 2007, Australia (email: An-          The proposed multiobjective LSE model is a NP-hard prob-
+drew.Zhang@uts.edu.au).                                                lem. To solve this model, there are two issues to be addressed.
+arXiv:2106.07323v1
+[math.OC]
+14
+Jun
+2021
+
+                                                                                                                                2
+One is how to handle the atomic l0 norm without relaxation.                             II. BACKGROUND
+Another is how to find the optima from the continuous                In this section, we introduce the LSE problem at first.
+(gridless) search space without knowing the true model order      Since our work falls into the gridless type and is closely
+as a priori.                                                      related to evolutionary multiobjective optimization, we then
+  Aiming at the two issues, we design a multiobjective            provide a review of existing gridless methods and background
+variable-length evolutionary search algorithm (MVESA) to          knowledge of evolutionary multiobjective optimization.
+solve the proposed model. Here we design MVESA from the
+perspective of evolutionary algorithms, because evolutionary      A. Line Spectral Estimation
+algorithms have revealed their strong ability to handle NP-
+hard l0 problems [20][21]. To deal with the unknown model            In LSE model, the measurements Y ∈ CM×L is a su-
+order problem, we introduce a variable-length coding and          perposition of K∗ complex sinusoids corrupted by the white
+search strategy. This strategy flexibly codes diverse solutions   Gaussian noise N:
+                                                                                     K∗
+with different lengths (i.e., different model orders). Then, it                      X
+interactively searches diverse pathways (formed by solutions                   Y =       a(θk)sT k + N = AS + N,              (1)
+with different lengths) over the variable and open-ended fre-                        k=1
+quency search space. These pathways act as steppingstones         where a(θk) , [1, ejπθk, ..., ej(M−1)πθk]T is the k-th com-
+that help fully exploring the search space and provide exten-     plex sinusoid. θk ∈ [−1, 1) and sk ∈ CL×1 denote the
+sive potentials towards the optima. Furthermore, we develop a     frequency and complex amplitudes of the k-th sinusoidal
+model order pruning mechanism. This mechanism heuristically       component. The K∗ complex sinusoids constitute A =
+prunes less contributive frequencies within solutions. The        [a(θ1), a(θ2), ..., a(θK∗)] ∈ CM×K∗   . θ = [θ1, ..., θK∗ ] de-
+pruning length is set at random. Hence, solutions’ convergence    notes the frequency combination. sT  k is the k-th row of S.
+and diversity is significantly improved. Finally, when the        The number of frequencies K∗ < M, also referred as the
+iterative generation terminates, the solution providing the most  “model order”, is unknown in this paper. The goal of LSE
+desirable trade-off between the two objectives is identified as   is to estimate the model order K∗ and frequencies θ, given
+the final solution.                                               measurements Y and mapping A(θ) (i.e., θ → A).
+  Overall, this paper’s main contributions are:
+  • Multiobjective LSE model. It simultaneously estimates         B. Related Works
+     the frequencies and model order without adjusting bal-          Gridless LSE methods do not need grid discretization and
+     ancing parameters. Moreover, using atomic l0 norm suc-       work directly in the continuous frequency domain. These
+     cessfully breaks the resolution limit and provides accurate  methods need to solve an atomic l0 norm (the continuous
+     model order.                                                 analog of l0 norm) minimization problem. The atomic l0 norm
+  • Variable-length coding and search strategy. It flexibly       directly exploits sparsity and has no resolution limit, but it
+     codes solutions in different lengths and interactively       is NP-hard to compute. To make it tractable, earlier works
+     searches diverse pathways over variable and open-ended       switched to the convex atomic l1 norm (also known as nuclear
+     search space, thus fast converging to the true frequencies.  norm or atomic norm), including [22][23] for noiseless data
+     To our knowledge, it is the first time that realizes LSE     and [24][25] for noisy data. Later, several works minimized a
+     over dynamic size of frequency search space.                 covariance matrix fitting criterion [7]. They had been proved to
+  • Model order pruning mechanism. It heuristically prunes        be equivalent to atomic norm-based methods. However, due to
+     less contributive frequencies within solutions. The prun-    the convex relaxation, the above methods suffer from a serious
+     ing length is set random. Therefore, solutions’ conver-      resolution limit, i.e., the frequencies are required to be well
+     gence and diversity is both significantly improved.          separated for recovery.
+  • Empirical validation of MVESA’s performance. Results             To alleviate the resolution limit, the reweighted atomic-
+     confirm MVESA’s efficacy and better performance in           norm minimization [14][15] and the reweighted covariance
+     terms of frequency estimation and model order selection      fitting criterion [26] were reported to approximate the atomic
+     concerning to state-of-the-art methods.                      l0 norm. They brought enhanced sparsity and resolution com-
+                                                                  pared to convex atomic norm-based methods. Alternatively,
+  The rest of this paper is organized as follows. Section II      alternating projections-based gridless methods [9][27] directly
+provides background knowledge and related works. Sections         solved the atomic l0 norm minimization problem to pursue
+III and IV present the proposed multiobjective atomic l0          higher resolution. However, the convergence performance is
+model and variable-length evolutionary search algorithm, re-      not guaranteed due to unclosed or nonconvex sets[9]. Besides,
+spectively. Section V gives simulation results. Finally, section  by treating the frequencies as random variables, a few gridless
+VI concludes the paper.                                           LSE methods in Bayesian framework [8][17][18] were also
+  Notation: Bold-face letters represent vectors and matrices,     proposed to estimate frequencies.
+respectively. R and C denotes the real domain and com-               Apart from frequency estimation, model order selection is
+plex one, respectively. (·)T, (·)∗, and (·)H denote transpose,    also needed. Instead of using the atomic l0 norm, atomic norm-
+conjugate, and conjugate transpose of a vector or matrix,         based methods [14][15][22][25] exploit the model order by
+respectively.                                                     relaxed sparse metrics. This relaxation manner suffers from a
+
+                                                                                                                               3
+resolution limit, subsequently producing biased model order      atomic l0 norm of measurements Y. Specifically, define an
+and large frequency error. For covariance fitting criterion-     atomic set
+based methods [7][26], the model order is usually identified
+                                                                 A := {ȧ(θ, φ) := a(θ)φ : θ ∈ [−1, 1), φ ∈ C1×L, kφk2 = 1},
+by classic user-set threshold or information criterion methods
+                                                                                                                             (3)
+[10][11][12] a posteriori. However, it is very challenging to
+                                                                 it can be viewed as an infinite dictionary indexed by the
+derive accurate results due to inferior statistical properties
+                                                                 continuous varying parameters θ and φ. The atomic l0 norm of
+in non-asymptotic regimes (e.g., limited snapshots or SNR)
+                                                                 measurements Y, kYkA,0, is defined as the minimum number
+[8]. For alternating projections-based methods, the model
+                                                                 of atoms in A that synthesizes Y:
+order is required as a priori [9][27]. In variable Bayesian
+methods [8][17][18], the Gaussian-Bernoulli prior is employed                                    Xκ
+                                                                                 inf
+to promote sparsity. However, it is still not yet clear how          kYkA,0 =  θk,φk,ck {κ : Y =      ȧ(θk, φk)ck, θ ∈ [−1, 1),
+to determine the optimal sparse distributions in Bayesian                                        k=1
+framework [19].                                                                              kφk2 = 1, ck > 0},
+  To summarize, with suboptimal/relaxed sparsity metrics or                                      Xκ
+                                                                               = inf  {κ : Y =       a(θk)sk, θ ∈ [−1, 1)},
+priors, existing gridless methods cannot faithfully promote                       θk,sk
+                                                                                                 k=1
+sparsity and suffer from a resolution limit. Subsequently, the                                                               (4)
+estimation accuracy of model order and frequencies is limited.   where “inf” stands for infimum, φk = c−1
+                                                                                                         k sk, and ck = kskk2.
+Hence, it is expected to design a novel gridless method by          By introducing the atomic l0 norm (4), we formulate LSE
+means of the atomic l0 norm without relaxation.                  as a multiobjective optimization model
+                                                                            min f(θ, S) = (kYkA,0, kY − ASk2    F ),         (5)
+C. Evolutionary Multiobjective Optimization
+                                                                 where the two objectives, kYkA,0 and kY −ASk2      F, represent
+  Without loss of generality, we consider the multiobjective
+                                                                 the atomic l0 norm and measurement error, respectively. Each
+optimization problem (MOP)
+                                                                 solution is composed of a frequency combination θ and am-
+                min f(x) = (f1(x), ..., fm(x)),                  plitudes S. A major advantage of this model is that, the exact
+                 x
+                                                            (2)  atomic l0 norm is introduced to appropriately promote sparsity,
+               s.t. x ∈ Ω
+                                                                 thus it does not suffer from a resolution limit compared to
+where x is a candidate solution, Ω ⊆ Rq is the search space,     existing gridless methods [26][27]. Hence, estimates of model
+and f: Ω → Rm consists of m real-valued objective functions.     order and frequencies can be more accurate.
+The objectives are conflicting to each other, which means no
+solution can minimize all the objectives simultaneously.             IV. PROPOSED VARIABLE-LENGTH EVOLUTIONARY
+  Definition 1. Solution u is said to Pareto dominate solution                       SEARCH ALGORITHM
+v, i.e., u ≺ v, if and only if ∀i ∈ {1, 2, ..., m}, fi(u) 6 fi(v),  We design a variable-length evolutionary search algorithm
+and ∃j ∈ {1, 2, ..., m}, fj(u) < fj(v).                          to solve the proposed multiobjective LSE model (5). The
+  Definition 2. x∗ is said to be a Pareto non-dominate           designed algorithm includes two major innovations. One is a
+solution, if there is no other solution x ∈ Ω satisfying x ≺ x∗. variable-length coding and search strategy. It flexibly codes
+  Definition 3. All the Pareto non-dominate solutions con-       and interactively searches diverse solutions with different
+stitute Pareto optimal set, and their corresponding objective    model orders. These solutions act as steppingstones that help
+values form the Pareto front (PF).                               fully exploring the variable and open-ended frequency search
+  Evolutionary algorithms [28][29] have been proposed to         space and provide extensive potentials towards the optima.
+simultaneously optimize the multiple conflicting objectives      Another innovation is a model order pruning mechanism.
+in MOPs. These algorithms are available to various problem       It heuristically prunes less contributive frequencies within
+structures (e.g., non-convex, non-linear) and can obtain a set of the solutions. The pruning length is set at random. With
+Pareto non-dominate solutions with different trade-off among     this mechanism, solutions’ convergence and diversity can be
+the multiple objectives in a single run.                         significantly enhanced.
+      III. PROPOSED MULTIOBJECTIVE LSE MODEL                     A. Overall Framework
+  To simultaneously estimate frequencies and model order,           The workflow of the proposed MVESA is shown in Al-
+we naturally formulate the LSE model (1) as an MOP. The          gorithm 1. MVESA starts with initialization. A number of
+measurment error and the atomic l0 norm are taken as two con-    N frequency combinations with different model orders are
+flicting objectives. Our formulation holds two advantages: 1)    generated at random. Their corresponding amplitudes are
+frequencies and model order can be simultaneously estimated      recovered via the least square method (will be detailed in
+without adjusting any balancing parameter; 2) the model order    equation (7), Section IV-B). The N frequency combinations
+is exactly exploited by the atomic l0 norm without relaxations,  and amplitudes compose the initial solution set PG, where G is
+hence breaking the resolution limit.                             the generation counter. PG is evaluated by model (5). Iterative
+  For clarity, we first profile the atomic l0 norm before giving generations follow the initialization. In each generation, the
+our proposed model. We follow the research [30] to define the    following steps are executed:
+
+                                                                                                                                 4
+Algorithm 1 Pseudo-code of MVESA                                                -0.83 -0.5  0.2  0.65
+ Input: mapping A(θ), measurements Y, empty archive RG
+ Output: θ                                                                      -0.56 -0.31 0.2  0.5   0.6
+ 1: G = 1;                                                                      -0.73 -0.5 -0.2   0   0.24  0.3  0.45
+ 2: PG ←Initialization(A(θ), Y);
+ 3: while “stopping criterion not met” do
+ 4:     PG ←Tournament Selection(PG);                              Fig. 1. Variable-length coding of frequency combinations. Each row repre-
+ 5:     Q ←Variable-length Search(PG);                             sents a frequency combination.
+ 6:     PG ←Environmental Selection(PG S        Q, A(θ) , Y);
+ 7:     (PG, RG) ←Archiving&Model Order Pruning(PG,
+                                                                   taken as the knee. Finally, MVESA returns the knee solution’s
+    RG, A(θ), Y);
+                                                                   frequency combination as the output.
+ 8:     G = G + 1;
+                                                                     Core components of MVESA, i.e., the variable-length cod-
+ 9: end while
+                                                                   ing and search, archiving and model order pruning, are detailed
+10: θ ←Knee Solution Identification(RG);
+                                                                   below.
+   Step 1, tournament selection. The well-known binary tour-       B. Variable-length Coding and Search
+nament selection operator [31] is employed to select more            The true model order is unknown in advance. Obtrusively
+effective initial solutions as parents. These parents will be used using a predefined fixed-length (fixed model order) coding
+to produce offspring solutions in the next step.                   would lead to sub-optimal, deteriorating LSE performance. To
+   Step 2, variable-length search. With obtained parents, a        handle this, we naturally introduce a variable-length coding
+modified variable-length crossover (will be detailed in Sec-       strategy to represent solutions with diverse possible model
+tion IV-B) and the polynomial mutation operator [32] are           orders, offering tremendous flexibility. To our knowledge, it
+introduced to produce N new frequency combinations with            is the first time that realizes direct LSE over dynamic size of
+different model orders. New frequency combinations’ ampli-         frequency search space.
+tudes are recovered by the least square method. The new              In the variable-length coding strategy, we code each solution
+frequency combinations and their amplitudes make up the            by a variable-length representation
+offspring solution set QG. QG’s fitness is calculated by model
+(5).                                                                         P = {(θ1, S1), ...(θn, Sn), ..., (θN , SN)},
+   Step 3, environmental selection. The environmental selec-                θn = [θn1, θn2, ..., θndn ] ∈ R1×dn,               (6)
+tion operator of NSGA-II [33] is applied to select N better (in             Sn ∈ Cdn×L,
+terms of convergence and diversity) solutions from PG S      Q.
+These N solutions reform PG.                                       where the population P consists of N solutions, (θn, Sn) is
+   Step 4, archiving and model order pruning. We set an            the n-th solution, and dn is the length (model oder) of the
+external archive RG to collect the best solutions with each        n-th solution. The variable-length is reflected by solutions
+                                              SG
+possible model order found so far (i.e., from   G=1 PG). This      with different dns. The model order could be evolved towards
+archive avoids missing optimal solutions during iterations. RG     the ground-truth during evolutionary search. Fig. 1 gives an
+is firstly updated with elite solutions PG. The solutions that     example of frequency combinations. Each row indicates a
+newly join RG at the current generation are denoted as new-        frequency combination, where frequencies are sorted in an
+comers. We design a novel model order pruning mechanism to         ascending order, and the number of lattices is the model order.
+significantly improve the archive’s convergence and diversity.       Once a θ is obtained by the initialization or evolutionary
+Specifically, for each newcomer, this mechanism heuristically      search, we can employ a simple-yet-effective least square
+prunes its less contributive frequencies. Then, the pruned         method to solve minS kY−ASk2 and acquire the correspond-
+newcomer’s amplitudes are recovered by the least square            ing amplitudes S:
+method. With pruned newcomers’ frequency combiantions and                              S = (AT A)−1AT Y.                       (7)
+amplitudes, the fitness of pruned newcomers is obtained by
+model (5). Finally, archive RG and population PG are updated       Therefore, the task of LSE becomes to find the frequency
+with the pruned newcomers.                                         combination as accurately as possible.
+   Once the iterative generation terminates, we identify the         To find the optimal frequency combination, we should
+knee solution from archive R as the final solution. This is        discreetly design evolutionary search operators. Since mutation
+because the knee solution has the maximum marginal rates of        have no concern with solution’s lengths, we employ the clas-
+return, that is, an improvement in one objective would lead to     sical polynomial mutation [32] to perturb solutions. However,
+a severe degradation in another. It provides an attractive trade-  traditional crossover operators cannot be incorporated because
+off between the two objectives [34], and the efficacy has been     they are only designed for fixed-length coding. Recently,
+empirically confirmed in Section V-B1. Here we employ the          quite a few variable-length crossover operators have been
+kink method [35] to identify the knee solution, by which the       proposed [36], e.g., cut and splice, spatial, and similarity-based
+solution with the largest slope variance over the obtained PF is   operators. Cut and splice operators are the most disruptive.
+...
+
+                                                                                                                                     5
+       Parent   -0.56 -0.2                                          gence and diversity. Archiving refers to using the external
+            1         -0.31 0.2   0.5   0.6
+   (a)                                                              archive R to collect the best solutions with each possible
+       Parent   -0.73 -0.5  -0.2   0    0.24  0.3  0.45
+                                                                    model order found during iteration. It avoids missing opti-
+                  Subset 1 Subset 2                     Subset 4    mal solutions. Furthermore, the convergence and diversity of
+                                         Subset 3
+                                                                    archive solutions can be well maintained. Model order pruning
+       Parent 1       -0.5  -0.31       0 0.24            0.6       aims to prune less contributive frequencies within solutions,
+   (b)                                                              thus reducing solutions’ redundancy andredundancy enhancing
+       Parent   -0.73  0.5   0.2         2    0.3   0.45            the convergence perofrmance.
+                  Subset 1 Subset 2      Subset 3       Subset 4       The motivation of designing model order pruning step is as
+                                                                    follows. The variable-length search is very likely to produce
+                  Subset 1 Subset 2      Subset         Subset
+                                                                    long solutions. These solutions may include both close-to-
+        Child 1       -0.5   0.2        0 0.24                      optimal frequencies and spurious ones. It is necessary to prune
+    (c)                                                             the spurious frequencies and push overlong solutions towards
+                -0.73  0.5               2 4  0.3   0.45  0.6
+        Child 2 -0.56 -0.31                                         the optima. Generally, close-to-optimal frequencies possess
+                  Subset 1 Subset 2      Subset 3       Subset 4    higher power than the spurious ones do. Motivated by this,
+                                                                    we design the model order pruning mechanism to heuristically
+        Child 1 -0.56 -0.31  -0.2 0.2                               get rid of frequencies with lower power, so that the frequency
+                      -0.2        0.5
+    (d)                                                             combination’s redundancy is greatly reduced and the resulted
+        Child 2 -0.73 -0.5    3    0    0.24  0.3  0.45   0.6       solution length approaches the true model order.
+                                                                       The pseudo-code of archiving and model order pruning is
+Fig. 2. Variable-length crossover. (a) Link the most similar counterparts shown in Algorithm 2. It includes three operations: archiving,
+between the two parents by black oblique lines. (b) Align the two parents,
+and segment the two parents into n̄ + 1 paired subsets by n̄ red dotted lines, model order pruning, and update.
+where n̄ = 3 is the number of crossover points. (c) Crossover within each Archiving (lines 2-5 of Algorithm 2). We aim to collect
+even paired subsets, respectively. (d) Glue subsets to produce two offsprings. the best solutions with each possible model order so far and
+                                                                    store them into archive RG. For clarity, we denote the Pareto
+                                                                    non-dominate solutions of population PG as elite solutions. As
+Spatial operators are the least disruptive but can only be ap-
+                                                                    depicted in Fig. 3(a), we put the archive solutions and elite
+plied to specific problems with spatial components. Similarity-
+                                                                    solutions together. For each pair of archive and elite solutions
+based operators are less disruptive by preserving common
+                                                                    with the same length, we replace the archive solution by the
+sequences and allowing only differences to be exchanged or
+                                                                    elite one only if this archive solution is dominated by the elite
+removed. Thus, we modify a similarity-based operator, i.e.,
+                                                                    one. Thereafter, the solutions that newly join the archive are
+the synapsing variable-length crossover [37], and incorporate
+                                                                    denoted as newcomers.
+it into our work.
+                                                                       For example, in Fig. 3(a), the archive solution d and the
+   We modify the synapsing variable-length crossover by ran-
+                                                                    elite solution c has the same model order. d is dominated by
+domly selecting the number of crossover points. This modifi-
+                                                                    c, so we replace d in archive by c, enhancing the conver-
+cation helps maintain good diversity of solutions. The process
+                                                                    gence performance. In this way, we determine all newcomers
+is exhibited in Fig. 2, which involves two steps:
+                                                                    {a, b, c}. With the archiving mechanism, solutions with the
+   1) Aligning parents. As displayed in Fig. 2(a), black oblique
+                                                                    best performance for each possible length can always be
+lines link the lattice of one parent to a counterpart of another
+                                                                    reserved, thus the convergence and diversity of solutions is
+parent, such that the linked two lattices are the most similar
+                                                                    both improved.
+with respect to each other. The similarity is measured by the
+                                                                       Model order pruning (lines 7-12 of Algorithm 2). We
+Euclidean distance. Based on the links, we can align the two
+                                                                    execute this operation to reduce the redundancy of newcomers,
+parents, as shown in Fig. 2(b).
+                                                                    as exhibited in Fig. 3(b). Assume x ∈ {a, b, c} is a newcomer,
+   2) Executing n̄-point crossover. We randomly choose the
+                                                                    x corresponds to the decision variable (θ, S), and the model
+number of crossover points n̄ for maintaining diversity. Here,
+                                                                    order of x is K̂, we prune the frequency combination θ by
+n̄ is a random integer value between 1 and the length of the
+                                                                    three steps:
+shorter parent. With n̄ crossover points (red dotted lines in
+                                                                       1) Calculating each frequency’s power by averaging the
+Fig. 2(b)), the two parents are segmented into n̄ + 1 paired
+                                                                    power over multiple snapshots
+subsets. According to the principle of n̄-point crossover, each
+even paired subsets exchange affiliations, respectively. For                             vuut L
+                                                                                            X
+example, in Fig. 2(c), the second paired subsets {−0.31} and                        pi =        |Sil|2, i = 1, 2, ..., K̂,         (8)
+{−0.2} exchange their affiliations; so does the fourth paired                               l=1
+subsets {0.6} and {}. Finally, subsets are glued to produce         where pi is the i-th component’s power of newcomer x, Sil
+two offsprings with different lengths, as depicted in Fig. 2(d).    is the i-th row and l-th column element of S.
+                                                                       2) Sorting the K̂ frequencies’ powers in descending order:
+C. Archiving and Model Order Pruning Mechanism
+                                                                                         pi1 > pi2 > ... > piK̂ ,                  (9)
+   We propose a novel archiving and model order pruning
+mechanism, which tremendously enhances solutions’ conver-           where i1,i2,...,iK̂ is a permutation of {1, 2, ..., K̂}.
+-0.56

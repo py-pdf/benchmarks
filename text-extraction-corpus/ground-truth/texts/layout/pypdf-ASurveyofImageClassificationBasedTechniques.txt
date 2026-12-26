@@ -1,0 +1,281 @@
+                                                                                           International Journal of Engineering Research & Technology (IJERT)
+                                                                                                                                       ISSN: 2278-0181
+                                                                                                                          Vol. 2 Issue 9, September - 2013
+                                      A Survey of Image Classification Based Techniques
+                                          Pragati Shrivastava, Prof.Gaurav Shrivastava, Prof.Piyush Singh
+                                             Department Of Computer Science and Engineering
+                                        RKDF Institute Of Science and Technology, Bhopal (India)
+                                    Abstract                                    comprised of a mosaic of pixels, every of which fit in
+             Classification of image is fundamental step of the                 to a fussy theme, and is fundamentally a thematic
+             remote sensing applications which is to extract useful             "map" of the original image.
+             geographic information from raw image data. Many
+                                                                                Procedures of Classification:
+             new methods for remote sensed classification have
+             been developed such as machine learning support                    Classification can be done in three types
+             vector machine (SVM) neural network, fuzzy set,
+                                                                                (a) Supervised: Requires “training pixels”, pixels where
+             genetic algorithm and Artificial intelligence. Though              together the spectral principles and the class is known.
+             these method may have higher accuracies than
+             conventional classifiers. However, there is still a vast           (b) Unsupervised: No extraneous data is used: classes
+             scope for further increases in classification accuracies           are determined purely on difference in spectral values.
+             so that the results can satisfy most of the applications.
+                                                                                (c)   Hybrid:    Use    unsupervised     and   supervised
+                                                                                classification together.
+             1. Introduction
+                                                                                          Support vector machines (SVMs) are a
+             Remote sensing image classification is a prerequisite              supervised non-parametric statistical learning technique
+             for remote sensing applications, like thematic mapping,            made on the underlying data distribution. In its original
+             forest management, urban planning, disaster warning                formulation [1] the method is presented with a set of
+             and     assessment,     military    target   recognition,          labeled data instances and the SVM training algorithm
+             environment monitoring,. Classification of image is                aims to find a hyper plane that separates the dataset into
+             fundamental process of remote sensed classification.               a discrete predefined number of classes in a fashion
+             Conventional classifiers include Mahalanobis distance,             consistent with the training examples. The term optimal
+             utmost likelihood, least distance, the neural network              separation hyper plane is used to refer to the decision
+             classifier, a decision tree classifier etc. Many new               boundary that minimizes misclassifications, acquired in
+             methods for remote sensed classification have been                 the training phase. Learning means to the iterative
+             developed such as machine learning support vector                  process of finding a classifier with optimal decision
+             machine (SVM ,)neural network, fuzzy set, genetic                  boundary to      separate   the   training   patterns  (in
+             algorithm and Artificial intelligence. This paper                  potentially high-dimensional space) and then to
+             reviews the relatively newer approaches in remote                  separate simulation data under the same configurations
+             sensed classification which include SVM, fuzzy sets                (dimensions) [2].
+             and Artificial Intelligence.
+                                                                                          Artificial Intelligence (AI) techniques have
+             Image Classification: Uses the spectral information                been increasingly incorporated in the classification of
+             represented by the digital numbers in one or more
+                                                                                remote sensing images. As a bottom-up approach,
+             spectral bands, and tries to find each individual pixel
+             based on this spectral knowledge. The objective is to              Swarm Intelligence (SI) is actually a complex multi-
+             allocate every pixel in the image to particular classes or         agents    system,   consisting    of   numerous    simple
+             themes (e.g. water, coniferous forest, deciduous forest,           individuals (e.g., ants, birds, etc.), which exhibit their
+             corn, wheat, etc.). The ensuing classified figure is               swarm      intelligence    through     cooperation     and
+IJERTV2IS90779                                                       www.ijert.org                                                             1987
+IJERT
+IJERT
+
+                                                                                          International Journal of Engineering Research & Technology (IJERT)
+                                                                                                                                     ISSN: 2278-0181
+                                                                                                                         Vol. 2 Issue 9, September - 2013
+             competition among the individuals. Although there is              that the FTSVM is a very effective classifier for
+             typically no centralized control dictating the behavior           multispectral remotely sensed images. With this, the
+             of   the  individuals,   the   accumulation    of   local         misclassified pixels are reclassified; consequently, the
+             interactions in time often gives rise to a global pattern,        problem of misclassification in the traditional SVM
+             SI has currently become a hot topic in artificial                 methods is thus solved to a certain extent, particularly
+             intelligence research, and it has succeeded in solving            for those pixels located at the boundary of between
+             problems such as traveling salesman problems, data                classes.
+             clustering, combination optimization, network routing,
+             rule induction, and pattern recognition. However, using                     Junfei Chen, Jiameng Zhong, State Key
+             SI in remote sensing classification is a fairly new               Laboratory    of   Hydrology-Water       Resources    and
+             research area and needs much more work to do.                     Hydraulic Engineering, Hohai University [4] proposed
+                                                                               a new integrated model is put forward for selecting 3PL
+                                  2.  BACKGROUND                               providers based on support vector machine (SVM) and
+                                                                               fuzzy analytic hierarchy process (FAHP). In the first
+             In the last few years, attention has been drawn to the            stage, the support vector machine (SVM) is used to
+             support vector machine (SVM) for remotely sensed                  classify the primary 3PL provider samples into four
+             data classification. Huang and Dixon applied the SVM              types which are admirable, good, medium and bad
+             classification to the Landsat Thematic Mapper (TM)                correspondingly. Then we can find the outstanding
+             image classification and compared the results with the            samples which are the candidates for the second stage
+             maximum likelihood classifier (MLC), the neural                   selection. In the next phase, the FAHP is used to
+             network classifier, and the decision tree classifier. In          evaluate the selected excellent samples in the primary
+             SVM classification, the accuracy is affected by whether           phase, so we can obtain the sorting results for the
+             the  training data     can provide     a   representative         excellent samples and the optimal samples. The method
+             description of each class or not, etc. In general, the            separates 3PL provider selection into two stages. SVM
+             more the number of “pure” training pixels, the higher             is used in the first stage to classify all the enterprises to
+             the classification accuracy which can be obtained.                be elected. Then fuzzy AHP is adopted to estimate the
+             However, due to low image resolution, complexity of               excellent enterprises which were selected in the first
+             ground substances, diversity of disturbance, etc., many           stage. Compared with the traditional method, the model
+             mixed pixels exist in a remotely sensed image [3].                based on SVM-FAHP can improve the selection
+                                                                               efficiency and reduce the computational cost during
+                               3.  RELATED WORK                                decision-making process and the cost of information
+                                                                               collection. The FAHP model can solve the uncertainty
+             Hua Zhang, Wenzhong Shi, and Kimfung Liu, [3]                     problem effectively when converting the qualitative
+             present a novel fuzzy-topology integrated support                 case to quantitative ones. The example study shows
+             vector machine (SVM) (FTSVM) classification method                that the SVM-FAHP model is feasible and effective.
+             for remotely sensed images based on the standard                  The    research   can   provide    decision-making     for
+             SVM. Induced threshold fuzzy protocol is included into            enterprises to select 3PL providers.
+             the standard SVM. Two different experiments were
+             performed to evaluate the performance of the FTSVM                          Giorgos Mountrakis, Jungho Im, Caesar Ogole
+             technique,   in   assessment    with   standard    SVM,           [5] studied a wide range of methods for analysis of
+             maximum likelihood classifier (MLC), and fuzzy-                   airborne- and satellite-derived imagery continues to be
+             topology-integrated    MLC.    The    FTSVM      method           proposed    and    assessed.   SVMs     are   particularly
+             performs better than the standard SVM and other                   appealing in the remote sensing field due to their ability
+             methods in terms of classification exactness, thus                to generalize well even with limited training samples, a
+             providing a successful classification method for                  frequent restriction for remote sensing applications.
+             remotely sensed images. FTSVM when compared with                  Though,     they   also   experience    from   parameter
+             the standard SVM, MLC, and FTMLC, the FTSVM                       assignment problem that can significantly affect
+             obtains a comparatively high accuracy. These evince               obtained results. SVM classifiers, characterized by self-
+IJERTV2IS90779                                                      www.ijert.org                                                             1988
+IJERT
+IJERT
+
+                                                                                          International Journal of Engineering Research & Technology (IJERT)
+                                                                                                                                    ISSN: 2278-0181
+                                                                                                                        Vol. 2 Issue 9, September - 2013
+             malleability, swift learning pace and limited needs on                              Qiu Zhen Ge, Zhang Chun Ling ,Li.
+             training size have proven a fairly reliable methodology           Qiong, Xin Xian Hui, Guo Zhang [8] presented the
+             in intelligent processing of data acquired through                image categorization problem as an image texture
+             remote sensing. Past applications of the technique on             learning problem by viewing an image as a collection
+             equally real-world data and simulated environments                of regions, each obtained from image segmentation. An
+             have shown that SVMs exhibit superiority over most of             approach performs an helpful quality mapping through
+             the alternative algorithms.                                       a   chosen    metric   distance   function.   Thus    the
+                                                                               segmentation problem becomes solvable by a regular
+                      Zhibin Liu, Haifen Yang, Shaomei Yang,                   categorization algorithm. Sparse SVM is adopted to
+             North China Electric Power University, Baoding City,              radically decrease the regions that are needed to
+             China[6] overcame the shortcoming of traditional linear           classify images. The chosen regions by a sparse SVM
+             SCDA assessment method, proposes an enhanced                      estimated to the target concepts in the traditional
+             support vector machine (SVM) evaluating method                    diverse   density    framework.     Thus,    the   SVM
+             based on the multistage dynamic fuzzy decision, takes             classification approach was found very promising for
+             the multistage lively fuzzy judgment as the sampling              Image Analysis. It has been shown that it can produce
+             establishment, uses the SVM principle to begin                    comparable or even better results than the Nearest
+             evaluation model. This technique not only can exert the           Neighbour for supervised classification. A very good
+             single advantages of multi-layer SVM classifier, but              feature of SVMs is that only a small training set is
+             also trounce the difficulty of looking for the high grade         needed to provide very good results, because only the
+             training sample data. The accuracy and generalization             support vectors are of importance during training.
+             ability of SVM is excellent relatively, because the
+             model is based on the principle of structural risk                         Farid   Melgani,     Lorenzo    Bruzzone     [9]
+             minimization, It solves the problem of "more learning"            considered the problem of the classification of hyper
+             and "less learning", gains the overall optimum solution,          spectral remote sensing images by support vector
+             and overcomes the deficiency of neural network can                machines (SVMs). First, we suggest a hypothetical
+             only get partial optimal solution.                                conversation and experimental analysis aimed at
+                                                                               understanding and assessing the potentialities of SVM
+                      Yan LI, Li YAN, Jin LIU [7] explained the                classifiers in hyper dimensional feature spaces. Thus,
+             changes in remote sensing classification from two                 the considered dataset allow to identify the following
+             aspects:  basic   thought    and   new    categorization          three properties: 1) SVMs are much more effective than
+             algorithms. The basic consideration of remote sensing             other conventional nonparametric classifiers (i.e., the
+             classification has changed from per-pixel multispectral-          RBF neural networks and the K-nun classifier) in terms
+             based    approaches     to    multiscale    object-based          of categorization accurateness, computational time, and
+             approaches. New categorization algorithms contain                 constancy to parameter setting; 2) SVMs seem more
+             support vector machine, fuzzy clustering, algorithm               effective than the traditional pattern recognition method
+             evolutionary algorithm, as well as Artificial Neural              that   is  based    on    the   blend    of   a   feature
+             Networks. This is lead to the development in remote               extraction/selection procedure and a conventional
+             sensing image classification in the past decade,                  classifier.
+             including the multi scale object-based approaches and
+             some new categorization algorithms like, SVM, fuzzy                                 Osama Abu Abbas et al. [10] are
+             clustering algorithm, EA, ANNs. The truth that the data           intended to study and compare different data clustering
+             types and contractors are far more than the past made             algorithms. The algorithms underneath investigation
+             us understands the real world improved. However, the              are:     hierarchical clustering algorithm, k-means
+             immense challenge is how to use these multisource                 algorithm,    expectation    maximization      clustering
+             imagery (multispectral, hyper spectral, radar, LIDAR to           algorithm and self-organizing maps algorithm. All
+             optical infrared sensors) to improve the classification           these algorithms are evaluated as per the following
+             accuracy in order to boost the remote sensing                     factors: number of clusters, size of dataset, type of
+             application.                                                      dataset and type of software used.
+IJERTV2IS90779                                                     www.ijert.org                                                             1989
+IJERT
+IJERT
+
+                                                                                          International Journal of Engineering Research & Technology (IJERT)
+                                                                                                                                     ISSN: 2278-0181
+                                                                                                                         Vol. 2 Issue 9, September - 2013
+                               FSVM is used to enhance the SVM in               processing as well as land-cover classification. Many
+             reducing the effect of outliers and noises in data points          researchers had used the fuzzy approaches together
+             and is suitable for applications, in which data points             with SVM. FSVM is used to enhance the SVM in
+             have unmodeled characteristics [11]. Combing the                   reducing the effect of outliers and noises in data
+             advantages of statistical learning framework and the               points and is suitable for applications, in which data
+             fuzzy basis function inference system, Chiang and Hao              points have unmodeled characteristics. Combing the
+             [11] proposed an SVM-based fuzzy inference system                  advantages of statistical learning framework and the
+             which provides reliable performance in the cases of                fuzzy basis function inference system, Chiang and Hao
+             classification and prediction. Tsujinishi and Abe [12]             [11] proposed an SVM-based fuzzy inference system
+             discuss unclassifiable regions for multiclass problems             which provides reliable performance in the cases of
+             which were resolved using fuzzy LS-SVMs. Fuzzy                     classification and prediction. Tsujinishi and Abe [12]
+             topology is generalized from ordinary topology by                  discuss unclassifiable regions for multiclass problems
+             introducing the concept of membership value in a fuzzy             which were resolved using fuzzy LS-SVMs. Fuzzy
+             set.                                                               topology is generalized from ordinary topology by
+                                                                                introducing the concept of membership value in a
+                      Lin and Wang offered Fuzzy support vector                 fuzzy set. The fuzzy-topology has been developed,
+             machines.    The    FSVM      that  imposes     a   fuzzy          which    provides    an   elementary     tool   for   the
+             membership to each input point such that different                 development of fuzzy classification. The evaluation
+             input points can make different contributions to the               method that unifies the multi-layer SVM classifier and
+             learning of decision surface. By setting different types           the expert fuzzy judgment divides into 3 stages. First,
+             of fuzzy membership, they can easily apply FSVM to                 they use the expert fuzzy judgment to evaluate, and
+             solve different kinds of problems. This extends the                obtain the massive samples; then establish the SVM
+             application horizon of the SVM [13]. SVM is a                      model through the training samples; finally, use the
+             powerful tool for solving classification difficulties;             multi-layer SVM classifier system to carry on the
+             however there are still some limits of this theory. For            evaluation.
+             each class, they can easily check that all training points
+             of this class are treated uniformly in the theory of               PSO in remote sensing
+             SVM.     In    many     real-world    applications,   the
+                                                                                Recently, Artificial Intelligence (AI) techniques have
+             consequences of the training points are unusual. It is
+                                                                                been increasingly incorporated in the classification of
+             frequently that a few training points are more important
+                                                                                remote sensing images [16]. As a bottom-up approach,
+             than others in the classification problem. It would
+                                                                                Swarm Intelligence (SI) is actually a complex multi-
+             require that the meaningful training points must be
+                                                                                agents   system,   consisting    of  numerous     simple
+             classified correctly and would not care about some
+                                                                                individuals (e.g., ants, birds, etc.), which exhibit their
+             training points like noises whether or not they are
+                                                                                swarm     intelligence    through     cooperation    and
+             misclassified.
+                                                                                competition among the individuals. Although there is
+             SVMs         with                                                  typically no centralized control dictating the behavior
+             Fuzzy                                                              of  the   individuals,   the   accumulation    of   local
+                                                                                interactions in time often gives rise to a global pattern,
+             Support vector machine (SVM) is a learning machine                 SI has currently become a hot topic in artificial
+             that  seeks    the  best   compromise     between     the          intelligence research, and it has succeeded in solving
+             complexities of the model and learning ability                     problems such as traveling salesman problems, data
+             according to the limited sample information, it is                 clustering, combination optimization, network routing,
+             suitable for the machine learning in small samples                 rule induction, and pattern recognition [17], [18], [19],
+             circumstances,    and    overcomes     the   insufficient          [20], [21] and [22]. However, using SI in remote
+             problem of typical negative type data [14][15]. Various            sensing classification is a fairly new research area and
+             fuzzy set theories have been used to deal with fuzzy               needs much more work to do.
+             classification problems in remote sensing and image
+IJERTV2IS90779                                                      www.ijert.org                                                             1990
+IJERT
+IJERT
+
+                                                                                           International Journal of Engineering Research & Technology (IJERT)
+                                                                                                                                      ISSN: 2278-0181
+                                                                                                                          Vol. 2 Issue 9, September - 2013
+                                      4. CONCLUSION                             on Remote Sensing Images Based on SVM”, The
+                                                                                International Archives of the Photogrammetry, Remote
+             Here in this paper a review of all the papers based on             Sensing and Spatial Information Sciences. Vol.
+             image classification is given. Fuzzy topology based                XXXVII. Part B2. Beijing 2008.
+             integrated support machine is given in the paper along             [9] Farid Melgani, Lorenzo Bruzzone “Classification of
+             with the optimization of SVM using particle swarm                  Hyper spectral Remote Sensing Images With Support
+             optimization. Fuzzy topology based integrated support              Vector Machines”, IEEE Transactions on Geosciences
+             machine is an efficient technique but with the                     And Remote Sensing, Vol. 42, No. 8, August 2004.
+             optimization of SVM the algorithm performs better and
+             accuracy of classification rate increases.                         [10] C. F. Lin and S. D. Wang, “Fuzzy support vector
+                                                                                machines,” IEEE Transaction Neural Network, vol. 13,
+                                    5. REFERENCES                               no. 2, pp. 464–471, Mar. 2002.
+             [1]Vapnik, V., “Estimation of Dependences Based on                 [11] J. H. Chiang and P. Y. Hao, “Support vector
+             Empirical Data”, 2nd edition, Information Science &                learning mechanism for fuzzy rule-based modelling: A
+             Statistics,  pp.   5165–5184,     (English    translation:         new approach,” IEEE Transaction on Fuzzy System,
+             Springer Verlag, New York, 1982).                                  vol. 12, issue 1, pp. 1–12, Feb. 2004.
+             [2] Zhu, G., and Blumberg, D.G. “Classification using              [12] D. Tsujinishi and S. Abe, “Fuzzy least squares
+             ASTER data and SVM algorithms;: The case study of                  support vector machines for multiclass problems,”
+             Beer Sheva, Israel”, Remote Sensing of Environment,                Neural Network., vol. 16, no. 5/6, pp. 785–792, Jun. /
+             vol.80, issue 2, pp. 233–240, 2002.                                Jul. 2003.
+             [3] Hua Zhang, Wenzhong Shi, and Kimfung Liu                       [13] C. Warrender, and S. Forrest, "Detecting intrusions
+             “Fuzzy-Topology-Integrated Support Vector Machine                  using    system    calls:  alternative   data    models,"
+             for Remotely Sensed Image Classification”, IEEE                    Proceedings     of   the    IEEE     Computer     Society
+             Transactions on Geosciences And Remote Sensing,                    Symposium on Research in Security and Privacy, vol.
+             Vol. 50, No. 3, March 2012.                                        6, no. 5, pp. 133-145, 1999.
+             [4] Junfei Chen, Jiameng Zhong “An Integrated SVM                  [14] C.J.C. Burges, "A tutorial on support vector
+             and Fuzzy AHP Approach for Selecting Third Party                   machines for pattern recognition," Data Mining and
+             Logistics    Providers”,     Electrotechnical     Review           Knowledge Discovery, vol. 2, no. 2, pp. 121-127, 1998.
+             (Electrical Review), ISSN 0033-2097, R. 88 NR                      [15] F. Wang, "Fuzzy supervised classification of
+             9b/2012.                                                           remote    sensing   images,"    IEEE    Transaction    on.
+             [5] Giorgos Mountrakis, Jungho Im, Caesar Ogole                    Geoscience and Remote Sensing, vol. 28, issue 2, pp.
+             “Support vector machines in remote sensing: A                      194-201, Mar. 1990.
+             Review”, ISPRS Journal of Photogrammetry and
+                                                                                [16] Stathakis D, and Vasilakos A. “Comparison of
+             Remote Sensing, vol. 66, issue 2, pp. 247-259, 2011.
+                                                                                computational      intelligence    based    classification
+             [6]   Zhibin   Liu,   Haifen    Yang,   Shaomei     Yang           techniques    for   remotely    sensed    optical   image
+             “Integration of Multi-layer SVM Classifier and                     classification”, IEEE Transaction on. Geoscience and
+             Multistage    Dynamic     Fuzzy     Judgment     and   Its         Remote Sensing, vol. 44, issue 8, pp. 2305―2318,
+             Application in SCDA Measurement”, Journal of                       2006.
+             Computers, Vol. 4, No. 11, November 2009.
+                                                                                [17] Machado Th R, and Lopes H S. “A Hybrid Particle
+             [7] Yan LI, Li YAN, Jin LIU “Remote Sensing Image                  Swarm Optimization Model for the Traveling Salesman
+             Classification Development in the Past Decade”,                    Problem”, Proceedings of the International Conference in
+             Proceedings of SPIE Vol.7494 74941D-1, pp. 338-343,                Coimbra, pp. 255―258Portugal: Springer, 2005.
+             2009.
+                                                                                [18] Kennedy J. “Stereotyping: improving particle
+             [8] Qiu Zhen Ge, Zhang Chun Ling ,Li. Qiong, Xin                   swarm     performance     with   cluster   analysis”,   In
+             Xian Hui , Guo Zhang “High Efficient Classification
+IJERTV2IS90779                                                       www.ijert.org                                                             1991
+IJERT
+IJERT

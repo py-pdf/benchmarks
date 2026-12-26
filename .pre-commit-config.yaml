@@ -10,11 +10,11 @@ repos:
     -   id: check-yaml
     -   id: debug-statements
     -   id: end-of-file-fixer
-        exclude: results/
+        exclude: results/|ground-truth/texts/
     -   id: trailing-whitespace
-        exclude: results/
+        exclude: results/|ground-truth/texts/
     -   id: mixed-line-ending
-        exclude: results/
+        exclude: results/|ground-truth/texts/
     -   id: check-added-large-files
         args: ['--maxkb=1000']
 -   repo: https://github.com/astral-sh/ruff-pre-commit

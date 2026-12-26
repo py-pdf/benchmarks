@@ -1,0 +1,128 @@
+                The Double Ratchet Algorithm
+             Trevor Perrin (editor)               Moxie Marlinspike
+                             Revision 1, 2016-11-20
+Contents
+1. Introduction                                                                       3
+2. Overview                                                                           3
+    2.1. KDF chains . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       3
+    2.2. Symmetric-key ratchet . . . . . . . . . . . . . . . . . . . . . . . .        5
+    2.3. Diffie-Hellman ratchet. . . . . . . . . . . . . . . . . . . . . . . . .      6
+    2.4. Double Ratchet . . . . . . . . . . . . . . . . . . . . . . . . . . . .      13
+    2.6. Out-of-order messages. . . . . . . . . . . . . . . . . . . . . . . . .      17
+3. Double Ratchet                                                                   18
+    3.1. External functions . . . . . . . . . . . . . . . . . . . . . . . . . . .    18
+    3.2. State variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   19
+    3.3. Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  19
+    3.4. Encrypting messages . . . . . . . . . . . . . . . . . . . . . . . . .       20
+    3.5. Decrypting messages . . . . . . . . . . . . . . . . . . . . . . . . .       20
+4. Double Ratchet with header encryption                                            22
+    4.1. Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    22
+    4.2. External functions . . . . . . . . . . . . . . . . . . . . . . . . . . .    26
+    4.3. State variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   26
+    4.4. Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .  26
+    4.5. Encrypting messages . . . . . . . . . . . . . . . . . . . . . . . . .       27
+    4.6. Decrypting messages . . . . . . . . . . . . . . . . . . . . . . . . .       28
+5. Implementation considerations                                                    29
+    5.1. Integration with X3DH . . . . . . . . . . . . . . . . . . . . . . . .       29
+    5.2. Recommended cryptographic algorithms . . . . . . . . . . . . . .            30
+6. Security considerations                                                          31
+    6.1. Secure deletion    . . . . . . . . . . . . . . . . . . . . . . . . . . . .  31
+    6.2. Recovery from compromise . . . . . . . . . . . . . . . . . . . . . .        31
+    6.3. Cryptanalysis and ratchet public keys . . . . . . . . . . . . . . . .       31
+                                           1
+
+    6.4. Deletion of skipped message keys . . . . . . . . . . . . . . . . . .   32
+    6.5. Deferring new ratchet key generation . . . . . . . . . . . . . . . .   32
+    6.6. Truncating authentication tags. . . . . . . . . . . . . . . . . . . .  32
+    6.7. Implementation fingerprinting . . . . . . . . . . . . . . . . . . . .  32
+7. IPR                                                                          33
+8. Acknowledgements                                                             33
+9. References                                                                   33
+                                         2
+
+1. Introduction
+The Double Ratchet algorithm is used by two parties to exchange encrypted
+messages based on a shared secret key. Typically the parties will use some
+key agreement protocol (such as X3DH [1]) to agree on the shared secret key.
+Following this, the parties will use the Double Ratchet to send and receive
+encrypted messages.
+The parties derive new keys for every Double Ratchet message so that earlier keys
+cannot be calculated from later ones. The parties also send Diffie-Hellman public
+values attached to their messages. The results of Diffie-Hellman calculations
+are mixed into the derived keys so that later keys cannot be calculated from
+earlier ones. These properties gives some protection to earlier or later encrypted
+messages in case of a compromise of a party’s keys.
+The Double Ratchet and its header encryption variant are presented below, and
+their security properties are discussed.
+2. Overview
+2.1. KDF chains
+A KDF chain is a core concept in the Double Ratchet algorithm.
+We define a KDF as a cryptographic function that takes a secret and random
+KDF key and some input data and returns output data. The output data is
+indistinguishable from random provided the key isn’t known (i.e. a KDF satisfies
+the requirements of a cryptographic “PRF”). If the key is not secret and random,
+the KDF should still provide a secure cryptographic hash of its key and input
+data. The HMAC and HKDF constructions, when instantiated with a secure
+hash algorithm, meet the KDF definition [2], [3].
+We use the term KDF chain when some of the output from a KDF is used as
+an output key and some is used to replace the KDF key, which can then be
+used with another input. The below diagram represents a KDF chain processing
+three inputs and producing three output keys:
+                                        3
+
+                                    KDF key
+                                      Key
+                     Input         In KDF
+                                       Out
+                                    KDF key        Output key
+                                      Key
+                     Input         In KDF
+                                       Out
+                                    KDF key        Output key
+                                      Key
+                     Input         In KDF
+                                       Out
+                                    KDF key        Output key
+A KDF chain has the following properties (using terminology adapted from [4]):
+    • Resilience: The output keys appear random to an adversary without
+      knowledge of the KDF keys. This is true even if the adversary can control
+      the KDF inputs.
+    • Forward security: Output keys from the past appear random to an
+      adversary who learns the KDF key at some point in time.
+    • Break-in recovery: Future output keys appear random to an adversary
+      who learns the KDF key at some point in time, provided that future inputs
+      have added sufficient entropy.
+In a Double Ratchet session between Alice and Bob each party stores a KDF
+key for three chains: a root chain, a sending chain, and a receiving chain
+(Alice’s sending chain matches Bob’s receiving chain, and vice versa).
+As Alice and Bob exchange messages they also exchange new Diffie-Hellman
+                                       4
+
+public keys, and the Diffie-Hellman output secrets become the inputs to the
+root chain. The output keys from the root chain become new KDF keys for the
+sending and receiving chains. This is called the Diffie-Hellman ratchet.
+The sending and receiving chains advance as each message is sent and received.
+Their output keys are used to encrypt and decrypt messages. This is called the
+symmetric-key ratchet
+The next sections explain the symmetric-key and Diffie-Hellman ratchets in more
+detail, then show how they are combined into the Double Ratchet.
+2.2. Symmetric-key ratchet
+Every message sent or received is encrypted with a unique message key. The
+message keys are output keys from the sending and receiving KDF chains. The
+KDF keys for these chains will be called chain keys.
+The KDF inputs for the sending and receiving chains are constant, so these
+chains don’t provide break-in recovery. The sending and receiving chains just
+ensure that each message is encrypted with a unique key that can be deleted
+after encryption or decryption. Calculating the next chain key and message key
+from a given chain key is a single ratchet step in the symmetric-key ratchet.
+The below diagram shows two steps:
+                                  Chain key
+                                      Key
+                  Constant         In KDF
+                                      Out
+                                  Chain key      Message key
+                                      Key
+                  Constant         In KDF
+                                      Out
+                                  Chain key      Message key
+                                      5

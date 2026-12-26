@@ -1,0 +1,274 @@
+                       Bypass: A Tool for Building Split Execution Systems
+                                            Douglas Thain and Miron Livny
+                                                 University of Wisconsin
+                                            Computer Sciences Department
+                                       1210 W. Dayton St. Madison WI 53703
+                                         {thain,miron}@cs.wisc.edu
+                         Abstract                                  ory, but may or may not have other resources needed by the
+                                                                   application. A home machine is a machine on which the
+   Split execution is a common model for providing a               application could run correctly. A resource is any item that
+friendly environment on a foreign machine. In this model, a        is accessed via system calls – this most often refers to files,
+remotely executing process sends some or all of its system         but also includes items such as network connections, timers,
+calls back to a home environment for execution. Unfortu-           and system databases. The application is a normal program
+nately, hand-coding split execution systems for experimen-         running unmodified on the foreign machine. The applica-
+tation and research is difficult and error-prone. We have          tion is supervised by the agent, which traps its system calls
+built a tool, Bypass, for quickly producing portable and cor-      and routes them to various services, including the shadow,
+rect split execution systems for unmodified legacy applica-        the foreign kernel, or perhaps other third party services. The
+tions. We demonstrate Bypass by using it to transparently          shadow serves to execute the application’s system calls on
+connect a POSIX application to a simple data staging sys-          the home machine and returns the results to the foreign ma-
+tem based on the Globus toolkit.                                   chine, enabling the application to run as if it were on the
+                                                                   home machine.
+1. Introduction
+                                                                      This model has been used in a wide variety of kernel-
+   The split execution model allows a process running on a         level [4, 13, 2] and user-level [12, 11, 7] distributed sys-
+foreign machine to behave as if it were running on its home        tems. However, split execution remains an open research
+machine. Split execution generally involves three software         topic because many variations on the basic idea are possi-
+components: an application, an agent, and a shadow. Figure         ble. For example, data may be lazily or aggressively cached
+1 shows these components.                                          between the agent and the shadow. Policy decisions regard-
+                                                                   ing system call routing may be implemented at the shadow,
+      Home Machine                        Foreign Machine          the agent, or explicitly within the user program. Both the
+                                                                   agent and the shadow may be given complex mechanisms
+                                                     Trapped
+         Shadow             Remote                   System        for servicing an application’s system calls.
+                                           Agent       Calls
+                          System Calls
+             Local                        Local  Application          In this paper, we discuss the difficulties of implement-
+             System                       System                   ing such systems and our vision of an ideal split execution
+             Calls                        Calls
+                            Other                                  framework. We describe Bypass, a tool we have created for
+                           Services                                building a wide variety of split execution systems. Bypass
+         Kernel                               Kernel
+                                                                   does not implement any particular system, but allows flex-
+                                                                   ible construction of shadows and agents without requiring
+        Figure 1. Overview of Split Execution                      the programmer to re-implement any of the difficult system
+                                                                   dependencies we have discovered. We conclude with an ex-
+   A foreign machine is a machine that has given permis-           ample of using Bypass to build a data staging system based
+sion for a particular application to use its CPU and mem-          on the Globus toolkit.
+
+2. Difficulties                                                                    OSF/1 4.0     Linux 2.2    Solaris 2.6
+                                                                                   Alpha         Intel        Intel
+   Speaking from the experience of developing the Condor            Size of        8 bytes       4 bytes      4 bytes
+system, we assert that hand-coding a portable split execu-          off t
+tion system is hard. Trapping a few system calls on one par-                       int,          int,         int,
+ticular operating system is easy, but trapping all of the sys-      Arguments      void *,       void *,      void *,
+tem calls, passing them between dissimilar machines, and            to send()      unsigned,     int,         unsigned,
+porting the software to a wide variety of platforms involves                       int           unsigned     int
+coming to terms with the following difficulties:                    Value of       0x200         0x040        0x100
+                                                                    O CREAT
+  1. Obscured interfaces. The stat() system call returns            Elements in
+     summary information about a file. The structure re-            struct         5             6            5
+     turned by stat() has changed as architectures have             utsname
+     moved from 16 to 32 to 64 bits. As a result, the
+     stat() defined in most standard libraries assumes an                   Figure 2. Binary Incompatibilities
+     obsolete definition of the structure. Recent programs
+     that appear to use stat() at the source level are ac-
+     tually redirected, by way of a macro or inline function,          POSIX interface. Very few users are willing to rewrite
+     to a system call often named fxstat().                            their applications to take advantage of specialized dis-
+                                                                       tributed computing interfaces: they may be unwilling
+  2. Varied implementations. socket() is a well-known                  to invest valuable time in exchange for unknown bene-
+     library interface for creating a communication chan-              fits, they may be unable to modify a commercial appli-
+     nel.   However, several systems do not implement                  cation, or they may simply not have the knowledge to
+     socket() by invoking a matching socket() sys-                     rewrite an application. Tools for split execution must
+     tem call. Some systems implement it as open() on a                work with existing, untouched, executable programs.
+     special file, followed by an ioctl(). Others imple-
+     ment it as a call to so socket(), whose additional             2. Allow dissimilar systems to interact. In order to har-
+     arguments and semantics are undocumented.                         ness the maximum number of worker machines for a
+                                                                       large distributed computation, one must be willing and
+  3. Binary incompatibilities. Most varieties of UNIX con-             able to harness machines of varying architectures and
+     form to source-level standards such as POSIX. These               operating systems. Tools for split execution should
+     standards require that certain types, symbols, and                form a translating layer that allows inter-operation be-
+     structure elements be defined at the C source level, but          tween software components on dissimilar machines.
+     do not specify implementation details such as the num-
+     ber of bytes in a type, the actual value assigned to a         3. Separate the programmer’s intent from the necessary
+     symbol, the concrete types expected by an interface,              mechanism. We have shown that trapping system calls
+     or the number and ordering of elements in a structure.            for split execution involves knowledge of unpleas-
+     Figure 2 lists examples of these binary differences on            ant implementation details. The programmer of the
+     three platforms supported by Condor.                              shadow and agent is not interested in creating or deal-
+                                                                       ing with this knowledge for every new program. Tools
+                                                                       for split execution should combine the programmer’s
+3. A Framework for Split Execution                                     expressed intent implicitly with the details needed to
+                                                                       implement the system.
+   We envision a system where the programmer writes a               4. Incur minimal overhead. We expect that this tool will
+specification which describes, in plain C, mechanisms for              allow the programmer to attach a variety of (possibly
+handling system calls at the agent and shadow. The sys-                slow) mechanisms to a program. However, the system
+tem should provide the knowledge which describes the pe-               call trapping mechanism itself should not cause a sig-
+culiarities of trapping and forwarding system calls on var-            nificant slowdown. System calls directed to the foreign
+ious operating systems. A code generator should examine                machine by the agent should run at nearly native speed.
+the user’s specification and create complete source code for
+a conforming shadow and agent.
+   Our goals for this framework are:                              4. Bypass
+  1. Allow splitting of unmodified applications. There are           Bypass is a tool for creating split execution systems. By-
+     a wide variety of applications already written for the       pass reads two input files, a specification file and a knowl-
+                                                               2
+
+edge file, and produces source code for an agent and a            placed, or remote procedure calls to the shadow. Each
+shadow. The agent is compiled into a dynamic library and          of these operations are demonstrated by calls to open()
+the shadow is compiled as a standalone executable. The            and bypass shadow open() in the example. If the
+agent can be easily linked into an existing application at        agent action is omitted, it is assumed to be “invoke the
+run-time, yielding a program prepared for split execution.        shadow action by RPC”.
+                                                                     The shadow action body gives the code that is exe-
+4.1. Writing Bypass Code                                          cuted at the shadow in the event of a remote procedure call.
+                                                                  If the shadow action is omitted, it is assumed to be “in-
+   The specification file, provided by the programmer,            voke the real system call here.”
+names the system calls to be trapped by the agent, describes
+the data transfer needed for the parameters, and gives the        4.2. Using Bypass Code
+code that is to be used in place of each system call at both
+the agent and the shadow. Figure 3 shows a specification             The code generator creates source code for an agent and
+that might be used for open(). This example gives a sim-          a shadow. The agent is compiled into a shared library, while
+ple policy for handling files opened by an application: If        the shadow is compiled into a standalone executable. To
+the file begins with /tmp, open the file at the foreign ma-       split and run an application, three steps are necessary. 1
+chine, otherwise open it at the home machine and emit a           - The shadow is invoked in the home environment, where
+brief message there.                                              it will listen on a well-known port for the agent to con-
+                                                                  nect. 2 - The foreign environment is prepared by placing the
+int open( in "_POSIX_PATH_MAX" const char *path,                  network address of the shadow into an environment vari-
+            int flags,                                            able and instructing the dynamic linker to “pre-load” the
+            int mode )
+                                                                  agent library. On most UNIX-like systems, this is accom-
+     agent_action                                                 plished by setting the environment variable LD PRELOAD
+     {{                                                           or RLD LIST. 3 - The application is invoked as normal.
+          if(!strncmp(path,"/tmp",4)) {
+               return open(path,flags,mode);
+          } else {                                                4.3. Implementation of Bypass
+               return bypass_shadow_open
+                            (path,flags,mode);                    4.3.1. Trapping System Calls
+          }
+     }}                                                           Interoperability requires that system calls be trapped at a
+     shadow_action                                                well-known interface, such as those defined by POSIX. We
+     {{                                                           have noted above that standard interfaces (such as socket)
+          printf("program opened %s\n",path);
+          return open(path,flags,mode);                           are not necessarily system calls, so our trapping mechanism
+     }}                                                           must be capable of intercepting simple procedure calls. A
+     ;                                                            Bypass agent “traps” calls merely by virtue of being linked
+                                                                  with the application before any other library. This can be
+                                                                  done by explicitly linking the program with the library at
+        Figure 3. Example Specification File                      build time, or, as noted above, by using the system linker
+                                                                  to force the library into an existing executable. At the first
+   Each entry in the specification looks like standard C,         invocation of a trapped system call, the agent will exam-
+with a few notable exceptions.                                    ine the environment for the shadow’s network address, and
+   The function header gives the name of the sys-                 make the necessary connection. System calls will then be
+tem call (open) and the names and types of its pa-                executed according to the specification.
+rameters.   The path parameter is annotated with in
+" POSIX PATH MAX", indicating the number of bytes to
+                                                                  4.3.2. Knowledge
+be transferred to the shadow when a remote procedure call
+(RPC) is necessary. All pointer arguments must be anno-           The knowledge file contains a laundry list of exceptions
+tated like this to clarify the ambiguities inherent in a C in-    and special cases known about particular operating systems
+terface.                                                          and libraries. Figure 4 shows simple examples of some
+   There are two function bodies in each specification.           of these entries. The default entry, denoted by *, indi-
+   The agent action body gives the code that is to                cates that for any system call not otherwise specified, ad-
+be executed by the agent every time the application at-           ditional entry points should be generated for the same name
+tempts a system call.       This function body may in-            with and     prepended. The also clause in the entry for
+clude calls to the original procedure that the agent re-          open() indicates that whenever the programmer wants to
+                                                              3
+
+replace open(), the code enclosed in {{ }} should be in-                                    entry points
+cluded. In this case, the additional code is for trapping calls
+                                                                                  open    _open     __open    creat
+to creat(), which is simply a restricted interface to the
+same functionality as open(). A variety of other struc-           Application
+tures for listing exceptions are detailed in the Bypass man-      Agent
+ual. [16]                                                                                     switch
+options "*"
+     entry "_*", "__*"                                                                                       original
+     ;
+                                                                                              agent          implementation
+                                                                                              action
+options "open"                                                                                               of open
+     also
+     {{
+          int creat( const char *path, mode_t mode ) {
+               return open( path,
+                              O_WRONLY|O_CREAT|O_TRUNC,                                       sender
+                              mode );                             Agent
+          }
+     }}                                                           Shadow
+     ;
+                                                                                              receiver
+          Figure 4. Example Knowledge File
+                                                                                              shadow
+   We certainly do not claim that our collection of “knowl-                                   action
+edge” is complete! Our experience is that every new release
+of an operating system contains surprises in the standard
+library that must be understood and folded into the knowl-                             local procedure calls
+edge file. However, we expect that the typical programmer
+working on a supported platform will not consult or edit the
+                                                                     Figure 5. Code Structure for One System Call
+knowledge file in day to day operations.
+4.3.3. Emitted Code
+                                                                  system call. The agent action can be composed of any ar-
+For each system call specified by the programmer, Bypass          bitrary code, but, because it is run in LOCAL mode, any
+emits a number of procedures. The relation between all the        references to system calls (such as open()) will be routed
+procedures is shown in figure 5.                                  by the switch to the original implementation of the system
+   The entry points are a number of functions which en-           call. This allows the agent action to make use of existing
+compass all of the myriad ways to invoke a given system           subroutines that expect open() to be defined in the usual
+call. These entry points are never specified by the user, but     way.
+are provided by the knowledge file. In the example shown,            The agent action may optionally perform remote proce-
+these entry points include open(), open(), open(),                dure calls to the shadow. These procedure calls are imple-
+and creat().                                                      mented in three parts. The sender transforms the proce-
+   Each of the entry points simply invokes the switch with        dure arguments into an external representation and trans-
+the arguments to the system call. The switch examines the         mits them to the shadow. In the shadow, a corresponding
+current system call mode, which is a global variable with         receiver transforms the external representation into a local
+one of two values: LOCAL or REMOTE. When the system               form and then invokes the shadow action given by the pro-
+call mode is LOCAL, the switch invokes the corresponding          grammer. The shadow action may perform any arbitrary
+original system call and returns. When the system call mode       computation and return a result back to the agent.
+is REMOTE, the switch changes the mode to LOCAL and in-
+vokes the agent action. Before returning, the switch changes      4.3.4. External Representation
+the mode back to REMOTE. By default, the system runs in
+REMOTE mode.                                                      In order to achieve our goal of interoperation between dis-
+   The agent action is the actual code the programmer in-         similar machines, we must carefully choose an external
+tends to run on the foreign machine in place of the given         representation which is understandable by all participants.
+                                                              4
+
+As noted above, POSIX interfaces are often defined at the             The test was run in three configurations. In the first con-
+source level, resulting in binary incompatibilities. Because       figuration, the testing program was run with no interfer-
+Bypass is explicitly designed for trapping at the POSIX            ence from Bypass. In the second, a Bypass agent trapped
+interface, it contains knowledge of POSIX constructs and           each system call and re-invoked it without modification at
+converts them into a portable external representation. The         the foreign machine. For example, the specification for
+three aspects of this representation are:                          close() was:
+   • Uniform integer format. All integers are represented          int close( int fd )
+     as 64-bit signed integers in network byte order.                        agent_action {{ return close(fd); }};
+   • Uniform symbol values. All integers known to contain             In the third, a Bypass agent trapped each system call and
+     symbolic constants, such as the bit fields accepted by        sent it via RPC to a shadow on the same machine to be
+     open(), are converted into canonical values.                  executed. For example, the specification for close() was:
+   • Uniform structure encoding. System interface struc-           int close( int fd )
+     tures are encoded in canonical orders, regardless of the                shadow_action {{ return close(fd); }};
+     ordering of the structure on each platform.
+                                                                      In each configuration, the wall clock time was measured
+   In each of these three aspects, a receiver must decode          for 100,000 iterations of each system call. This process was
+the external representation into the best data type available      repeated 10 times, giving a mean and standard deviation.
+locally. If this cannot be done, then the system call will         Standard deviations for each system call were less than five
+fail with an appropriate error. For example, one system            percent of the mean. The value reported in figure 6 is the
+may represent file offsets with 64 bits while another uses         mean divided by the number of iterations, yielding the time
+32. These systems will be able to interact so long as an off-      necessary for a system call in the given configuration. The
+set never actually reaches a value that cannot be represented      testing machine was a 200 MHz Pentium Pro workstation
+in 32 bits.                                                        with 128 MB of memory and running Solaris 2.6.
+                                                                      The results meet our goals. Trapping a system call at the
+                                                                   agent is quite fast – 3 to 4 μs – because the trapping mech-
+5. Performance                                                     anism is merely a function call. Sending the system call via
+                                                                   RPC to be executed at the shadow is an order of magnitude
+   We constructed a synthetic testing program to measure           slower, and could be much worse on a wide-area network.
+the overhead incurred by Bypass. The results are given in          The programmer using Bypass can conscientiously use the
+figure 6. The testing program simply invokes each sys-             expensive remote procedure call when necessary, but does
+tem call a large number of times in a tight loop. The              not pay a significant cost for trapping a system call and de-
+“open/close” test opens and closes the same file without any       ciding to execute it locally.
+intervening operations. “stat” returns metadata about a file.
+“getpid” gets the current process identifier. Finally, reads
+and writes of one byte and eight kilobytes are performed           6. Related Work
+to a file. In all cases, the files were in /tmp and cached
+in memory so as to avoid any perturbances due to physical             Bypass shares its title metaphor with Detours [9], a sys-
+storage.                                                           tem for intercepting calls to library procedures. Detours
+                                                                   uses binary rewriting to intercept the flow of control, and so
+   System         Unmodified       Execute        Execute          can be applied to any sort of program at all. Bypass relies
+   Call               Program     At Agent    At Shadow            on the system’s dynamic linker, and thus can only be used to
+   open/close             28.2         32.7           914          intercept public, dynamically linked procedures. The main
+   stat                   48.0         52.1           621          contribution of Detours is to make the un-instrumented tar-
+   getpid                   2.4         3.1           406          get function available through a special mechanism called
+   read 1 byte            12.2         13.9           445          a trampoline. This is roughly comparable to the switch in
+   write 1 byte           13.6         16.1           463          Bypass, which makes the target function available through
+   read 8 KB              54.5         57.7           988          its original entry point.
+   write 8 KB             66.5         69.2          1019             An agent created by Bypass is an example of an inter-
+            All times are given in microseconds.                   position agent. This term was coined by Michael Jones
+                                                                   [10] to describe a technique for placing software between
+                                                                   a program and the operating system kernel. Although we
+           Figure 6. System Call Overhead                          have built Bypass specifically to understand structures in
+                                                               5

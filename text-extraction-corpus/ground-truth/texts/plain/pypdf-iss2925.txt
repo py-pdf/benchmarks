@@ -1,0 +1,427 @@
+Neural Program Repair with Program Dependence
+Analysis and Effective Filter Mechanism
+Yuwei Zhang, Ge Li, Zhi Jin
+Key Laboratory of High Confidence Software Technologies
+(Peking University), Ministry of Education
+Beijing, China
+{yuweizhang, lige, zhijin}@pku.edu.cn
+Ying Xing
+School of Artificial Intelligence,
+Beijing University of Posts and Telecommunications
+Beijing, China
+xingying@bupt.edu.cn
+Abstract—Automated program repair is a crucial task for
+improving the efficiency of software developers. Recently, neural-
+based techniques have demonstrated significant promise in gen-
+erating correct patches for buggy code snippets. However, most
+existing approaches arbitrarily treat the buggy context without
+any analysis to capture the semantic relationship between the
+buggy statement and its context. Additionally, we observe that
+existing neural models may output an unaltered patch consistent
+with the input buggy code snippet, which fails to be the correct
+human-written one for fixing the given bug. To address the
+aforementioned limitations, we present in this paper a novel
+neural program repair framework called REPEATNPR, which
+adapts the general pre-trained language model for fixing single-
+line Java bugs. We make the first attempt to use program slicing
+to extract contextual information directly related to the given
+buggy statement as repair ingredients from the corresponding
+program dependence graph and eliminate unaltered patches
+using an intuitive but effective filter mechanism. We demonstrate
+the effectiveness of REPEATNPR on five benchmarks when
+compared with state-of-the-art baselines.
+I. INTRODUCTION
+Program debugging is known to be an extremely labor-
+intensive and time-consuming task in the software develop-
+ment and maintenance process [1]. To assist software develop-
+ers in relieving manual debugging efforts, automated program
+repair (APR), which aims at repairing defective programs
+without human intervention, has emerged as an important
+research area in both the software engineering (SE) and
+artificial intelligence (AI) communities. Over the past decade,
+a variety of APR approaches [2]–[5] have been proposed to
+automatically generate patches for bug fixing. Among all tradi-
+tional approaches, template-based APR [6], [7], which utilizes
+predefined patterns to transform buggy code snippets into fixed
+ones, is often regarded as state-of-the-art [8], [9]. However,
+existing template-based approaches mainly design patterns for
+specific bug types in a given programming language, which in
+practice necessitate professional domain knowledge to craft.
+Therefore, the manually designed templates are challenging
+to apply to unknown bug types or different programming
+languages, limiting the effectiveness of APR.
+Assisted by the powerful representation ability of deep
+learning (DL) models, a recent trend is to leverage neural-
+based techniques to automatically learn intricate relationships
+between buggy and fixed code snippets from massive source
+code corpus. Based on the naturalness hypothesis of soft-
+ware code [10], the neural program repair (NPR) approaches
+intuitively formulate such a problem as the neural machine
+translation (NMT) task that translates defective programs
+into correct versions [11], [12]. Generally, existing NMT-
+based NPR systems adopt an encoder-decoder architecture
+[13], where the encoder extracts the hidden status of buggy
+code snippets with their surrounding context, and the decoder
+generates fixed code snippets based on the encoder’s hidden
+status. Compared with the previous APR approaches, the
+advantage of NPR approaches lies in being less dependent on
+professional domain knowledge and additional artifacts (e.g.,
+test suites). Consequently, researchers are concentrating on ad-
+vanced NPR approaches, which have shown great potential for
+automatically generating patches using DL-based techniques.
+Despite achieving remarkable performance improvements,
+existing NPR approaches still have some limitations. First,
+most NPR models do not fully exploit the contextual infor-
+mation of buggy code snippets. It is vital to delineate what
+information in the source code should be included in the
+model input as repair ingredients. However, previous NPR
+models usually treat the notion of context pertaining to a buggy
+statement within the corresponding source code in an arbitrary
+fashion, which neither captures the semantic relationship be-
+tween the buggy statement and its context nor encompasses
+essential ingredients for bug fixing. For instance, some NPR
+models merely take the buggy statement [14] as input and
+ignore context. Others utilize the enclosing buggy class [15]
+or the enclosing buggy method [11], [16], [17] as context. For
+software developers, the context of a buggy statement plays a
+significant role in understanding the root cause of a bug and
+determining a potential bug-fixing suggestion. Likewise, for
+the DL-based NPR models, too much information in the input
+may introduce noise that decreases the repair performance of
+the model, and too little information may cause relevant repair
+ingredient loss or overfitting issues. Thus, collecting contextual
+information related to the buggy code snippets as model input
+may be more effective in generating correct patches.
+Another drawback of current NPR approaches is that the
+prediction results of many NMT-based NPR models may be
+consistent with the input buggy code snippets, which we call
+unaltered patches. The input buggy code snippets frequently
+arXiv:2305.09315v1 [cs.SE] 16 May 2023
+
+share a highly similar vocabulary with the fixed ones, which
+may cause the model based on NMT architecture to output
+the same results as the input. Figure 1 shows an example of a
+buggy code snippet from an open-source GitHub project1. The
+buggy statement (colored in red) with its context is regarded
+as the input for the corresponding NPR model, while the
+model prediction result (colored in gray) is identical to the
+input buggy statement. Such an unaltered patch fails to be the
+correct human-written one (colored in green) for the given bug.
+This phenomenon is unsupervised because it can determine
+whether a model-generated patch is correct by comparing it
+with the input buggy statement without knowing the ground
+truth. Intuitively, when applying a different NPR model to the
+unaltered patches, there is a considerable possibility of fixing
+a portion of them and thus further refining the APR process.
+Fig. 1. An example of the unaltered patching phenomenon from a real-world
+open-source software project in GitHub.
+In summary, an effective NPR strategy should include
+adequate contextual information as repair ingredients for patch
+generation, while filtering out the generated unaltered patches
+for further processing. To that end, we present an ensemble
+NPR framework called REPEATNPR, which adopts pRogram
+dEPEndence Analysis with a filTer mechanism, in this paper
+to address the limitations of existing approaches. Recently,
+large language models pre-trained on massive code corpus us-
+ing code-aware objectives have yielded state-of-the-art results
+on a vast number of code-related SE tasks. Inspired by this, the
+proposed framework adapts the general pre-trained language
+model CodeT5 [18] for fixing bugs of single-line type, that is,
+we adopt CodeT5 as the starting point to train REPEATNPR
+and fine-tune it for the NPR task.
+Specifically, we first employ program slicing based on the
+def-use analysis [19] to extract intra-procedural contextual in-
+formation in the form of source code token sequences directly
+related to a buggy statement as its repair ingredients from the
+program dependence graph (PDG) [20], [21], which explicitly
+represents both data and control flow dependencies of the
+corresponding buggy method. In addition, we collect global
+context according to the ingredients within the intra-procedural
+contextual information. The slicing-based contextual informa-
+tion is in line with the process of program debugging by
+1https://github.com/alpha-asp/Alpha/commit/11c4adc
+software developers. They commonly start by examining all
+the ingredients (e.g., variables and method invocations) in the
+buggy statement and then look through the code to find out
+where those ingredients are defined, used, and modified for
+understanding the bug [22]. Thus, such relevant contextual
+information is helpful for the DL-based models to better reason
+about the bug-fixing process. To tackle the second limitation,
+we propose an ensemble approach that utilizes an intuitive
+filter mechanism to combine different NPR models for bug
+fixing. The filter mechanism directly filters out the unaltered
+patches by comparing the former NPR model’s predicted
+results with the input buggy code snippets and continues to
+input the corresponding buggy code snippets into the next NPR
+model for processing. Just as the cross-checking form in the
+code review scenario will find more bugs than self-reviewing,
+an ensemble of different NPR models should also obtain better
+repair performance than using a single NPR model.
+In this paper, the proposed REPEATNPR framework focuses
+on single-line bugs written in the Java programming language,
+which is the most popular task in previous studies [23]. To
+evaluate REPEATNPR, we first select a large-scale dataset
+called BFP [11], consisting of single-line bugs that can be
+fixed by using single-line patches within the corresponding
+buggy methods, as the source to fine-tune the pre-trained
+model CodeT5. Extensive experiments are then conducted on
+five benchmarks to validate the performance of REPEATNPR.
+The experimental results demonstrate that REPEATNPR can
+achieve higher accuracy over the state-of-the-art baselines.
+The main contributions of this paper are as follows:
+• We make the first attempt at extracting slicing-based con-
+textual information through program dependence analysis
+to enhance the NPR task.
+• We propose an ensemble framework that integrates dif-
+ferent NPR models via an effective filter mechanism.
+• We conduct an extensive evaluation of five commonly
+used benchmarks to demonstrate the effectiveness of the
+proposed REPEATNPR framework.
+The remainder of this paper is organized as follows. We
+describe the related work in Section II. Section III introduces
+in detail the proposed framework. We provide the experimental
+setup in Section IV. Section V shows the analyzing results of
+our research. We disclose the threats to the validity of our
+approach in Section VI. Section VII draws conclusions and
+indicates directions for future work.
+II. RELATED WORK
+As a promising research topic, APR has received significant
+attention from both the SE and AI communities. According
+to a living APR review [24], researchers have proposed a
+bunch of APR approaches in the last decade, which can be
+categorized into two mainstreams: search-based [6], [7], [25]–
+[30] and semantics-based [31]–[35]. With the rapid develop-
+ment of DL-based techniques, researchers have begun to pay
+more attention to NPR approaches [36], [37], which have
+demonstrated remarkable potential for improving program
+repair performance. In contrast to traditional APR approaches,
+
+Fig. 2. An overview of REPEATNPR.
+learning-based techniques can automatically capture the se-
+mantic relationships between parallel bug-fixing pairs.
+Tufano et al. [11] harness the power of NMT to translate
+buggy code snippets into fixed ones. In particular, they abstract
+the identifiers and literals in the source code to reduce the
+vocabulary size during the data preprocessing process. SE-
+QUENCER [15] is an end-to-end approach based on sequence-
+to-sequence (Seq2Seq) learning that employs the long short-
+term memory (LSTM) encoder-decoder architecture with copy
+mechanism to overcome the out-of-vocabulary issue. In addi-
+tion, SEQUENCER considers the class-level abstract context
+surrounding the buggy statement as input to capture the long-
+range dependencies required for patch generation. Chakraborty
+et al. [38] present a two-stage approach called CODIT to
+learn code changes for fixing the buggy statements by using
+an LSTM-based NMT model. DLFix [39] parses the source
+code to AST and uses a tree-based LSTM to encode the code
+structures surrounding the bug-fixing changes as contextual
+information for learning code transformations. Lutellier et
+al. [16] propose an ensemble approach called CoCoNut that
+combines convolutional neural networks (CNNs) and context-
+aware NMT models to fix bugs in multiple programming lan-
+guages. To better capture the diversity of bug-fixing patterns,
+CoCoNut introduces a novel context-aware NMT architecture
+that takes the buggy statement and its surrounding method
+context as two separate inputs. Different from the above NMT-
+or Seq2Seq learning-based models, Ding et al. [12] implement
+an edit-based model that performs token-level insertion and
+deletion operations on the buggy code instead of generating
+raw tokens of the fixed code. Zhu et al. [40] design Recoder,
+a syntax-guided edit decoder with a novel provider/decider
+architecture. Recoder receives the buggy statement with its
+context, the partial AST, and a tree path from the root node to
+a non-terminal node as inputs and embeds them using different
+encoders to generate edits on the AST of the buggy methods.
+Inspired by the success of pre-trained models achieved in
+the field of natural language processing (NLP), an emerging
+trend is to build language models pre-trained on large source
+code corpus to boost the performance of program repair. Mas-
+tropaolo et al. [41] empirically investigate the performance of
+the text-to-text transfer transformer (T5) model on four code-
+related tasks (including program repair). The experimental
+results indicate that the T5 model can substantially boost the
+program repair performance. In a follow-up study of CoCoNut
+[16], Jiang et al. [42] propose CURE that modifies the NMT-
+based architecture by using a pre-trained GPT module to
+learn contextual embedding. Mashhadi et al. [43] apply a pre-
+trained model CodeBERT [44] to fix simple Java bugs on the
+ManySStuBs4J dataset [45].
+Specifically, REPEATNPR utilizes the pre-trained language
+model to automatically learn bug-fixing patterns from sliced
+context without necessitating professional domain knowledge.
+Furthermore, existing NPR models simply consider the context
+arbitrarily. In contrast, REPEATNPR employs the program
+dependence analysis technique to enhance the NPR task by
+extracting slicing-based contextual information from PDG. At
+last, REPEATNPR eliminates the unaltered patches via an
+effective filter mechanism that aims to take advantage of the
+ensemble performance of different NPR models.
+III. METHODOLOGY
+To address the limitations mentioned in Section I, we
+present the detailed design (as shown in Figure 2) of our
+proposed neural APR framework REPEATNPR in this section,
+which mainly consists of three stages: input processing, model
+training, and patch filtering. We first employ static program
+
+Fig. 3. An example input for REPEATNPR.
+slicing on the PDG to extract the relevant contextual informa-
+tion of the corresponding buggy statement. Then, we leverage
+a general pre-trained language model as the model skeleton
+to gain the powerful representation learning ability and fine-
+tune it using the slicing-based contextual inputs. Finally, we
+integrate different NPR models via an intuitive but effective
+filter mechanism to filter out the generated unaltered patches.
+A. Input Processing
+Existing NPR approaches [11], [16], [17], [42], [46] usually
+treat the context of a buggy statement in an arbitrary manner,
+such as by directly considering the whole buggy method or
+a limited number of lines of code surrounding the buggy
+statement, which neither captures the semantic relationship
+between the buggy statement and its context nor includes
+sufficient contextual information as repair ingredients. Thus,
+we propose to utilize program slicing techniques to extract
+contextual information from the graphical representations of
+source code (i.e., PDGs). Unlike existing approaches, we con-
+sider the control and data dependencies of the corresponding
+buggy statement from the buggy method, which is reported to
+help capture the bug-fixing patterns [22], [47].
+1) Program Dependence Analysis: The graphical represen-
+tations of source code are a fairly used data structure in the
+field of program analysis [48]. In this paper, we leverage PDG
+for program analysis to examine the buggy statement and all
+the ingredients (e.g., variable usages and method invocations).
+The PDG explicitly represents the dependencies among state-
+ments and predicates, which consists of two subgraphs: the
+data dependence graph (DDG) and the control dependence
+graph (CDG). The directed edges in DDG denote a data flow
+from the source statement to the destination statement, reflect-
+ing the influence of one variable on another (i.e., variable
+definition, usage, or modification). Similarly, each vertex in
+CDG has a control dependence on its parent vertex. Thus, the
+control dependency edges reflect the influence of predicates
+on the values of variables. The upper left corner of Fig.3
+corresponds to a buggy code snippet example, in which Line
+2 of the method parse in the EditCommandParser class
+is a buggy statement that needs to be fixed. To illustrate, the
+definition of argsTokenizer in statement S2 can lead to
+its use in statement S6. In this case, a data dependence edge
+S2 99K S6 is present in the PDG (shown on the right side of
+Fig.3) of the buggy method.
+2) Dependency Context Extraction: To determine all con-
+texts that affect the buggy statement, we introduce an algo-
+rithm for extracting dependency context based on the def-use
+analysis of variables within the given node Nbuggy. Lines 2
+to 19 in the introduced algorithm detailed illustrate the steps
+of extracting contextual statements by leveraging program
+slicing (both backward and forward) and ingredient matching.
+Specifically, we first extract a set of variables that are accessed
+in Nbuggy. For each variable var used in Nbuggy, we slice
+a set of nodes Ncontext from PDGbuggy, including both the
+nodes that have effect on var and those affected by var.
+Then, we examine all the ingredients in Ncontext and store
+them in varUsageSet and methodInvocationSet respectively.
+In addition, we collect all the public fields fieldSet and the
+signatures of other public methods methodSignatureSet in
+the buggy class from ASTbuggy. If the elements in fieldSet
+or methodSignatureSet can match with any of the ingredients
+in Ncontext, the corresponding AST node of such element is
+also added to Ncontext as contextual information. The rationale
+that motivated this inclusion is that generating a correct
+patch may require inspecting the status of the used public
+fields or the argument list of the invoked public methods.
+Finally, the algorithm outputs the sliced context statements
+concerning the slicing criterion (i.e., the buggy statement) as
+repair ingredients to generate the inputs for REPEATNPR. In
+the illustrated example of Fig.3, given the buggy statement
+S2, the algorithm extracts the sliced statements {S1, S3,
+S6, S7} as intra-procedural context and the public method
+
+parseTagsForEdit invoked in S7 as global context. The
+extracted dependency context contains the repair ingredient
+"PREFIX_DEADLINE", thus making it more likely to gen-
+erate the correct patch for fixing the buggy statement.
+3) Context Statement Tokenization: At this stage, REPEAT-
+NPR prepares the collected context statements in such a
+manner that they can be directly fed into the DL models
+based on an encoder-decoder architecture. The input of RE-
+PEATNPR is composed of three parts: the buggy statement,
+the intra-procedural context, and the global context. Existing
+approaches [16], [42] attempt to encode different parts of the
+input separately and then fuse the encoding representations.
+However, it is still a challenge to effectively eliminate the
+semantic gaps between different encoders and merge the
+separated encoding vectors. Recently, the empirical results
+[49] indicate that the best strategy is to encode all of the
+different input parts using a single encoder. In light of this,
+REPEATNPR employs a consolidated format to combine the
+buggy statement and its context into one sequence with special
+isolated tokens. As shown in the lower left corner of Fig.3,
+REPEATNPR first separates each content token by a single
+whitespace. Then, different parts of the input are isolated
+by different abbreviate tokens (e.g., ‘‘<BOL>’’ denotes the
+beginning of a buggy statement). REPEATNPR also inserts
+a special token ‘‘<SEP>’’ for each sliced statement in the
+intra-procedural context to inform the end-of-line information.
+In addition, REPEATNPR utilizes the sentence-piece tokenizer
+[50] to alleviate the open-vocabulary problem [51]. In this
+manner, the low-frequency tokens can be synthesized more
+easily, thus making the program repair task more tractable.
+B. Model Training
+As illustrated in the right side of Fig.2, REPEATNPR takes
+the tokenized contextual sequences as input and works on three
+different pieces of content: 1) the global context that contains
+information of public fields and method signatures; 2) the
+intra-procedural context sliced from the buggy method; 3) the
+buggy statement. We begin with the pre-trained model CodeT5
+[18] serving as the reference architecture for the proposed
+REPEATNPR framework. Then, we perform the fine-tuning on
+the task of program repair. At the inference step, the decoder
+sequentially predicts the candidate patches.
+1) Model Architecture: CodeT5 is a Seq2Seq language
+model pre-trained on the colossal clean crawled corpus, which
+consists of an encoder and a decoder. In the context of NPR,
+an encoder takes a sequence of code tokens as input to map
+the buggy context code X = [x1, . . . , xm] into a fixed-
+length hidden state, while the decoder generates the output
+sequence of tokens Y = [y1, . . . , yn] by taking the hidden state
+vector as input. Given an input sequence, CodeT5 first obtains
+the contextualized vector representations for input tokens by
+projecting them into an embedded vector space through the
+embedding and positional encoding layer. Then, the vector
+is fed into the encoder to capture the long-term dependen-
+cies from different perspectives of the input sequences. The
+encoder comprises a stack of Transformer layers, each of
+which contains a multi-head self-attention layer followed by
+a position-wise fully connected feed-forward network. The
+decoder in CodeT5 is a Transformer-based sequential left-to-
+right decoder that generates one new token at a time until
+a special stop token is reached. The decoder is similar in
+structure to the encoder except for the usage of the mask
+mechanism in multi-head attention, which forces to attend only
+to past tokens and avoids distraction and information leakage
+of the subsequent tokens in training.
+2) Fine-Tuning: To learn generic bug-fixing representa-
+tions, we leverage the pre-trained model CodeT5, which has
+achieved remarkable performance on a variety of NLP and
+code-related SE tasks, as the starting point to train REPEAT-
+NPR. We then fine-tune the pre-trained model for the task of
+program repair. Fine-tuning techniques can optimize the pre-
+trained parameters to make them more suitable for downstream
+tasks. Specifically, we represent the program repair task in a
+“text-to-text” format, where the input is the tokenized buggy
+contextual sequence, and the output is the expected human-
+written patch. The fine-tuning process is performed using the
+training corpus of BFP dataset D, and each instance within D
+can be formally represented as a bug-fixing pair di = {b, f},
+where b = (c, m, s) comprises the global context obtained
+from the buggy class c, the intra-procedural context sliced
+from the buggy method m and the buggy statement s, and
+f denotes the human-written patch. The fine-tuning objective
+is to minimize the cross-entropy loss by learning the mapping
+b → f as a conditional probability p(f|b).
+3) Patch Inference: After fine-tuning CodeT5 for the pro-
+gram repair task, REPEATNPR can learn latent bug-fixing
+patterns and generate correct patches. During inference, RE-
+PEATNPR represents the given buggy statement with three
+pieces of token sequence: one for the given statement, the other
+two for its context. REPEATNPR follows the typical NPR

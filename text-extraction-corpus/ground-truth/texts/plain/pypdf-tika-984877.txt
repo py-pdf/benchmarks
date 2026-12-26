@@ -1,0 +1,92 @@
+NASA TECHNICAL NOTE
+f_
+I
+Z
+Z
+NASA TN D-6702
+COMPUTER PROGRAM
+FOR PRELIMINARY DESIGN ANALYSIS
+OF AXIAL-FLOW TURBINES
+by Arthur J. Glassman
+Lewis Research CeHter
+Clevela.d, Ohio 44135
+NATIONAL AERONAUTICS AND SPACE ADMINISTRATION • WASHINGTON, D. C. • MARCH 1972
+
+
+
+1. Report No. 2. Government Accession No. 3. Recipient's Catalog No.
+NASA TN D-6702
+4. Title and Subtitle 5. Report Date
+COMPUTER PROGRAM FOR PRELIMINARY DESIGN March 1972
+ANALYSIS OF AXIAL-FLOW TURBINES 6. Performing Organization Code
+7. Author(s)
+Arthur J. Glassman
+9. Performing Organization Name and Address
+Lewis Research Center
+National Aeronautics and Space Administration
+Cleveland, Ohio 44135
+12. Sponsoring Agency Name and Address
+National Aeronautics and Space Administration
+Washington D.C. 20546
+8. Performing Organization Report No.
+E-6603
+10. Work Unit No.
+764-74
+11. Contract or Grant No
+13. Type of Report and Per}od Covered
+Technical Note
+14. Sponsoring Agency Code
+15. Supplementary Notes
+16 Abstract
+The program method is based on a mean-diameter flow analysis. Input design requirements
+include power or pressure ratio, flow, temperature, pressure, and speed. Turbine designs
+are generated for any specified number of stages and for any of three types of velocity diagrams
+(symmetrical, zero exit swirl, or impulse). Exit turning vanes can be included in the design.
+Program output includes inlet and exit annulus dimensions, exit temperature and pressure, total
+and static efficieneies, blading angles, and last-stage critical velocity ratios. The report pre-
+sents the analysis method, a description of input and output with sample cases, and the program
+listing.
+17. Key Words (Suggested by Author(s))
+Turbines
+Axial-flow
+Design analysis
+19, Security Classif (of this reportr
+Unclassified
+18. Distribution Statement
+Unela ssified - unlimited
+20 Security C/assif Iof this page_
+Unclassified 21, No. 38
+of Pages ] 22 Price"
+$3.00
+" For:;:,Je b'/"c_.1t I',b.tl,:_rlalTechn<AI hfforr_._lJorl%'i'.,ice. SlJrlrsofl_:}ldVLr::'_n;._22]51
+
+
+
+COMPUTER PROGRAM FOR PRELIMINARY DESIGN ANALYSIS
+OF AXIAL-FLOW TURBINES
+by Arthur J. Glassman
+Lewis Research Center
+SUMMARY
+This report presents a computer program for the preliminary design analysis of
+axial-flow turbines. The computations are based on mean-diameter flow properties and
+do not consider any radial gradients. Given as input to the program are power or pres-
+sure ratio, mass flow rate, inlet temperature and pressure, rotative speed, inlet and exit
+diameters (either hub, mean, or tip), exit radius ratio or stator exit angle, turbine loss
+coefficient, and gas properties. Computations are then performed for any specified
+number of stages and for any of three types of velocity diagrams (symmetrical, zero
+exit swirl, or impulse). Exit turning vanes can be included in the design. The program
+output includes inlet and exit annulus dimensions, exit temperature and pressure, total
+and static efficiencies, blading angles, and last-stage critical velocity ratios.
+The analysis method, a complete description of input and output, and a FORTRAN IV
+program listing are presented in this report. Sample cases are included to illustrate
+use of the program.
+INTRODUCTION
+The preliminary analysis of a power or propulsion system involves many repetitive
+calculations to determine system performance, component performance, and component
+geometries over a range of conditions. This must be done in order to eventually deter-
+mine the best system and operating conditions. For this type of screening analysis,
+complete design accuracy and detail for the components are not necessary. Approximate
+and rapid generalized procedures rather than complex and time-consuming detailed de-
+sign procedures are sufficient to yield the desired component overall geometry and per-
+formance characteristics.
+This report presents a computer program for the preliminary design analysis of

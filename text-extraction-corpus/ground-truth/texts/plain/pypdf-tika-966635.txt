@@ -1,0 +1,67 @@
+Paul Balm
+June 29, 2001
+Commissioning meeting
+
+June 29,2001 Paul Balm 2
+• Getting a working run configuration
+• Reconstructing muons in real data
+• Event tagging
+• Creating d0ve displays
+• Pictures!
+• Conclusion
+
+June 29,2001 Paul Balm 3
+• Documentation describing common problems etc:
+http://annwm.lbl.gov/~leggett/D0/runcfg.shtml
+• Crash when trying to build rcfg from RawDataChunk
+in t150 - reported
+• Need to use rdc_run_config_mgr to build from RDC:
+• For SMT, things get worse- get “real-data cable-map”
+and build run config by hand... (ask expert)
+Edit fwk RCP:
+RCP runconfig = <run_config_mgr rdc_run_config_mgr>
+Add Register_rdc_run_config_mgr to OBJECTS file
+Rebuild executable
+Edit fwk RCP:
+RCP runconfig = <run_config_mgr rdc_run_config_mgr>
+Add Register_rdc_run_config_mgr to OBJECTS file
+Rebuild executable
+
+June 29,2001 Paul Balm 4
+“Online reco” (L3)
+• Use tsim_l3
+• Or use only pkgs you
+need:
+• in l3fmuo_test
+L3TMuoLocalTestPkg
+does local tracking in
+muon sys
+Offline reco
+• Use d0reco
+• unpack_reco
+• muo_hitreco
+• muo_segmentreco
+• muo_trackreco
+• see muon ID webpage
+t01.50.00 should work -
+that’s what I used
+t01.50.00 should work -
+that’s what I used
+
+June 29,2001 Paul Balm 5
+• Anywhere you have access to the tracks
+(L3TMuoLocalTestPkg::processEvent or
+muo_trackreco::processEvent), insert this:
+processEvent( edm::Event evt) {
+(...)
+vector<Track> trk_vec;
+vector<Track>::iterator trk_iter;
+for(trk_iter=trk_vec.begin(); trk_iter!=trk_vec.end();
+trk_iter++) {
+int n_segs = trk_iter->getSegmentVector().size();
+if(n_segs>1) {
+Tag mytag = Tag(“hasMultiSegmentMuonTrack”);
+evt.tag(mytag);
+}
+}
+}

@@ -1,0 +1,28 @@
+Online edition (c) 2009 Cambridge UP
+36 2 The term vocabulary and postings lists
+◮ Figure 2.9 Postings lists with skip pointers. The postings intersection can use a
+skip pointer when the end point is still less than the item on the other list.
+2.3 Faster postings list intersection via skip pointers
+In the remainder of this chapter, we will discuss extensions to postings list
+data structures and ways to increase the efficiency of using postings lists. Re-
+call the basic postings list intersection operation from Section 1.3 (page 10):
+we walk through the two postings lists simultaneously, in time linear in the
+total number of postings entries. If the list lengths are m and n, the intersec-
+tion takes O(m + n) operations. Can we do better than this? That is, empiri-
+cally, can we usually process postings list intersection in sublinear time? We
+can, if the index isn’t changing too fast.
+SKIP LIST One way to do this is to use a skip list by augmenting postings lists with
+skip pointers (at indexing time), as shown in Figure 2.9. Skip pointers are
+effectively shortcuts that allow us to avoid processing parts of the postings
+list that will not figure in the search results. The two questions are then where
+to place skip pointers and how to do efficient merging using skip pointers.
+Consider first efficient merging, with Figure 2.9 as an example. Suppose
+we’ve stepped through the lists in the figure until we have matched 8 on
+each list and moved it to the results list. We advance both pointers, giving us
+16 on the upper list and 41 on the lower list. The smallest item is then the
+element 16 on the top list. Rather than simply advancing the upper pointer,
+we first check the skip list pointer and note that 28 is also less than 41. Hence
+we can follow the skip list pointer, and then we advance the upper pointer
+to 28 . We thus avoid stepping to 19 and 23 on the upper list. A number
+of variant versions of postings list intersection with skip pointers is possible
+depending on when exactly you check the skip pointer. One version is shown

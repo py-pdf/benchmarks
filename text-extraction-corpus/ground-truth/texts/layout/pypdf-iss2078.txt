@@ -1,0 +1,381 @@
+                                                     Renewable and Sustainable Energy Reviews 183 (2023) 113508
+                                                                Contents lists available at ScienceDirect
+                                           Renewable and Sustainable Energy Reviews
+                                                        journal homepage: www.elsevier.com/locate/rser
+Original research article
+Sequence extraction-based low voltage ride-through control of
+grid-connected renewable energy systems
+Fayçal Benyamina a,b, Hafiz Ahmed c, Abdeldjabar Benrabah a, Farid Khoucha a,b, Yahia Achour a,
+Mohamed Benbouzid b,d,∗
+a Ecole Militaire Polytechnique, UER ELT, 16111 Algiers, Algeria
+b University of Brest, UMR CNRS 6027 IRDL, 29238 Brest, France
+c Nuclear AMRC, University of Sheffield, Derby DE73 5SS, UK
+d Shanghai Maritime University, Shanghai, China
+ARTICLE               INFO                             ABSTRACT
+Keywords:                                              Various faults can cause voltage sag in the power grid at different voltage levels across the network. Balanced
+Grid-connected converters                              or unbalanced voltage sags lead to grid instability by tripping off a large number of wind or solar power
+Low voltage ride-through                               plants from the electric power network. This is particularly problematic to maintain the stability of renewable
+Grid codes                                             energy-rich converter-dominated modern power systems. To mitigate the adverse effects of voltage sag, grid-
+Sequence extraction
+                                                       connected converters (GCCs) need to be capable of operating in self-healing and fault-tolerant mode by
+Grid-synchronization
+Adaptive observers                                     embedding low voltage ride-through (LVRT) capability into the control system of GCCs. In order to facilitate
+                                                       the implementation of LVRT capabilities for unbalanced faults, fast and accurate frequency-adaptive sequence
+                                                       extraction of grid voltages and currents is essential. This motivated the present work of making a systematic
+                                                       comparison of adaptive observer-based sequence extraction techniques to provide LVRT capabilities into the
+                                                       control system of GCCs. In order to show the effectiveness of each observer, various comparative analyses were
+                                                       performed through Matlab-based numerical simulation. Different observers were benchmarked by the dynamic
+                                                       performance improvement during the low-voltage fault period. Experimental results using a laboratory-scale
+                                                       prototype GCC show that adaptive observers are a suitable choice of sequence extractors for LVRT operation of
+                                                       grid-connected converters in unbalanced and distorted grids. The results obtained in this work will contribute
+                                                       to enhancing the stability of modern power systems that are getting more and more converter-dominated.
+1. Introduction                                                                           of major concern for electric utilities around the world [9]. DERs
+                                                                                          are typically connected to the grid through grid-connected converters
+    In light of the recent developments around the net-zero carbon                        (GCCs), thereby making the grid slowly converter-dominated [10,11].
+emission target by 2050, fossil fuels are slowly losing their position                    It is to be noted here that high penetration of power converters will
+as the main source of electric energy generation [1,2]. The hazardous
+                                                                                          cause various adverse phenomena on the utility grid, especially in terms
+and harmful effects of fossil fuel-based energy generation are well
+                                                                                          of power quality, reliability, voltage/frequency instability, etc. [12,13].
+documented [3,4]. Considering the role of fossil fuels on harmful gas
+emissions, researchers around the world made significant efforts to                       This motivated researchers to work on the control of GCCs to ensure
+look for alternative sources of low-carbon electric power generation                      efficient and grid-friendly integration of GCCs into the utility grid [14].
+[5,6]. Out of various alternative solutions, renewable energy sources                         Efficient integration of DERs in a converter-dominated power grid
+(RES) became very popular in recent times as they are abundant,                           is a very challenging task due to various power quality and volt-
+clean, sustainable, and provide good economic value in the long-term.                     age/frequency stability issues [15]. To mitigate these issues, exten-
+This gives rise to the modern electric power systems where RES-based                      sive rules and grid codes (GCs) are developed by various regulating
+distributed energy resources (DERs) are slowly starting to become a                       authorities around the world to ensure stable, safe, and continuous
+major supplier of electric power to the utility grid, thereby significantly               electric power transfer from DERs into the utility grid [16,17]. Grid
+reducing overall carbon emissions [7,8].
+                                                                                          codes are typically very extensive and cover many topics. Some of the
+    As the penetration of DERs is slowly increasing, efficient integration
+                                                                                          popular requirements mentioned in the grid codes are power quality
+of these energy sources to the conventional power grid became a point
+  ∗ Corresponding author at: University of Brest, UMR CNRS 6027 IRDL, 29238 Brest, France.
+     E-mail address: Mohamed.Benbouzid@univ-brest.fr (M. Benbouzid).
+https://doi.org/10.1016/j.rser.2023.113508
+Received 14 January 2022; Received in revised form 8 June 2023; Accepted 26 June 2023
+Available online 6 July 2023
+1364-0321/© 2023 Elsevier Ltd. All rights reserved.
+
+F. Benyamina et al.                                                                                  Renewable and Sustainable Energy Reviews 183 (2023) 113508
+   Nomenclature                                                                  PI                    Proportional integrator
+                                                                                 PLL                   Phase-locked loop
+   Δω                    Deviation from the nominal frequency
+                                                                                 PNS                   Positive and negative sequences
+   ΔP                    Required power decrement
+                                                                                 RES                   Renewable energy sources
+   η                     Frequency adaptation tuning gain
+                                                                                 SAO                   SOGI-type adaptive observer
+   ̂x, ̂z                Estimated variables
+                                                                                 SOGI                  Second-order generalized integrator
+   , z                 State matrix
+                                                                                 STF                   Self-tuning filter
+   , z                 Output matrix
+                                                                                 SYRF                  Synchronous reference frame
+    = [1 2]           Observer gain matrix
+                                                                                 THD                   Total Harmonic Distortion
+   ω, θ                  Grid frequency and phase angle
+                                                                                 VSI                   Voltage source inverter
+   ωn                    Nominal frequency
+   υa,b,c                Line voltages
+   υ⟂
+    a,b,c                Orthogonal line voltages
+   υia,b,c               Inverter output voltages                             support strategy [22,23]. Grid voltage sags are categorized into two
+   εmax                  Maximum line over-current                            types, symmetrical when all phases have the same voltage level, and
+   ia,b,c                Line currents                                        asymmetrical when the voltage levels of individual phases are unequal.
+   iref                  Current references                                   Problems that arise due to symmetrical and asymmetrical voltage sags
+   ith                   Threshold value of line currents                     are summarized below [24,25]:
+   L                     Line filter inductance                                   • Fault-induced high-current injection by the GCC may damage the
+   O                     Observability matrix                                       IGBT switches due to over-current flow.
+   p0, pc2, ps2          Instantaneous and oscillating terms of ac-               • Double fundamental frequency oscillation appears in the output
+                         tive power                                                 power and the DC-link voltage of the GCC.
+   Pmax                  Maximal generator power                                  • DC-link voltage oscillations reduce the capacitor lifetime.
+   Pnom                  Nominal generator power                                  • DC-link voltage oscillations make the reference current non-
+   Pref, Qref            Active and reactive power references                       sinusoidal, thereby deteriorating the power quality.
+   qυa,b,c               Quadrature line voltages
+                                                                                 To mitigate the issues summarized above, symmetrical and asym-
+   q0, qc2, qs2          Instantaneous and oscillating terms of reac-         metrical LVRT capable control scheme development is essential. The
+                         tive power                                           LVRT capable control system must ensure some objectives that are, (1)
+   Qp                    Reactive current ratio                               reactive power injection to support the grid during voltage sags as per
+   R                     Line filter resistance                               grid codes requirements [26], (2) active power curtailment depending
+   T                     Transformation matrix                                on the fault depth [27], (3) real-time sequences extraction for negative
+   Vg                    Grid voltage level                                   sequence cancellation [28], (4) new current references calculation in
+   x+,−,0                Positive, negative, and zero sequences               both positive and negative sequences for double frequency active power
+   xp,n                  Positive and negative components terms               oscillation mitigation under unbalanced sag [29,30], (5) limiting the
+                         Direct and quadrature axes terms                     injected currents to protect the inverter from over-current tripping
+   xd,q
+                                                                              [31], and (6) dual current controller ensuring the safe integration under
+   ANF                   Adaptive notch filter
+                                                                              a wide range of grid voltages [32]. Some recent results in this topic that
+   DC                    Direct current
+                                                                              satisfy some of these objectives can be found in [33,34].
+   DERs                  Distributed energy resources
+                                                                                 It is to be noted here that in this work, our focus is on the LVRT con-
+   FRT                   Fault ride-through                                   trol of grid-connected RES, where a GCC acts as an interface between
+   GAO                   Global adaptive observer                             the RES and the grid. In certain cases, e.g. doubly-fed induction gen-
+   GCCs                  Grid-connected converters                            erator (DFIG)-based grid-connected RES, the stator of DFIG is directly
+   GCs                   Grid codes                                           connected to the grid. This necessitates the development of DFIG-
+   GNAO                  Gain normalized adaptive observer                    specific control approaches such as demagnetization control [35–37]
+   IGBT                  Insulated gate bipolar transistor                    and feed-forward control [38–40], which are typically not applicable to
+   LVRT                  Low voltage ride-through                             other types of grid-connection topology. As such, a detailed review of
+   PCC                   Point of common coupling                             LVRT control system development for DFIG-based RES is avoided here
+                                                                              and interested readers may consult the review papers [41–44], and the
+                                                                              references therein for a comprehensive overview of this topic.
+                                                                                 As highlighted in the LVRT objectives, dual-loop, i.e., positive and
+standards at the point of common coupling (PCC) to the grid, active           negative sequence controllers are essential to mitigate the adverse
+and reactive power regulation, voltage and frequency control, accurate        effects of asymmetrical voltage sags [45]. In order to facilitate the im-
+grid-synchronization, fault ride-through (FRT) capability, etc. [18,19].      plementation of such controllers, fast and accurate frequency-adaptive
+   Out of the various requirements mentioned in the GCs, the focus            sequence extraction of grid voltages and currents are essential. In this
+of this work is particularly on the FRT capability. Momentary or              regard, several estimators are available in the literature. Some popular
+short-term voltage fluctuations are very common in the utility grid.          estimators are Kalman filter [46], demodulation [47,48], second-order
+In practice, due to various faults, grid voltage amplitude may drop           generalized integrator (SOGI) [49], adaptive notch filter (ANF) [50],
+well below (e.g. 50%) the nominal value. Many GCs require that                open-loop techniques [51], self-tuning filter (STF) [52], adaptive ob-
+the DER be connected despite this large voltage drop/sag. As such,            servers [53,54], to name a few. These estimators have their own merits
+FRT ability in the form of low voltage ride-through (LVRT) capability         and demerits.
+should be embedded into the control system of GCCs [20,21]. This                 These estimators operate by generating orthogonal signals from the
+permits ensuring an uninterrupted grid integration even under large           measured three-phase voltages and currents. Then, by applying the
+voltage sags and subsequently enhances the grid stability by voltage          symmetrical components theory [55], positive and negative sequence
+                                                                           2
+
+F. Benyamina et al.                                                                                          Renewable and Sustainable Energy Reviews 183 (2023) 113508
+components can easily be separated. Separated components can be used
+inside a traditional synchronous reference frame phase-locked loop
+(SYRF-PLL) [56] to make the overall operation grid frequency-adaptive.
+In the relevant literature, SOGI [49], ANF [50], and STF [52] are some
+of the most popular and widely used orthogonal signal generators.
+These filters use a linear harmonic oscillator model and based on this
+model the filtering task is performed. These filters have a band-pass
+property, which helps to reduce the effect of harmonics. However, the
+dynamic tuning range of these filters is limited if complex-conjugate
+poles are considered [57]. In the presence of noisy measurements, the                     Fig. 1. Three-phase distributed grid-connected renewable energy system.
+Kalman filter [46] can be considered as a suitable orthogonal signal
+generator. However, it is difficult to tune, as it requires information             Table 1
+about the process and measurement noise characteristics. Moreover, it               System parameters.
+is also computationally demanding for real-time applications [58]. In                Parameters                               Symbol                      Value
+this context, adaptive observer-based sequence extraction techniques                 Nominal power                            Pnom                        500 W
+can be considered as a suitable choice since these observers have very               DC link                                  Vdc                         200 V
+fast convergence properties [53,54] unlike second-order band-pass type               Grid voltage                             Vg rms                      110 V
+                                                                                                                                 l−l
+filters. Moreover, they are not computationally demanding like the                   Grid frequency                           fg                          50 Hz
+                                                                                     Switching frequency                      fsw                         10 kHz
+Kalman filter and can be tuned easily using pole placement. As such,                 Filter resistance                        R                           0.3 Ω
+in this work, adaptive observers have been considered as the positive                Filter inductance                        L                           11 mH
+and negative sequence extraction techniques.                                         Sampling time                            Ts                          0.05 ms
+    In a recent work [28,59], a comparative analysis has been presented
+to show the suitability of these adaptive observer-based sequence ex-
+traction techniques on synthetic grid voltages. This motivated the
+                                                                                    Comprehensive numerical simulation results using various challenging
+present work of making a systematic comparison of these techniques
+                                                                                    LVRT scenarios are provided in Section 4. Details of the laboratory-
+to provide LVRT capabilities into the control system of GCCs. For this
+                                                                                    scale hardware setup and extensive experimental results are provided
+purpose, sequence extraction-based current controllers are adopted in
+                                                                                    in Section 5. Finally, Section 7 concludes the paper.
+this work, which is motivated by [60]. The key features of this work
+are summarized as follows:
+                                                                                    2. Overview of the studied system
+    • A control solution is proposed for ensuring reactive power in-
+      jection as a priority to alleviate the negative effects of volt-              2.1. System description
+      age sag. The reactive power set-point is determined as per GCs
+      requirements, ensuring stable and reliable grid operation.                        Fig. 1 shows the overview of the considered system. It is composed
+    • The injected currents are limited within a threshold value un-                of a two-level voltage source inverter (VSI) which is typically powered
+      der balanced or unbalanced sags, which helps avoid converter                  by a direct current (DC) source to emulate the RES. The VSI is then
+      over-current-related tripping. Thus, the proposed solution ensures            connected to the main grid at the point of common coupling (PCC)
+      system stability and prevents unnecessary interruptions in power              through the output filter, which is inductive in our case. All the system
+      delivery.                                                                     parameters are listed in Table 1.
+    • The current limiting property is based on reducing the active                     By applying Kirchhoff’s laws to the circuit in Fig. 1, the following
+      power reference while maintaining the reactive power reference                relationships between the electrical parameters are obtained:
+      within GCs requirements. This proposed approach optimizes the
+      power flow within the maximum inverter capacity and ensures                   ⎧   dia
+                                                                                    ⎪ L      = υia − υa − Ria
+      compliance with grid regulations.                                             ⎪    dt
+    • Grid voltage sequences and their angular frequency are synthe-                ⎪   dib
+                                                                                    ⎨ L      = υib − υb − Rib                                                  (1)
+      sized using the studied adaptive observers. This proposed feature             ⎪    dt
+      offers an improved estimation and control framework compared                  ⎪ L dic  = υic − υc − Ric
+                                                                                    ⎪
+      to conventional approaches, leading to enhanced performance                   ⎩    dt
+      and robustness in grid-connected inverter systems.
+                                                                                    where υa, υb, υc are the grid phase voltages, υia, υib, υic are the inverter
+    • A detailed formulation is provided to calculate current references
+                                                                                    output phase voltages. ia, ib, ic are the grid line currents, L is the line
+      in the synchronous reference frame (SYRF) in both positive and
+                                                                                    filter inductor, and R is the parasitic resistance of the line inductor.
+      negative sequences (PNS). This formulation enables the suppres-
+                                                                                        In order to study the system under generic grid voltages, i.e., bal-
+      sion of active output power oscillations, which is crucial for main-
+                                                                                    anced or unbalanced situations, both PNS should be considered. Con-
+      taining grid stability and avoiding DC-link voltage fluctuations
+                                                                                    sidering the simplicity of the SYRF in grid-connected converters control
+      leading to capacitors damage.
+                                                                                    [1], Eq. (1) is transformed in SYRF by taking into account both PNS:
+    • Actual current sequences are obtained through the designed
+      adaptive observers and then controlled separately using a dual-               ⎧   dip d
+                                                                                      L      = −Rip d + Lωip q + υp id − υp d
+      controller approach to achieve all the LVRT common options.                   ⎪    dt
+                                                                                    ⎪
+      By employing these adaptive observers, accurate estimation and                ⎪   dip q
+      flexible current control are ensured, thereby enabling an effective           ⎪ L  dt  = −Rip q − Lωip d + υp iq − υp q
+                                                                                                                                                               (2)
+      LVRT implementation and grid synchronization under various                    ⎨   din
+                                                                                    ⎪     d
+      grid faulty conditions.                                                       ⎪ L  dt  = −Rin d − Lωin q + υn id −υn d
+                                                                                    ⎪   din
+    The rest of this paper is organized as follows: Section 2 introduces            ⎪ L    q = −Rin q + Lωin d + υn iq − υn
+                                                                                    ⎩                                 q
+the used system with its modeling in SYRF-coordinate. Moreover, all                      dt
+GCCs control requirements are also detailed here. In Section 3, de-                 where subscripts d and q represent the direct and quadrature axes of
+tails of the grid-synchronizing PNS extraction techniques are given.                SYRF, superscripts p and n represent the positive and negative sequence
+                                                                                 3
+
+F. Benyamina et al.                                                                                   Renewable and Sustainable Energy Reviews 183 (2023) 113508
+components of voltage and currents. The delivered powers can then be           2.2.2. Current reference generation
+written as [61]:                                                                   As previously mentioned, unbalanced faults generate double the
+{                                                                              fundamental grid-frequency active power oscillations. These oscilla-
+  p(t) = p0 + pc2 cos(2ωt) + ps2 sin(2ωt)
+                                                                       (3)     tions should be eliminated to facilitate smooth grid integration of the
+  q(t) = q0 + qc2 cos(2ωt) + qs2 sin(2ωt)
+                                                                               RES. For this issue, SYRF reference currents are determined based on
+where p0 and q0 represent the instantaneous active and reactive powers.        Eq. (4) by forcing both pc2 and ps2 to become zero:
+Under the fault-free state, p0 and q0 are constants and correspond              ip          υp    υp     υn    υn  −1
+                                                                               ⎡     ⎤
+to active and reactive power references without any oscillations. The          ⎢ dref ⎥    ⎡ d     q      d      q ⎤  ⎡ Pref ⎤
+                                                                                 ip        ⎢ υn   υn     υp    υp ⎥   ⎢     ⎥
+oscillating terms pc2, ps2, qc2, and qs2 appear only under the unbalanced      ⎢ qref ⎥ = 2 ⎢ d    q      d      q ⎥     0
+                                                                               ⎢     ⎥     ⎢                      ⎥   ⎢     ⎥                         (7)
+grid voltages. All the terms in Eq. (3) are expressed as:                      ⎢ in  ⎥   3  υn   −υn    −υp    υp     ⎢  0  ⎥
+                                                                               ⎢ dref ⎥    ⎢ q      d      q    d ⎥   ⎢⎣    ⎥⎦
+           ⎡ υp    υp     υn     υn ⎤                                          ⎢⎣ in ⎥⎦    ⎢⎣ υp −υp     υn    −υn ⎥⎦  Qref
+              d     q      d      q                                                          q      d     q      d
+                                                                                 qref
+⎡ p0 ⎤     ⎢ υn    υn     υp     υp ⎥ ip
+⎢ pc2 ⎥    ⎢  d     q      d      q ⎥ ⎡ d ⎤                                    where, Pref and Qref represent the active and reactive power refer-
+    ⎥      ⎢ υn                  υp ⎥ ⎢ ip ⎥
+⎢ ps2 = 3  ⎢  q   −υn d  −υp q    d ⎥ ⎢ q ⎥                                    ences, respectively. Qref is selected using the grid code requirements,
+⎢   ⎥
+⎢ q0 ⎥   2 ⎢ υp   −υp     υn    −υn ⎥ ⎢ in ⎥                           (4)     while Pref is determined based on the active power curtailment process
+           ⎢  q      d     q       d ⎥ ⎢ d ⎥
+⎢ qc2 ⎥                   υp        ⎥ ⎢⎣ in ⎥                                  when the injected currents must be limited to the threshold value
+⎢⎣  ⎥      ⎢ υn
+  qs2 ⎦    ⎢  q   −υn d    q    −υp d ⎥ q ⎦                                    [31,62]. Therefore, the current references represented in SYRF are
+           ⎢                        ⎥
+           ⎣ −υn d −υn q  υp d   υp q ⎦                                        expressed as [60,63]:
+                                                                                ip
+                                                                               ⎡     ⎤           υp             υp
+                                                                                 dref ⎥        ⎡  d ⎤          ⎡ d ⎤
+2.2. Control requirements                                                      ⎢ ip            ⎢ υp ⎥          ⎢   ⎥
+                                                                               ⎢     ⎥
+                                                                               ⎢ qref ⎥  2Pref ⎢  q ⎥   2Qref  ⎢ −υp q ⎥
+                                                                                      =        ⎢    ⎥ +        ⎢   ⎥                                  (8)
+                                                                               ⎢ in  ⎥    3A   ⎢ −υn ⎥    3B   ⎢ υn ⎥
+    In order to avoid the disconnection of GCCs from the utility grid          ⎢ dref ⎥            d             d
+                                                                                               ⎢    ⎥          ⎢   ⎥
+under symmetrical or asymmetrical voltage sags, the control struc-             ⎢⎣ in ⎥⎦        ⎣ −υn q ⎦       ⎣ −υn q ⎦
+                                                                                 qref
+ture must meet some requirements to ride through this fault. These
+                                                                               where,
+requirements are summarized below:
+                                                                                     d + υp2       d + υn2
+    • Current-limiting control: Peak current limiter-enabled LVRT              A = (υp2    q) − (υn2    q)
+      control is necessary to improve the grid stability under voltage
+                                                                                      d + υp2      d + υn2
+                                                                               B = (υp2    q) + (υn2    q)
+      sags, protect the inverter and the semiconductor switches from
+      over-current damages, ignore active power oscillations under un-         2.2.3. Current limiting process
+      balanced faults, and ensure a continuous grid connection even                The main purpose of the current limiter is to enhance the protective
+      under faulty grid conditions.                                            measures for the GCCs under faulty conditions. The current controller
+    • Reactive power injection: The designed control architecture is           should prohibit the line currents to exceed their threshold value, which
+      focused mainly on reactive power injection as per GCs to support         is defined as the maximum permissible peak line currents. The equation
+      the grid during voltage sags, generate new current references on         that describes this process in the natural reference frame is as follows
+      SYRF dealing with active power fluctuations, and maintain the            [64]:
+      injected currents below the threshold value even under balanced                             iref > ith
+                                                                                     ⎧  ith        j
+      or unbalanced faults.                                                    iref  ⎪          | | | | | | | iref
+                                                                                j  = ⎨ −ith  ,    j  < −ith                                           (9)
+    These control requirements are achieved through the control struc-               ⎪ iref     | otherwise
+                                                                                     ⎩  j       |
+ture shown in Fig. 2. The remainder of this Section provides the details
+of individual blocks while the details of PNS extraction techniques are        where, j = a, b, c denote the individual phases and ith is the threshold
+given in Section 3.                                                            value of line-currents. ith is considered as 1.5 p.u. in this paper.
+                                                                                   Considering a sinusoidal signal x(t) with an angular frequency ω,
+                                                                               magnitude A, and a phase shift φ, each line-currents can be expressed
+2.2.1. Grid code requirements                                                  as follows:
+    Active and reactive power references are determined based on the
+                                                                               x(t) = A cos(ωt + φ)                                                 (10)
+grid voltage level. Under normal operation (i.e. Vg (p.u.) = 1), injected
+active power corresponds exactly to the nominal value of the GCCs with             Since the main issue in the current limiting implementation is the
+the reactive power being zero, i.e., Pref = Pnom, Qref = 0 VAr. However,       accurate magnitude calculation, the estimator considered in [62] is
+under grid voltage sags (Vg (p.u.) < 1), recent GCs mandate reactive           used here as it is fast and easy to implement:
+power injection to support the grid voltage and enhance its stability               √                     )2
+                                                                                                   (dx(t)
+[26].                                                                          A =    (x(t))2 + 1                                                   (11)
+                                                                                               ω2     dt
+    As shown in Fig. 3, the required reactive current is selected as
+a function of the rated converter current. This relationship is mainly             As explained in [31], the used current limiter is based on current
+based on the voltage level as expressed in the following equation:             magnitude regulation to the threshold value. This is achieved firstly by
+                                                                               converting the obtained current references into the natural reference
+      ⎧     1,         0 ≤ Vg < 0.5                                            frame and computing their magnitudes. Moreover, to consider both
+      ⎪
+Qp =  ⎨ 2(1 − Vg) ,  ||||||| 0.5 ≤ Vg < 0.9                            (5)     balanced and unbalanced situations, this limiter selects the maximum
+      ⎪     0,        0.9 ≤ Vg < 1.1                                           line currents and calculates its error regarding the threshold value.
+      ⎩
+                                                                               Thus, the following equation is obtained:
+    The new reactive power reference is therefore defined as:
+                                                                               εmax = max(Aia, Aib, Aic) − ith                                      (12)
+Qref = Qp ⋅ Pmax                                                       (6)
+                                                                                   Since the reactive power reference is selected by the grid codes,
+where Pmax is the full available power of the generator.                       the only way to limit the line currents is to decrease the active power
+                                                                            4
+
+F. Benyamina et al.                                                                                         Renewable and Sustainable Energy Reviews 183 (2023) 113508
+                                                       Fig. 2. Block diagram of the proposed control strategy.
+                                                                                    2.2.4. Dual current controller
+                                                                                       The adopted current controller shown in Fig. 4 is working at SYRF
+                                                                                    using proportional integrator (PI) regulators. The duality concept con-
+                                                                                    cerns the PNS control simultaneously, i.e., under normal grid voltages,
+                                                                                    injected power references are ensured only by regulating the positive
+                                                                                    currents. However, under faulty grid voltages, it is necessary to control
+                                                                                    the negative currents and eliminate the active power oscillations.
+                                                                                       According to the power reference values, the current references are
+                                                                                    determined based on Eq. (8). These currents are then regulated via
+                                                                                    PI controllers, added to the feedforward and cross-coupling terms, the
+                                                                                    obtained commands are sent to the inverter through a pulse width
+                                                                                    modulation block [31,65]. For the controller, the objective is to achieve
+                                                                                                                                       (
+                                                                                                                                        im
+                                                                                    zero steady-state tracking error, i.e., limt→∞       dqref − im    = 0, m ∈
+                                                                                                                                                 dq)
+                                                                                    {p, n}, where ref indicates the reference value and the im
+                                                                                                                                                 dq are obtained
+                                                                                    through the sequence estimators detailed in Section 3.
+                                                                                    2.2.5. Grid-synchronization-based sequence extraction
+Fig. 3. Reactive current injection to support/limit voltage during low voltage         In order to achieve better control of active and reactive powers
+ride-through/high voltage ride-through.                                             under balanced or unbalanced grid voltages, accurate grid frequency es-
+                                                                                    timation and voltages/currents sequences extraction are necessary. As
+                                                                                    discussed in the Introduction section, to address this issue, several es-
+reference and observe its effect in the line-current magnitudes. The                timators have been proposed in the literature. The focus of the present
+required power that should be reduced (ΔP) is determined via a simple               paper is to make a systematic comparison of adaptive observer-based
+integral controller with tuning gain ki:                                            sequence extraction techniques in LVRT capabilities improvement. The
+                                                                                    following section discusses in detail these techniques.
+ΔP = ki ∫   εmax ⋅ dt                                                    (13)          Sequence separation is also important to quantify the voltage fault
+                                                                                    level and therefore apply the grid code requirements. The equation that
+    In this case, the new active power reference can be expressed                   describes this quantification is given as follows [66]:
+mathematically as:                                                                             υp d
+                                                                                    Vg(pu) =  υpeak                                                          (16)
+Pref = Pnom − ΔP                                                         (14)                  nom
+                                                                                                    √
+                                                                                                       3 ⋅ V rms 2
+                                                                                    where, υpeak            g l−l, and υp d is obtained using voltage sequences
+                                                                                             nom =
+    It should be mentioned that under severe voltage sags, currents                 estimator.
+increase excessively, and ΔP will be higher than Pnom. In this case, the
+full available power of the generator Pmax should be reduced and the                3. Adaptive observer-based grid-synchronization
+power references can be calculated as follows:
+                                                                                       Grid voltages in a generic (symmetrical/asymmetrical) form are
+⎧ Pref = 0                                                                          composed of positive (+), negative (−), and zero (0) sequence com-
+⎪
+⎨ Pmax = 2 ⋅ Pnom − ΔP                                                   (15)       ponents. Since the studied system represents a three-leg three-wire
+⎪ Qref = Qp ⋅ Pmax                                                                  inverter, the zero (0) sequence component has no impact on the system
+⎩
+                                                                                5
