@@ -260,12 +260,6 @@ def fold_lookalikes(text: str) -> str:
     return text.translate(LOOKALIKES)
 
 
-def collapse_whitespace(text: str) -> str:
-    """Collapse runs of spaces to one and remove empty lines and line ends."""
-    lines = (re.sub(r" +", " ", line).strip() for line in text.split("\n"))
-    return "\n".join(line for line in lines if line)
-
-
 def get_characters_and_gaps(text: str) -> tuple[str, list[int]]:
     """
     Split a text into its non-whitespace characters and the gaps before them.
@@ -416,12 +410,14 @@ def count_whitespace_errors(text: str, ground_truth: str) -> WhitespaceErrors | 
 
 def calculate_similarity(text: str, ground_truth: str) -> float:
     """
-    Calculate the Levenshtein ratio of two texts, as the main benchmark does.
+    Calculate the Levenshtein ratio of two texts.
 
-    Runs of spaces are collapsed first.
+    Every run of spaces and line breaks counts as one space. Otherwise a space
+    in the place of a line break would be worse than no whitespace at all, and
+    line breaks have measures of their own.
     """
-    text = collapse_whitespace(fold_lookalikes(normalize_text(text)))
-    ground_truth = collapse_whitespace(fold_lookalikes(normalize_text(ground_truth)))
+    text = " ".join(fold_lookalikes(normalize_text(text)).split())
+    ground_truth = " ".join(fold_lookalikes(normalize_text(ground_truth)).split())
     if not text and not ground_truth:
         return 1.0
     return Levenshtein.ratio(text, ground_truth)

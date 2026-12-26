@@ -64,6 +64,14 @@ MIN_HORIZONTAL = 0.2
 MAX_LOST = 0.1
 # Cosine of the angle from which text counts as turned against the page.
 STRAIGHT = 0.9
+# Sine of the angle to both axes of the page from which text counts as slanted.
+SLANTED = 0.2
+# Words of slanted text are on one line if the space between them is smaller than
+# this many times the font size, or CLOSE if the text changes its direction.
+NEAR = 4
+CLOSE = 3
+# They don't overlap by more than this share of the font size.
+OVERLAP = 0.3
 # Shorter pieces of text don't tell how wide a column of a layout text is.
 MIN_COLUMN_CHARACTERS = 10
 
@@ -96,8 +104,19 @@ class Place:
     y: float
     width: float
     size: float
-    # Its text runs in another direction than most text of the page.
-    turned: bool
+    # The direction in which its text runs, as a unit vector; (1, 0) is that of
+    # most text of the page.
+    direction: tuple[float, float] = HORIZONTAL
+
+    @property
+    def turned(self) -> bool:
+        """Whether its text runs in another direction than most of the page."""
+        return abs(self.direction[0]) < STRAIGHT
+
+    @property
+    def slanted(self) -> bool:
+        """Whether its text runs along none of the axes of the page."""
+        return min(map(abs, self.direction)) > SLANTED
 
 
 @dataclass
@@ -392,9 +411,12 @@ def get_places(page: MergedPage, path: Path, page_index: int) -> list[Place | No
         x, y = character["origin"]
         left, top, right, bottom = character["bbox"]
         width = abs((right - left) * cosine) + abs((bottom - top) * sine)
-        turned = abs(direction[0] * cosine + direction[1] * sine) < STRAIGHT
+        relative = (
+            direction[0] * cosine + direction[1] * sine,
+            direction[1] * cosine - direction[0] * sine,
+        )
         along, across = x * cosine + y * sine, y * cosine - x * sine
-        located.append((part, Place(along, across, width, size, turned)))
+        located.append((part, Place(along, across, width, size, relative)))
     # Repeated numbers of a table can be matched with the wrong row if the two
     # texts have another order, so the order of the rows is tried as well.
     by_rows = sorted(located, key=lambda item: (round(item[1].y), item[1].x))
@@ -490,22 +512,58 @@ def count_neighbors(page: MergedPage, places: list[Place | None]) -> int:
     )
 
 
+def check_same_line(before: Place, after: Place) -> bool:
+    """
+    Check whether a character follows another one on the same line.
+
+    Slanted text moves up or down the page without starting a new line, so the
+    distances are those along and across its own direction. Text that changes
+    its direction, like the name of a winding road, has to be close.
+    """
+    size = max(before.size, after.size)
+    x, y = after.x - before.x, after.y - before.y
+    if before.slanted or after.slanted:
+        cosine, sine = before.direction
+        if cosine * after.direction[0] + sine * after.direction[1] < STRAIGHT:
+            return math.hypot(x, y) < before.width + CLOSE * size
+        along, across = x * cosine + y * sine, abs(y * cosine - x * sine)
+    elif before.turned and after.turned:
+        along, across = abs(y), abs(x)
+    else:
+        along, across = x, abs(y)
+    return across <= LINE_DISTANCE * size and along >= -size
+
+
+def check_next_word(before: Place, after: Place) -> bool:
+    """Check whether a character starts the next word of a line of slanted text."""
+    size = max(before.size, after.size)
+    space = math.hypot(after.x - before.x, after.y - before.y) - before.width
+    return (
+        before.slanted
+        and after.slanted
+        and -OVERLAP * size < space < NEAR * size
+        and check_same_line(before, after)
+    )
+
+
 def set_line_breaks(page: MergedPage, places: list[Place | None]) -> None:
     """
-    Decide by the positions of the characters which disputed gaps are line breaks.
+    Decide by the positions of the characters which gaps are line breaks.
 
-    Characters without a position keep what most libraries say.
+    These are the gaps on which the libraries differ. In slanted text, they are
+    also those that every library takes for a line break, as the libraries
+    measure along the axes of the page. Characters without a position keep what
+    most libraries say.
     """
-    for index in page.disputed_lines:
+    for index in range(1, len(page.characters)):
         before, after = places[index - 1], places[index]
         if page.gaps[index] == NO_GAP or not before or not after:
             continue
-        size = max(before.size, after.size)
-        along, across = after.x - before.x, abs(after.y - before.y)
-        if before.turned and after.turned:
-            along, across = across, abs(along)
-        other_line = across > LINE_DISTANCE * size or along < -size
-        page.gaps[index] = NEWLINE if other_line else SPACE
+        if index in page.disputed_lines:
+            same_line = check_same_line(before, after)
+            page.gaps[index] = SPACE if same_line else NEWLINE
+        elif page.gaps[index] == NEWLINE and check_next_word(before, after):
+            page.gaps[index] = SPACE
 
 
 def split_segments(page: MergedPage, places: list[Place | None]) -> list[Segment]:
