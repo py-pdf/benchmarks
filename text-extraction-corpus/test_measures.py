@@ -4,8 +4,12 @@ Tests of the measures of the text extraction benchmark.
     uv run --with pytest pytest text-extraction-corpus
 """
 
+import io
+import zipfile
+
+import corpus
 import pytest
-from corpus import get_producer_family, get_string_literals
+from corpus import Document, get_producer_family, get_string_literals
 from ground_truth import (
     LIBRARIES,
     NEWLINE,
@@ -17,6 +21,7 @@ from ground_truth import (
     Segment,
     apply_decisions,
     arrange_rows,
+    check_same_line,
     load_decisions,
     load_exclusions,
     load_texts,
@@ -24,6 +29,7 @@ from ground_truth import (
     render_layout,
     render_page,
     repair_places,
+    set_line_breaks,
     split_segments,
 )
 from measures import (
@@ -210,8 +216,18 @@ def test_count_whitespace_errors__style_gaps(
 
 
 def test_calculate_similarity() -> None:
-    """The similarity ignores runs of spaces and empty lines."""
-    assert calculate_similarity("a  b\n\nc", "a b\nc") == 1.0
+    """The similarity ignores how long whitespace is and whether it breaks a line."""
+    assert calculate_similarity("a  b\n\nc", "a b c") == 1.0
+
+
+def test_calculate_similarity__missing_whitespace() -> None:
+    """A space in the place of a line break is better than no whitespace."""
+    expected = "Line 1\nLine 2"
+
+    with_space = calculate_similarity("Line 1 Line 2", expected)
+    without = calculate_similarity("Line 1Line 2", expected)
+
+    assert with_space > without
 
 
 def test_calculate_column_deviation__aligned() -> None:
@@ -516,7 +532,7 @@ def _create_page(text: str) -> MergedPage:
 def _create_places(*words: tuple[str, float, float]) -> list[Place | None]:
     """Create the places of words at (x, y), with glyphs of 5 x 10 points."""
     return [
-        Place(x + 5 * index, y, 5, 10, False)
+        Place(x + 5 * index, y, 5, 10)
         for word, x, y in words
         for index in range(len(word))
     ]
@@ -605,6 +621,128 @@ def test_arrange_rows__unplaced() -> None:
     )
 
     assert [[segment.text for segment in row] for row in rows] == [["one"], ["unknown"]]
+
+
+@pytest.mark.parametrize(
+    ("direction", "after", "expected"),
+    [
+        pytest.param((1, 0), (10, 0), SPACE, id="same-line"),
+        pytest.param((1, 0), (0, 12), NEWLINE, id="next-line"),
+        pytest.param((0.8, 0.6), (8, 6), SPACE, id="slanted-same-line"),
+        pytest.param((0.8, 0.6), (-7.2, 9.6), NEWLINE, id="slanted-next-line"),
+        pytest.param((0, -1), (0, -10), SPACE, id="vertical-same-line"),
+        pytest.param((0, -1), (12, 0), NEWLINE, id="vertical-next-line"),
+        pytest.param((0, -1), (0, 40), SPACE, id="vertical-drawn-backwards"),
+    ],
+)
+def test_set_line_breaks(
+    direction: tuple[float, float], after: tuple[float, float], expected: int
+) -> None:
+    """A disputed line break is decided along the direction of the text."""
+    page = _create_page("a b")
+    page.disputed_lines = {1}
+
+    set_line_breaks(
+        page, [Place(0, 0, 5, 10, direction), Place(*after, 5, 10, direction)]
+    )
+
+    assert page.gaps[1] == expected
+
+
+@pytest.mark.parametrize(
+    ("direction", "after", "expected"),
+    [
+        pytest.param((1, 0), (10, 0), NEWLINE, id="upright-keeps-line-break"),
+        pytest.param((0.8, 0.6), (8, 6), SPACE, id="slanted-same-line"),
+        pytest.param((0.8, 0.6), (80, 60), NEWLINE, id="slanted-far-away"),
+        pytest.param((0.8, 0.6), (0, 0), NEWLINE, id="slanted-on-top"),
+        pytest.param((0.8, 0.6), (-7.2, 9.6), NEWLINE, id="slanted-next-line"),
+    ],
+)
+def test_set_line_breaks__agreed(
+    direction: tuple[float, float], after: tuple[float, float], expected: int
+) -> None:
+    """A line break that all libraries write is only checked in slanted text."""
+    page = _create_page("a\nb")
+
+    set_line_breaks(
+        page, [Place(0, 0, 5, 10, direction), Place(*after, 5, 10, direction)]
+    )
+
+    assert page.gaps[1] == expected
+
+
+@pytest.mark.parametrize(
+    ("after", "expected"),
+    [
+        pytest.param((12, 5), True, id="winding-road"),
+        pytest.param((60, 0), False, id="other-label"),
+    ],
+)
+def test_check_same_line__other_direction(
+    after: tuple[float, float], expected: bool
+) -> None:
+    """Words that run in different directions are only on one line if they are close."""
+    before = Place(0, 0, 5, 10, (0.8, 0.6))
+
+    assert check_same_line(before, Place(*after, 5, 10, (0.6, -0.8))) is expected
+
+
+def test_check_same_line__vertical_word() -> None:
+    """A vertical word can be on the line of the horizontal text next to it."""
+    before = Place(0, 0, 5, 10, (0, -1))
+
+    assert check_same_line(before, Place(12, 0, 5, 10, (1, 0)))
+    assert not check_same_line(before, Place(12, 20, 5, 10, (1, 0)))
+
+
+def test_download_documents__archive(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The PDFs of an archive are downloaded from one connection to it."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("a.pdf", b"a")
+        archive.writestr("b.pdf", b"b")
+    opened, stored = [], {}
+    monkeypatch.setattr(
+        corpus, "open_archive", lambda d: opened.append(d) or zipfile.ZipFile(buffer)
+    )
+    monkeypatch.setattr(
+        corpus, "store_document", lambda d, data: stored.update({d.id: data})
+    )
+
+    failed = corpus.download_documents(
+        [Document(i, "safedocs", "https://example.com", "", f"{i}.pdf") for i in "ab"]
+    )
+
+    assert failed == []
+    assert stored == {"a": b"a", "b": b"b"}
+    assert len(opened) == 1
+
+
+@pytest.mark.parametrize(
+    ("errors", "expected"),
+    [
+        pytest.param(1, [], id="works-again"),
+        pytest.param(corpus.DOWNLOAD_ATTEMPTS, ["a"], id="keeps-failing"),
+    ],
+)
+def test_download_documents__connection_error(
+    monkeypatch: pytest.MonkeyPatch, errors: int, expected: list[str]
+) -> None:
+    """A download is tried again after a connection error, but not forever."""
+    results = [ConnectionResetError()] * errors
+
+    def download_or_fail(url: str) -> bytes:
+        if results:
+            raise results.pop()
+        return b"a"
+
+    monkeypatch.setattr(corpus, "download", download_or_fail)
+    monkeypatch.setattr(corpus, "store_document", lambda document, data: None)
+
+    failed = corpus.download_documents([Document("a", "x", "https://example.com", "")])
+
+    assert failed == expected
 
 
 def test_render_layout__columns() -> None:

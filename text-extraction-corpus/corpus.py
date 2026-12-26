@@ -30,6 +30,8 @@ import shutil
 import subprocess
 import urllib.request
 import zipfile
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -41,6 +43,9 @@ GROUND_TRUTH_DIRECTORY = REPOSITORY_ROOT / "read" / "extraction-ground-truth"
 USER_AGENT = "py-pdf-benchmarks"
 # Downloads stop when the disk would have less space left than this.
 MIN_FREE_BYTES = 3 * 1024**3
+# Downloads at the same time; more would be impolite to the servers.
+DOWNLOAD_JOBS = 6
+DOWNLOAD_ATTEMPTS = 3
 
 SAFEDOCS_URL = (
     "https://digitalcorpora.s3.amazonaws.com/corpora/files/"
@@ -245,15 +250,11 @@ def get_safedocs_zip_url(number: int) -> str:
     return f"{SAFEDOCS_URL}/{low:04d}-{low + 999:04d}/{number:04d}.zip"
 
 
-def read_document_bytes(document: Document) -> bytes:
-    """Download the bytes of a document from its URL."""
-    if document.archive_member:
-        if document.source == "safedocs":
-            with open_remote_zip(document.url) as archive:
-                return archive.read(document.archive_member)
-        with zipfile.ZipFile(io.BytesIO(download(document.url))) as archive:
-            return archive.read(document.archive_member)
-    return download(document.url)
+def open_archive(document: Document) -> zipfile.ZipFile:
+    """Open the ZIP archive that has a document."""
+    if document.source == "safedocs":
+        return open_remote_zip(document.url)
+    return zipfile.ZipFile(io.BytesIO(download(document.url)))
 
 
 def check_disk_space(needed: int) -> None:
@@ -276,11 +277,42 @@ def store_document(document: Document, data: bytes) -> None:
     document.path.write_bytes(data)
 
 
+def download_documents(documents: list[Document]) -> list[str]:
+    """
+    Download the documents of one URL, which is a PDF or an archive with PDFs.
+
+    The archive is opened only once, or again after an error. Returns the ids of
+    the documents that failed.
+    """
+    failed = []
+    archive = None
+    for document in documents:
+        for attempt in range(1, DOWNLOAD_ATTEMPTS + 1):
+            try:
+                if document.archive_member:
+                    archive = archive or open_archive(document)
+                    data = archive.read(document.archive_member)
+                else:
+                    data = download(document.url)
+                store_document(document, data)
+            except Exception as exception:  # noqa: BLE001
+                archive = None
+                if attempt == DOWNLOAD_ATTEMPTS:
+                    print(f"Failed to fetch {document.id}: {exception}")
+                    failed.append(document.id)
+            else:
+                print(f"Downloaded {document.id}")
+                break
+    return failed
+
+
 def fetch_documents(
-    documents: list[Document], local_directories: list[Path] = ()
+    documents: list[Document],
+    local_directories: list[Path] = (),
+    jobs: int = DOWNLOAD_JOBS,
 ) -> list[str]:
     """
-    Download the documents that are not in ``pdfs/`` yet.
+    Download the documents that are not in ``pdfs/`` yet, from ``jobs`` URLs at a time.
 
     A PDF with the right SHA-256 in one of the local directories is copied
     instead of downloaded. Returns the ids of the documents that failed.
@@ -292,20 +324,16 @@ def fetch_documents(
             for path in Path(directory).rglob("*"):
                 if path.is_file() and path.suffix.lower() == ".pdf":
                     local_files.setdefault(calculate_sha256(path.read_bytes()), path)
-    failed = []
+    by_url: dict[str, list[Document]] = defaultdict(list)
     for document in missing:
         local = local_files.get(document.sha256)
-        try:
-            if local is not None:
-                check_disk_space(local.stat().st_size)
-                shutil.copyfile(local, document.path)
-            else:
-                print(f"Downloading {document.id}")
-                store_document(document, read_document_bytes(document))
-        except Exception as exception:  # noqa: BLE001
-            print(f"Failed to fetch {document.id}: {exception}")
-            failed.append(document.id)
-    return failed
+        if local is None:
+            by_url[document.url].append(document)
+        else:
+            check_disk_space(local.stat().st_size)
+            shutil.copyfile(local, document.path)
+    with ThreadPoolExecutor(jobs) as pool:
+        return [i for ids in pool.map(download_documents, by_url.values()) for i in ids]
 
 
 def read_metadata(document: Document, max_pages: int = 30) -> None:

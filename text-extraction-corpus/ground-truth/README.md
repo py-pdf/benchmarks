@@ -97,6 +97,9 @@ page.**
   the characters, as PyMuPDF gives them: a line break if the next character is
   further away across the writing direction than 0.6 times the font size, or
   if it is further back on the line. They were not read one by one.
+* **Line breaks in slanted text**, like the names of streets on a map, are also
+  decided by the positions if all libraries agree on a line break. The libraries
+  measure along the axes of the page, so they start a new line for every word.
 * **Glyphs without a character** (`(cid:12)` in pdfminer.six) are left out.
 
 ## What it is not

@@ -102,15 +102,16 @@ against:
 | Merged words            | both   | [`ground-truth/`](ground-truth/) | No whitespace between two words ("HelloWorld"), per 1000 judged gaps |
 | Split lines             | both   | [`ground-truth/`](ground-truth/) | A line break where the ground truth has a space, per 1000 judged word breaks |
 | Merged lines            | both   | [`ground-truth/`](ground-truth/) | A space where the ground truth has a line break, per 1000 judged word breaks |
-| Similarity              | both   | [`ground-truth/`](ground-truth/) | Levenshtein ratio of the page, as in the main benchmark, with runs of spaces collapsed |
+| Similarity              | both   | [`ground-truth/`](ground-truth/) | Levenshtein ratio of the page, with every run of spaces and line breaks as one space |
 | Column deviation        | layout | [`ground-truth/`](ground-truth/) | How far the words stray from their columns in the ground truth, in columns (median over the pages) |
 | Ground truth            | plain  | `read/extraction-ground-truth` | Levenshtein ratio of the whole document, only for the 15 documents of the main benchmark, post-processed as there |
 | Clearly worse documents | both   | the other libraries of the mode | Documents with clearly more whitespace errors than the other libraries have on them |
 
 Each mode has a ground truth of its own, as a table is written cell by cell in
-one mode and row by row in the other. The similarity in layout mode says whether
-the right words are in the right rows. It collapses runs of spaces, so it doesn't
-say whether the words are in the right columns; the column deviation does.
+one mode and row by row in the other. The similarity says whether the right words
+are in the right order, which is that of the rows in layout mode. It doesn't say
+whether the lines break in the right places or whether the words are in the right
+columns: split lines, merged lines and the column deviation do.
 
 **Differences that a reader would not notice don't count.** Before texts are
 compared, both are normalized:
@@ -178,7 +179,54 @@ only a few pages say little.
 
 ## Usage
 
-Run everything from the repository root with [uv](https://docs.astral.sh/uv/).
+Run everything from the repository root with [uv](https://docs.astral.sh/uv/), on
+Linux. You need about 4 GB of free disk space: the PDFs take 0.7 GB, and the
+script keeps 3 GB free.
+
+### Compare a pull request of pypdf with main
+
+You don't need a checkout of pypdf, as uv installs both versions from GitHub:
+
+```bash
+PR=4717                                        # the number of the pull request
+BASE=4b6ca7cbc4ff90ddd5280053afe364cba9db25d9  # the commit of main it is based on
+
+bench() { uv run --no-project --python 3.13 --with levenshtein "$@"; }
+PYPDF="pypdf[full] @ git+https://github.com/py-pdf/pypdf.git"
+SCRIPT=text-extraction-corpus/benchmark.py
+DOCUMENTS="sample-files pypdf-tests safedocs"
+
+# Download the PDFs (only once)
+bench $SCRIPT fetch
+
+# Extract the text with both versions
+bench --with "$PYPDF@$BASE" $SCRIPT extract --library pypdf --label main --documents $DOCUMENTS
+bench --with "$PYPDF@refs/pull/$PR/head" $SCRIPT extract --library pypdf --label pr --documents $DOCUMENTS
+
+# Compare both with the ground truth
+bench $SCRIPT score --label main
+bench $SCRIPT score --label pr
+bench $SCRIPT compare --base main --head pr
+```
+
+The download takes about 5 minutes. If it is interrupted, run `fetch` again: it
+only downloads what is missing. An extraction takes 3 to 4 minutes on a machine
+with 8 cores, and a scoring less than a minute.
+
+* `compare` lists how many pages changed, on how many each measure got better or
+  worse, by producer family, and the pages that changed most.
+* For layout mode, add `--mode layout` to the last five commands.
+* For a local checkout, use `--with-editable ../pypdf` instead of
+  `--with "$PYPDF@..."`.
+* `--documents` takes sources or ids of documents. The documents of the main
+  benchmark are left out here, as they need more dependencies and have no ground
+  truth for whitespace.
+
+### Measure all libraries
+
+This needs the dependencies of the whole repository. One of them, `pdftotext`, is
+compiled during the installation and needs the development files of Poppler
+(`libpoppler-cpp-dev` on Debian and Ubuntu).
 
 ```bash
 # Download the PDFs of corpus.json (copy them from local folders where possible)
@@ -191,23 +239,6 @@ uv run text-extraction-corpus/benchmark.py score --label pypdf --mode plain
 # Write results/results.json and the tables of this README, for all runs that are scored
 uv run text-extraction-corpus/benchmark.py report
 ```
-
-### Compare two versions of pypdf
-
-Extract with each checkout under its own label, score both, and compare. The
-report lists how many pages changed, on how many each measure got better or
-worse, by producer family, and the pages that changed most.
-
-```bash
-uv run --with-editable ../pypdf-main text-extraction-corpus/benchmark.py extract --library pypdf --label main
-uv run --with-editable ../pypdf      text-extraction-corpus/benchmark.py extract --library pypdf --label pr
-uv run text-extraction-corpus/benchmark.py score --label main
-uv run text-extraction-corpus/benchmark.py score --label pr
-uv run text-extraction-corpus/benchmark.py compare --base main --head pr
-```
-
-Add `--mode layout` to each command for layout mode, and `--documents <ids or
-sources>` to `extract` to run on a part of the corpus.
 
 ### Add a library
 
@@ -250,10 +281,10 @@ decimals, and those of every producer family.
 
 | Library | Version | Documents | Failed | Judged pages | Judged gaps | Time | Similarity | Split words | Merged words | Split lines | Merged lines | Clearly worse documents | Ground truth |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| pdfminer | 20260107 | 666 | 11 | 1532 | 2.1 M | 710 s | 0.89 | 6.8 | 1.0 | 12.6 | 0.6 | 128 | 0.90 |
+| pdfminer | 20260107 | 666 | 11 | 1532 | 2.1 M | 710 s | 0.90 | 6.8 | 1.0 | 12.6 | 0.6 | 128 | 0.90 |
 | pdfplumber | 0.11.11 | 666 | 13 | 1527 | 1.9 M | 870 s | 0.88 | 1.1 | 9.1 | 0.8 | 2.9 | 85 | 0.74 |
-| pdftotext | 24.02.0 | 666 | 9 | 1554 | 2.1 M | 130 s | 0.89 | 3.6 | 0.4 | 20.5 | 0.4 | 168 | 0.92 |
-| pymupdf | 2.3 | 666 | 2 | 1554 | 2.4 M | 140 s | 0.96 | 2.8 | 0.4 | 53.7 | 0.1 | 217 | 0.97 |
+| pdftotext | 24.02.0 | 666 | 9 | 1554 | 2.1 M | 130 s | 0.90 | 3.6 | 0.4 | 20.5 | 0.4 | 168 | 0.92 |
+| pymupdf | 2.3 | 666 | 2 | 1554 | 2.4 M | 140 s | 0.97 | 2.8 | 0.4 | 53.8 | 0.1 | 217 | 0.97 |
 | pypdf | 7.4.2 | 666 | 13 | 1539 | 2.4 M | 400 s | 0.98 | 0.6 | 1.8 | 0.9 | 1.8 | 17 | 0.97 |
 | pypdfium2 | 5.15.2 | 666 | 14 | 1543 | 2.4 M | 75 s | 0.98 | 0.8 | 0.4 | 1.3 | 2.3 | 24 | 0.97 |
 
@@ -277,7 +308,7 @@ decimals, and those of every producer family.
 | macOS Quartz | 32 | 0 | 79 | 0.98 | 0.2 | 0.6 | 0.9 | 0.5 | 0 |
 | Ghostscript | 27 | 0 | 65 | 0.97 | 0.1 | 0.6 | 0.4 | 1.7 | 1 |
 | unknown | 67 | 12 | 57 | 0.83 | 0.2 | 0.6 | 0.1 | 2.5 | 0 |
-| Microsoft (other) | 23 | 0 | 54 | 0.98 | 1.5 | 0.6 | 7.0 | 0.5 | 2 |
+| Microsoft (other) | 23 | 0 | 54 | 0.99 | 1.5 | 0.6 | 7.0 | 0.5 | 2 |
 | iText | 19 | 0 | 45 | 0.98 | 0.1 | 0.3 | 0.1 | 2.2 | 0 |
 | pdfTeX | 27 | 0 | 45 | 0.98 | 0.2 | 2.9 | 0 | 1.3 | 0 |
 | LibreOffice/OpenOffice | 13 | 0 | 29 | 1.00 | 0 | 0.5 | 0 | 0 | 0 |
@@ -285,7 +316,7 @@ decimals, and those of every producer family.
 | OCR | 6 | 0 | 26 | 0.98 | 2.3 | 0.5 | 0.2 | 2.5 | 0 |
 | PDFlib | 6 | 0 | 25 | 0.98 | 1.1 | 0.5 | 0 | 0.8 | 0 |
 | Prince | 6 | 0 | 23 | 0.99 | 2.0 | 0.6 | 0 | 2.7 | 1 |
-| Online tools | 12 | 1 | 22 | 0.75 | 1.2 | 2.4 | 1.0 | 8.1 | 2 |
+| Online tools | 12 | 1 | 22 | 0.76 | 1.2 | 2.4 | 1.0 | 8.1 | 2 |
 | PHP (TCPDF, FPDF, ...) | 13 | 0 | 22 | 0.86 | 0.0 | 0.0 | 0 | 0 | 0 |
 | All 19 smaller families | 64 | 0 | 112 | 0.97 | 0.2 | 0.2 | 0 | 1.4 | 1 |
 
@@ -296,11 +327,11 @@ decimals, and those of every producer family.
 | Acrobat Distiller | 83 | 2 | 273 | 0.95 | 0.2 | 4.9 | 0.1 | 2.2 | 4 |
 | Adobe PDF Library | 63 | 0 | 192 | 0.99 | 1.6 | 0.2 | 3.7 | 1.4 | 3 |
 | Microsoft Word | 69 | 0 | 187 | 0.99 | 0.3 | 0.0 | 0.3 | 0.7 | 0 |
-| other | 60 | 0 | 130 | 0.97 | 1.3 | 1.2 | 0.2 | 6.7 | 2 |
+| other | 60 | 0 | 130 | 0.98 | 1.3 | 1.2 | 0.2 | 6.7 | 2 |
 | Adobe (other) | 43 | 0 | 111 | 0.98 | 0.1 | 0.3 | 0.2 | 0.3 | 2 |
 | macOS Quartz | 32 | 0 | 79 | 0.97 | 0.1 | 11.8 | 1.6 | 0.5 | 3 |
 | Ghostscript | 27 | 0 | 66 | 0.97 | 0.1 | 0.2 | 0.2 | 0.8 | 0 |
-| unknown | 67 | 10 | 60 | 0.96 | 0.6 | 0.4 | 1.4 | 3.2 | 1 |
+| unknown | 67 | 10 | 60 | 0.96 | 0.6 | 0.4 | 3.5 | 2.5 | 1 |
 | Microsoft (other) | 23 | 0 | 54 | 0.98 | 1.3 | 0.1 | 1.8 | 1.7 | 1 |
 | iText | 19 | 0 | 45 | 0.97 | 0.2 | 0.3 | 0.3 | 0.4 | 0 |
 | pdfTeX | 27 | 0 | 45 | 1.00 | 0.2 | 1.5 | 0 | 0.8 | 0 |
@@ -308,7 +339,7 @@ decimals, and those of every producer family.
 | LibreOffice/OpenOffice | 13 | 0 | 29 | 1.00 | 0.1 | 0.1 | 0 | 0 | 0 |
 | OCR | 6 | 0 | 26 | 0.99 | 2.0 | 0.2 | 0.6 | 0.5 | 0 |
 | PDFlib | 6 | 0 | 26 | 0.99 | 0.2 | 1.0 | 0 | 1.2 | 0 |
-| PHP (TCPDF, FPDF, ...) | 13 | 0 | 25 | 0.99 | 0.4 | 0.1 | 2.1 | 0.2 | 0 |
+| PHP (TCPDF, FPDF, ...) | 13 | 0 | 25 | 0.99 | 0.4 | 0.1 | 2.1 | 0 | 0 |
 | Prince | 6 | 0 | 23 | 0.97 | 2.5 | 0 | 0.1 | 1.2 | 1 |
 | Online tools | 12 | 1 | 22 | 0.98 | 0.2 | 4.3 | 0.4 | 6.1 | 0 |
 | PDFium | 7 | 0 | 20 | 0.98 | 1.7 | 0.1 | 2.9 | 0.7 | 0 |
