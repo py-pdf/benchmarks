@@ -16,6 +16,8 @@ Sources, in the order in which duplicates are resolved:
 * ``safedocs``: a random sample of the SafeDocs corpus (CC-MAIN-2021-31-PDF-
   UNTRUNCATED, nearly 8 million PDFs from Common Crawl). These are unsanitized
   PDFs from the web: handle them with care.
+* ``safedocs-selected``: PDFs of SafeDocs that were picked by hand for features
+  that the random sample lacks, see ``SELECTED_SAFEDOCS``.
 """
 
 from __future__ import annotations
@@ -52,6 +54,15 @@ SAFEDOCS_URL = (
     "CC-MAIN-2021-31-PDF-UNTRUNCATED/zipfiles"
 )
 SAFEDOCS_ZIP_COUNT = 7933
+# PDFs of SafeDocs that were picked by hand, with the reason. The glyph widths of
+# these depend on the CIDs of a predefined CMap that is not an identity mapping
+# (https://github.com/py-pdf/pypdf/issues/4720).
+SELECTED_SAFEDOCS = {
+    "0860659.pdf": "UniJIS-UCS2-H: numbers in adjacent cells of a table",
+    "2904636.pdf": "UniJIS-UCS2-H: words with proportional Latin glyphs",
+    "3571294.pdf": "UniJIS-UCS2-H: two phone numbers in one line",
+    "5284886.pdf": "UniJIS-UCS2-HW-H: numbers with units, half-width glyphs",
+}
 SAMPLE_FILES_RAW = "https://raw.githubusercontent.com/py-pdf/sample-files"
 
 # The first pattern that matches the producer (or, if it has none, the creator)
@@ -252,7 +263,7 @@ def get_safedocs_zip_url(number: int) -> str:
 
 def open_archive(document: Document) -> zipfile.ZipFile:
     """Open the ZIP archive that has a document."""
-    if document.source == "safedocs":
+    if document.url.startswith(SAFEDOCS_URL):
         return open_remote_zip(document.url)
     return zipfile.ZipFile(io.BytesIO(download(document.url)))
 
@@ -560,6 +571,30 @@ def get_safedocs_documents(
     return documents[:count]
 
 
+def get_selected_safedocs_documents() -> list[Document]:
+    """List the PDFs of SafeDocs that were picked by hand."""
+    documents = []
+    for member in SELECTED_SAFEDOCS:
+        url = get_safedocs_zip_url(int(member[:4]))
+        document_id = create_document_id("safedocs-selected", member)
+        local = PDF_DIRECTORY / f"{document_id}.pdf"
+        if local.exists():
+            data = local.read_bytes()
+        else:
+            with open_remote_zip(url) as archive:
+                data = archive.read(member)
+        document = Document(
+            id=document_id,
+            source="safedocs-selected",
+            url=url,
+            archive_member=member,
+            sha256=calculate_sha256(data),
+        )
+        store_document(document, data)
+        documents.append(document)
+    return documents
+
+
 def build_corpus(
     sample_files: Path | None,
     pypdf: Path | None,
@@ -585,6 +620,7 @@ def build_corpus(
             collected += get_safedocs_documents(
                 safedocs_count, safedocs_per_archive, safedocs_seed, safedocs_max_size
             )
+        collected += get_selected_safedocs_documents()
     documents: list[Document] = []
     seen: set[str] = set()
     for document in collected:

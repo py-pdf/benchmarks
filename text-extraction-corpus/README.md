@@ -25,10 +25,13 @@ SHA-256.
 | `sample-files` | [py-pdf/sample-files](https://github.com/py-pdf/sample-files)                                           | [`ground-truth/`](ground-truth/), first 5 pages |
 | `pypdf-tests`  | The PDFs that pypdf's tests download, mostly attachments of bug reports                                  | [`ground-truth/`](ground-truth/), first 5 pages |
 | `safedocs`     | A random sample of [SafeDocs CC-MAIN-2021-31-PDF-UNTRUNCATED](https://digitalcorpora.org/cc-main-2021-31-pdf-untruncated/), nearly 8 million PDFs from Common Crawl | [`ground-truth/`](ground-truth/), first 5 pages |
+| `safedocs-selected` | PDFs of SafeDocs picked by hand for features that the random sample lacks | [`ground-truth/`](ground-truth/), first 5 pages |
 
 The SafeDocs sample is drawn once with a fixed seed and then kept in
 `corpus.json`; rebuilding the corpus does not draw it again. Only the chosen
-PDFs are downloaded (with HTTP range requests), not the 1.3 GB archives.
+PDFs are downloaded (with HTTP range requests), not the 1.3 GB archives. The PDFs
+of `safedocs-selected` are listed in `SELECTED_SAFEDOCS` in
+[`corpus.py`](corpus.py), each with the reason why it was picked.
 **These PDFs come unsanitized from the web.** The extraction runs in separate
 processes started with `python -I`, never inside `pdfs/`.
 
@@ -40,53 +43,53 @@ rewrote the PDF (pypdf, qpdf, iLovePDF, ...). See `PRODUCER_FAMILIES` in
 
 <!-- corpus start -->
 
-| Producer family | benchmark | pypdf-tests | safedocs | sample-files | Total |
-| :-- | --: | --: | --: | --: | --: |
-| Acrobat Distiller |  | 53 | 30 |  | 83 |
-| Microsoft Word |  | 13 | 56 |  | 69 |
-| unknown |  | 46 | 9 | 12 | 67 |
-| Adobe PDF Library |  | 14 | 49 |  | 63 |
-| other |  | 36 | 23 | 1 | 60 |
-| Adobe (other) |  | 25 | 18 |  | 43 |
-| Python/qpdf tools |  | 29 |  | 4 | 33 |
-| macOS Quartz | 1 | 13 | 18 |  | 32 |
-| Ghostscript | 2 | 11 | 13 | 1 | 27 |
-| pdfTeX | 12 | 5 | 3 | 7 | 27 |
-| Microsoft (other) |  | 5 | 18 |  | 23 |
-| iText |  | 7 | 12 |  | 19 |
-| LibreOffice/OpenOffice |  | 4 | 5 | 4 | 13 |
-| PHP (TCPDF, FPDF, ...) |  | 1 | 11 | 1 | 13 |
-| Online tools |  | 10 | 2 |  | 12 |
-| ImageMagick |  | 6 | 1 | 4 | 11 |
-| Qt/wkhtmltopdf |  | 1 | 5 | 1 | 7 |
-| XSL-FO/HTML renderers |  | 5 | 2 |  | 7 |
-| PDFium |  | 4 | 3 |  | 7 |
-| Chrome (Skia) |  | 2 | 3 | 1 | 6 |
-| OCR |  | 6 |  |  | 6 |
-| PDFlib |  | 3 | 3 |  | 6 |
-| Prince |  |  | 6 |  | 6 |
-| Apache FOP |  | 1 | 3 |  | 4 |
-| Scanner |  | 1 | 3 |  | 4 |
-| ReportLab |  | 2 |  | 1 | 3 |
-| Google (other) |  | 3 |  |  | 3 |
-| WeasyPrint |  |  |  | 2 | 2 |
-| Nitro |  |  | 2 |  | 2 |
-| 3-Heights |  |  |  | 1 | 1 |
-| Aspose |  | 1 |  |  | 1 |
-| Foxit |  | 1 |  |  | 1 |
-| PDF-XChange |  | 1 |  |  | 1 |
-| Matplotlib |  | 1 |  |  | 1 |
-| Cairo |  | 1 |  |  | 1 |
-| XeTeX/dvipdfmx |  |  | 1 |  | 1 |
-| Windows printer |  |  | 1 |  | 1 |
-| **Total** | 15 | 311 | 300 | 40 | 666 |
+| Producer family | benchmark | pypdf-tests | safedocs | safedocs-selected | sample-files | Total |
+| :-- | --: | --: | --: | --: | --: | --: |
+| Acrobat Distiller |  | 53 | 30 |  |  | 83 |
+| Microsoft Word |  | 13 | 56 |  |  | 69 |
+| unknown |  | 46 | 9 |  | 12 | 67 |
+| Adobe PDF Library |  | 14 | 49 |  |  | 63 |
+| other |  | 36 | 23 | 2 | 1 | 62 |
+| Adobe (other) |  | 25 | 18 |  |  | 43 |
+| Python/qpdf tools |  | 29 |  |  | 4 | 33 |
+| macOS Quartz | 1 | 13 | 18 |  |  | 32 |
+| Ghostscript | 2 | 11 | 13 |  | 1 | 27 |
+| pdfTeX | 12 | 5 | 3 |  | 7 | 27 |
+| Microsoft (other) |  | 5 | 18 |  |  | 23 |
+| iText |  | 7 | 12 | 1 |  | 20 |
+| LibreOffice/OpenOffice |  | 4 | 5 |  | 4 | 13 |
+| PHP (TCPDF, FPDF, ...) |  | 1 | 11 |  | 1 | 13 |
+| Online tools |  | 10 | 2 |  |  | 12 |
+| ImageMagick |  | 6 | 1 |  | 4 | 11 |
+| XSL-FO/HTML renderers |  | 5 | 2 | 1 |  | 8 |
+| Qt/wkhtmltopdf |  | 1 | 5 |  | 1 | 7 |
+| PDFium |  | 4 | 3 |  |  | 7 |
+| Chrome (Skia) |  | 2 | 3 |  | 1 | 6 |
+| OCR |  | 6 |  |  |  | 6 |
+| PDFlib |  | 3 | 3 |  |  | 6 |
+| Prince |  |  | 6 |  |  | 6 |
+| Apache FOP |  | 1 | 3 |  |  | 4 |
+| Scanner |  | 1 | 3 |  |  | 4 |
+| ReportLab |  | 2 |  |  | 1 | 3 |
+| Google (other) |  | 3 |  |  |  | 3 |
+| WeasyPrint |  |  |  |  | 2 | 2 |
+| Nitro |  |  | 2 |  |  | 2 |
+| 3-Heights |  |  |  |  | 1 | 1 |
+| Aspose |  | 1 |  |  |  | 1 |
+| Foxit |  | 1 |  |  |  | 1 |
+| PDF-XChange |  | 1 |  |  |  | 1 |
+| Matplotlib |  | 1 |  |  |  | 1 |
+| Cairo |  | 1 |  |  |  | 1 |
+| XeTeX/dvipdfmx |  |  | 1 |  |  | 1 |
+| Windows printer |  |  | 1 |  |  | 1 |
+| **Total** | 15 | 311 | 300 | 4 | 40 | 670 |
 
 <!-- corpus end -->
 
 ## Measures
 
 The text of a library is compared with the [ground truth](ground-truth/), which
-covers the first five pages of 528 documents and has a text for each mode. It was
+covers the first five pages of 532 documents and has a text for each mode. It was
 merged from the text of six libraries: where all of them agree, that is the
 ground truth; every passage on which at least one differs on the whitespace was
 read and decided by Claude Opus 5.6 (High), an AI model, not by a person.
@@ -194,7 +197,7 @@ BASE=4b6ca7cbc4ff90ddd5280053afe364cba9db25d9  # the commit of main it is based 
 bench() { uv run --no-project --python 3.13 --with levenshtein "$@"; }
 PYPDF="pypdf[full] @ git+https://github.com/py-pdf/pypdf.git"
 SCRIPT=text-extraction-corpus/benchmark.py
-DOCUMENTS="sample-files pypdf-tests safedocs"
+DOCUMENTS="sample-files pypdf-tests safedocs safedocs-selected"
 
 # Download the PDFs (only once)
 bench $SCRIPT fetch
@@ -281,20 +284,20 @@ decimals, and those of every producer family.
 
 | Library | Version | Documents | Failed | Judged pages | Judged gaps | Time | Similarity | Split words | Merged words | Split lines | Merged lines | Clearly worse documents | Ground truth |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| pdfminer | 20260107 | 666 | 11 | 1532 | 2.1 M | 710 s | 0.90 | 6.8 | 1.0 | 12.6 | 0.6 | 128 | 0.90 |
-| pdfplumber | 0.11.11 | 666 | 13 | 1527 | 1.9 M | 870 s | 0.88 | 1.1 | 9.1 | 0.8 | 2.9 | 85 | 0.74 |
-| pdftotext | 24.02.0 | 666 | 9 | 1554 | 2.1 M | 130 s | 0.90 | 3.6 | 0.4 | 20.5 | 0.4 | 168 | 0.92 |
-| pymupdf | 2.3 | 666 | 2 | 1554 | 2.4 M | 140 s | 0.97 | 2.8 | 0.4 | 53.8 | 0.1 | 217 | 0.97 |
-| pypdf | 7.4.2 | 666 | 13 | 1539 | 2.4 M | 400 s | 0.98 | 0.6 | 1.8 | 0.9 | 1.8 | 17 | 0.97 |
-| pypdfium2 | 5.15.2 | 666 | 14 | 1543 | 2.4 M | 75 s | 0.98 | 0.8 | 0.4 | 1.3 | 2.3 | 24 | 0.97 |
+| pdfminer | 20260107 | 670 | 11 | 1541 | 2.1 M | 710 s | 0.90 | 6.8 | 1.0 | 12.7 | 0.6 | 128 | 0.90 |
+| pdfplumber | 0.11.11 | 670 | 13 | 1536 | 1.9 M | 880 s | 0.88 | 1.1 | 9.1 | 0.8 | 2.9 | 85 | 0.74 |
+| pdftotext | 24.02.0 | 670 | 9 | 1563 | 2.2 M | 130 s | 0.90 | 3.6 | 0.4 | 20.9 | 0.4 | 171 | 0.92 |
+| pymupdf | 2.3 | 670 | 2 | 1563 | 2.4 M | 140 s | 0.97 | 2.7 | 0.4 | 54.1 | 0.1 | 220 | 0.97 |
+| pypdf | 7.4.2 | 670 | 13 | 1548 | 2.4 M | 400 s | 0.98 | 0.6 | 1.8 | 0.9 | 1.8 | 17 | 0.97 |
+| pypdfium2 | 5.15.2 | 670 | 14 | 1552 | 2.4 M | 75 s | 0.98 | 0.8 | 0.4 | 1.3 | 2.3 | 24 | 0.97 |
 
 ### Layout mode
 
 | Library | Version | Documents | Failed | Judged pages | Judged gaps | Time | Similarity | Split words | Merged words | Split lines | Merged lines | Clearly worse documents | Column deviation |
 | :-- | :-- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |
-| pdfplumber | 0.11.11 | 666 | 12 | 1495 | 2.3 M | 690 s | 0.97 | 0.7 | 9.0 | 2.5 | 0.2 | 71 | 3.8 |
-| pdftotext | 24.02.0 | 666 | 9 | 1524 | 2.4 M | 120 s | 0.98 | 3.4 | 0.2 | 0.8 | 0.1 | 12 | 0.9 |
-| pypdf | 7.4.2 | 666 | 15 | 1508 | 2.3 M | 400 s | 0.94 | 0.8 | 1.5 | 0.4 | 1.6 | 24 | 2.5 |
+| pdfplumber | 0.11.11 | 670 | 12 | 1504 | 2.3 M | 690 s | 0.97 | 0.7 | 9.0 | 2.5 | 0.2 | 71 | 3.8 |
+| pdftotext | 24.02.0 | 670 | 9 | 1533 | 2.4 M | 120 s | 0.98 | 3.3 | 0.2 | 0.8 | 0.1 | 12 | 0.9 |
+| pypdf | 7.4.2 | 670 | 15 | 1517 | 2.3 M | 400 s | 0.94 | 0.8 | 1.5 | 0.4 | 1.6 | 24 | 2.5 |
 
 ### pypdf, layout mode, by producer
 
@@ -303,13 +306,13 @@ decimals, and those of every producer family.
 | Acrobat Distiller | 83 | 2 | 266 | 0.85 | 0.2 | 5.3 | 0.0 | 1.7 | 3 |
 | Adobe PDF Library | 63 | 0 | 187 | 0.96 | 2.3 | 0.6 | 0.3 | 1.9 | 5 |
 | Microsoft Word | 69 | 0 | 187 | 1.00 | 0.8 | 0.0 | 0.1 | 1.2 | 2 |
-| other | 60 | 0 | 129 | 0.97 | 1.4 | 0.5 | 0.3 | 1.7 | 2 |
+| other | 62 | 0 | 134 | 0.97 | 1.3 | 0.6 | 0.3 | 1.7 | 2 |
 | Adobe (other) | 43 | 0 | 107 | 0.93 | 0.2 | 0.4 | 0.0 | 2.2 | 4 |
 | macOS Quartz | 32 | 0 | 79 | 0.98 | 0.2 | 0.6 | 0.9 | 0.5 | 0 |
 | Ghostscript | 27 | 0 | 65 | 0.97 | 0.1 | 0.6 | 0.4 | 1.7 | 1 |
 | unknown | 67 | 12 | 57 | 0.83 | 0.2 | 0.6 | 0.1 | 2.5 | 0 |
 | Microsoft (other) | 23 | 0 | 54 | 0.99 | 1.5 | 0.6 | 7.0 | 0.5 | 2 |
-| iText | 19 | 0 | 45 | 0.98 | 0.1 | 0.3 | 0.1 | 2.2 | 0 |
+| iText | 20 | 0 | 46 | 0.98 | 0.1 | 0.3 | 0.1 | 2.1 | 0 |
 | pdfTeX | 27 | 0 | 45 | 0.98 | 0.2 | 2.9 | 0 | 1.3 | 0 |
 | LibreOffice/OpenOffice | 13 | 0 | 29 | 1.00 | 0 | 0.5 | 0 | 0 | 0 |
 | Python/qpdf tools | 33 | 0 | 28 | 0.98 | 0.1 | 0.4 | 0.6 | 2.3 | 1 |
@@ -318,7 +321,7 @@ decimals, and those of every producer family.
 | Prince | 6 | 0 | 23 | 0.99 | 2.0 | 0.6 | 0 | 2.7 | 1 |
 | Online tools | 12 | 1 | 22 | 0.76 | 1.2 | 2.4 | 1.0 | 8.1 | 2 |
 | PHP (TCPDF, FPDF, ...) | 13 | 0 | 22 | 0.86 | 0.0 | 0.0 | 0 | 0 | 0 |
-| All 19 smaller families | 64 | 0 | 112 | 0.97 | 0.2 | 0.2 | 0 | 1.4 | 1 |
+| All 19 smaller families | 65 | 0 | 115 | 0.97 | 0.2 | 0.2 | 0 | 1.4 | 1 |
 
 ### pypdf, plain mode, by producer
 
@@ -327,13 +330,13 @@ decimals, and those of every producer family.
 | Acrobat Distiller | 83 | 2 | 273 | 0.95 | 0.2 | 4.9 | 0.1 | 2.2 | 4 |
 | Adobe PDF Library | 63 | 0 | 192 | 0.99 | 1.6 | 0.2 | 3.7 | 1.4 | 3 |
 | Microsoft Word | 69 | 0 | 187 | 0.99 | 0.3 | 0.0 | 0.3 | 0.7 | 0 |
-| other | 60 | 0 | 130 | 0.98 | 1.3 | 1.2 | 0.2 | 6.7 | 2 |
+| other | 62 | 0 | 135 | 0.98 | 1.3 | 1.2 | 0.2 | 6.7 | 2 |
 | Adobe (other) | 43 | 0 | 111 | 0.98 | 0.1 | 0.3 | 0.2 | 0.3 | 2 |
 | macOS Quartz | 32 | 0 | 79 | 0.97 | 0.1 | 11.8 | 1.6 | 0.5 | 3 |
 | Ghostscript | 27 | 0 | 66 | 0.97 | 0.1 | 0.2 | 0.2 | 0.8 | 0 |
 | unknown | 67 | 10 | 60 | 0.96 | 0.6 | 0.4 | 3.5 | 2.5 | 1 |
 | Microsoft (other) | 23 | 0 | 54 | 0.98 | 1.3 | 0.1 | 1.8 | 1.7 | 1 |
-| iText | 19 | 0 | 45 | 0.97 | 0.2 | 0.3 | 0.3 | 0.4 | 0 |
+| iText | 20 | 0 | 46 | 0.97 | 0.2 | 0.3 | 0.3 | 0.5 | 0 |
 | pdfTeX | 27 | 0 | 45 | 1.00 | 0.2 | 1.5 | 0 | 0.8 | 0 |
 | Python/qpdf tools | 33 | 0 | 30 | 0.98 | 0.1 | 0.1 | 0.8 | 3.1 | 0 |
 | LibreOffice/OpenOffice | 13 | 0 | 29 | 1.00 | 0.1 | 0.1 | 0 | 0 | 0 |
@@ -343,7 +346,7 @@ decimals, and those of every producer family.
 | Prince | 6 | 0 | 23 | 0.97 | 2.5 | 0 | 0.1 | 1.2 | 1 |
 | Online tools | 12 | 1 | 22 | 0.98 | 0.2 | 4.3 | 0.4 | 6.1 | 0 |
 | PDFium | 7 | 0 | 20 | 0.98 | 1.7 | 0.1 | 2.9 | 0.7 | 0 |
-| All 18 smaller families | 57 | 0 | 96 | 0.99 | 0.3 | 0.2 | 0.1 | 0.6 | 0 |
+| All 18 smaller families | 58 | 0 | 99 | 0.99 | 0.4 | 0.2 | 0.1 | 0.6 | 0 |
 
 ### pypdf, layout mode, clearly worse documents
 
