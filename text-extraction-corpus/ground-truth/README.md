@@ -1,7 +1,7 @@
 # Ground Truth
 
-The text of the first five pages of 528 documents of
-[`corpus.json`](../corpus.json): 1,578 pages with text, once for each mode of the
+The text of the first five pages of 532 documents of
+[`corpus.json`](../corpus.json): 1,587 pages with text, once for each mode of the
 benchmark. 33 of them have no text for layout mode, see below.
 
 * `texts/plain/<document id>.txt`: the text in reading order.
@@ -42,8 +42,8 @@ the decisions, not a person.** Corrections are welcome, see below.
 | File              | Content                                                                                  |
 | :---------------- | :--------------------------------------------------------------------------------------- |
 | `texts/`          | The ground truth of both modes. Generated: don't edit it, add a decision instead         |
-| `reviewed.txt`    | The 12,231 passages on which the libraries differ and that were read: document, proposal |
-| `decisions.jsonl` | The 905 passages for which the proposal was replaced, with the new text and a reason     |
+| `reviewed.txt`    | The 12,260 passages on which the libraries differ and that were read: document, proposal |
+| `decisions.jsonl` | The 907 passages for which the proposal was replaced, with the new text and a reason     |
 | `sources.json`    | Pages for which the library that gives the characters was chosen by hand                 |
 | `excluded.json`   | Documents and pages with text that have no ground truth, with the reason                 |
 
